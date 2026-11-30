@@ -11,12 +11,12 @@
       "cwd": "${workspaceFolder}",
       "externalConsole": false,
       "MIMode": "gdb",
-      "miDebuggerPath": "C:/msys64/ucrt64/bin/gdb.exe",
+      "miDebuggerPath": "D:/ucrt64/bin/gdb.exe",
       "preLaunchTask": "Vier Gewinnt bauen",
       "environment": [
         {
           "name": "PATH",
-          "value": "C:/msys64/ucrt64/bin;${env:PATH}"
+          "value": "D:/ucrt64/bin;${env:PATH}"
         }
       ],
       "setupCommands": [
@@ -38,11 +38,11 @@
       "cwd": "${workspaceFolder}",
       "externalConsole": false,
       "MIMode": "gdb",
-      "miDebuggerPath": "C:/msys64/ucrt64/bin/gdb.exe",
+      "miDebuggerPath": "D:/ucrt64/bin/gdb.exe",
       "environment": [
         {
           "name": "PATH",
-          "value": "C:/msys64/ucrt64/bin;${env:PATH}"
+          "value": "D:/ucrt64/bin;${env:PATH}"
         }
       ],
       "setupCommands": [
@@ -65,11 +65,11 @@
       "cwd": "${workspaceFolder}",
       "externalConsole": false,
       "MIMode": "gdb",
-      "miDebuggerPath": "C:/msys64/ucrt64/bin/gdb.exe",
+      "miDebuggerPath": "D:/ucrt64/bin/gdb.exe",
       "environment": [
         {
           "name": "PATH",
-          "value": "C:/msys64/ucrt64/bin;${env:PATH}"
+          "value": "D:/ucrt64/bin;${env:PATH}"
         }
       ],
       "setupCommands": [
@@ -92,12 +92,12 @@
       "cwd": "${workspaceFolder}",
       "externalConsole": false,
       "MIMode": "gdb",
-      "miDebuggerPath": "C:/msys64/ucrt64/bin/gdb.exe",
+      "miDebuggerPath": "D:/ucrt64/bin/gdb.exe",
       "preLaunchTask": "Gym Edition KI bauen",
       "environment": [
         {
           "name": "PATH",
-          "value": "C:/msys64/ucrt64/bin;${env:PATH}"
+          "value": "D:/ucrt64/bin;${env:PATH}"
         }
       ],
       "setupCommands": [

@@ -4,17 +4,17 @@
     {
       "label": "Vier Gewinnt konfigurieren",
       "type": "process",
-      "command": "C:/msys64/ucrt64/bin/cmake.exe",
+      "command": "D:/ucrt64/bin/cmake.exe",
       "args": [
         "--preset",
         "console",
-        "-DCMAKE_C_COMPILER=C:/msys64/ucrt64/bin/gcc.exe",
-        "-DCMAKE_CXX_COMPILER=C:/msys64/ucrt64/bin/g++.exe"
+        "-DCMAKE_C_COMPILER=D:/ucrt64/bin/gcc.exe",
+        "-DCMAKE_CXX_COMPILER=D:/ucrt64/bin/g++.exe"
       ],
       "options": {
         "cwd": "${workspaceFolder}",
         "env": {
-          "PATH": "C:/msys64/ucrt64/bin;${env:PATH}"
+          "PATH": "D:/ucrt64/bin;${env:PATH}"
         }
       },
       "problemMatcher": []
@@ -22,7 +22,7 @@
     {
       "label": "Vier Gewinnt bauen",
       "type": "process",
-      "command": "C:/msys64/ucrt64/bin/cmake.exe",
+      "command": "D:/ucrt64/bin/cmake.exe",
       "args": [
         "--build",
         "--preset",
@@ -39,7 +39,7 @@
       "options": {
         "cwd": "${workspaceFolder}",
         "env": {
-          "PATH": "C:/msys64/ucrt64/bin;${env:PATH}"
+          "PATH": "D:/ucrt64/bin;${env:PATH}"
         }
       },
       "problemMatcher": [
@@ -53,17 +53,17 @@
     {
       "label": "Gym Edition 2D konfigurieren",
       "type": "process",
-      "command": "C:/msys64/ucrt64/bin/cmake.exe",
+      "command": "D:/ucrt64/bin/cmake.exe",
       "args": [
         "--preset",
         "gui2d",
-        "-DCMAKE_C_COMPILER=C:/msys64/ucrt64/bin/gcc.exe",
-        "-DCMAKE_CXX_COMPILER=C:/msys64/ucrt64/bin/g++.exe"
+        "-DCMAKE_C_COMPILER=D:/ucrt64/bin/gcc.exe",
+        "-DCMAKE_CXX_COMPILER=D:/ucrt64/bin/g++.exe"
       ],
       "options": {
         "cwd": "${workspaceFolder}",
         "env": {
-          "PATH": "C:/msys64/ucrt64/bin;${env:PATH}"
+          "PATH": "D:/ucrt64/bin;${env:PATH}"
         }
       },
       "problemMatcher": []
@@ -71,7 +71,7 @@
     {
       "label": "Gym Edition 2D bauen",
       "type": "process",
-      "command": "C:/msys64/ucrt64/bin/cmake.exe",
+      "command": "D:/ucrt64/bin/cmake.exe",
       "args": [
         "--build",
         "--preset",
@@ -88,7 +88,7 @@
       "options": {
         "cwd": "${workspaceFolder}",
         "env": {
-          "PATH": "C:/msys64/ucrt64/bin;${env:PATH}"
+          "PATH": "D:/ucrt64/bin;${env:PATH}"
         }
       },
       "problemMatcher": [
@@ -99,17 +99,17 @@
     {
       "label": "Gym Edition 3D konfigurieren",
       "type": "process",
-      "command": "C:/msys64/ucrt64/bin/cmake.exe",
+      "command": "D:/ucrt64/bin/cmake.exe",
       "args": [
         "--preset",
         "gui3d",
-        "-DCMAKE_C_COMPILER=C:/msys64/ucrt64/bin/gcc.exe",
-        "-DCMAKE_CXX_COMPILER=C:/msys64/ucrt64/bin/g++.exe"
+        "-DCMAKE_C_COMPILER=D:/ucrt64/bin/gcc.exe",
+        "-DCMAKE_CXX_COMPILER=D:/ucrt64/bin/g++.exe"
       ],
       "options": {
         "cwd": "${workspaceFolder}",
         "env": {
-          "PATH": "C:/msys64/ucrt64/bin;${env:PATH}"
+          "PATH": "D:/ucrt64/bin;${env:PATH}"
         }
       },
       "problemMatcher": []
@@ -117,7 +117,7 @@
     {
       "label": "Gym Edition 3D bauen",
       "type": "process",
-      "command": "C:/msys64/ucrt64/bin/cmake.exe",
+      "command": "D:/ucrt64/bin/cmake.exe",
       "args": [
         "--build",
         "--preset",
@@ -134,7 +134,7 @@
       "options": {
         "cwd": "${workspaceFolder}",
         "env": {
-          "PATH": "C:/msys64/ucrt64/bin;${env:PATH}"
+          "PATH": "D:/ucrt64/bin;${env:PATH}"
         }
       },
       "problemMatcher": [
@@ -145,17 +145,17 @@
     {
       "label": "Gym Edition KI konfigurieren",
       "type": "process",
-      "command": "C:/msys64/ucrt64/bin/cmake.exe",
+      "command": "D:/ucrt64/bin/cmake.exe",
       "args": [
         "--preset",
         "ai",
-        "-DCMAKE_C_COMPILER=C:/msys64/ucrt64/bin/gcc.exe",
-        "-DCMAKE_CXX_COMPILER=C:/msys64/ucrt64/bin/g++.exe"
+        "-DCMAKE_C_COMPILER=D:/ucrt64/bin/gcc.exe",
+        "-DCMAKE_CXX_COMPILER=D:/ucrt64/bin/g++.exe"
       ],
       "options": {
         "cwd": "${workspaceFolder}",
         "env": {
-          "PATH": "C:/msys64/ucrt64/bin;${env:PATH}"
+          "PATH": "D:/ucrt64/bin;${env:PATH}"
         }
       },
       "problemMatcher": []
@@ -163,7 +163,7 @@
     {
       "label": "Gym Edition KI bauen",
       "type": "process",
-      "command": "C:/msys64/ucrt64/bin/cmake.exe",
+      "command": "D:/ucrt64/bin/cmake.exe",
       "args": [
         "--build",
         "--preset",
@@ -180,7 +180,7 @@
       "options": {
         "cwd": "${workspaceFolder}",
         "env": {
-          "PATH": "C:/msys64/ucrt64/bin;${env:PATH}"
+          "PATH": "D:/ucrt64/bin;${env:PATH}"
         }
       },
       "problemMatcher": [
