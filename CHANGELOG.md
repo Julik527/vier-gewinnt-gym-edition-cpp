@@ -2,6 +2,10 @@
 
 ## In Entwicklung
 
+- V9.0-Kandidat: eigenständige SFML-Intelligent-Arena mit drei KI-Stufen, asynchroner Suche, Paar-Undo, Ergebnisanzeige und interaktivem Replay mit Autoplay.
+- Persistente, pro Stufe getrennte Sieg-/Niederlagen-/Remis-Statistik mit V8.3-Dateisperre, Wiederholung fehlgeschlagener Schreibvorgänge und separater Datei. Keine Vermischung mit Multiplayer-Highscores.
+- Grafikfreie Arena-Session-Tests, Headless- und mehrstufiger Fenster-Smoke-Test, Windows-Kandidaten-ZIP mit SHA-256-Prüfung.
+
 - V8.4-Kandidat: Board verwaltet Spaltenhöhe und Steinzahl inkrementell; O(1) für nächste freie Zeile, Steinzahl, Vollprüfung und Undo bei unveränderter API.
 - KI: vorkompilierte 69 Viererfenster, begrenzte Transpositionstabelle mit vollständigem Positionsschlüssel und Alpha-Beta-Schranken; Normal/Schwer behalten Tiefe, Bewertungsfunktion und Mitte-zuerst-Reihenfolge.
 - 2D-Bestenliste: begrenzte Rangliste beim Öffnen statt vollständiger Kopie und Sortierung pro Frame. Referenzvergleich mit V8.3, erweiterte Board- und Ranking-Regressionen.

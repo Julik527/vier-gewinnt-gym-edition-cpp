@@ -45,6 +45,18 @@ Weitere Presets: `gui2d`, `gui3d` und `ai`. Für die Grafikversionen werden CMak
 
 F5 und der Terminal-Build verwenden dieselben Presets und getrennte Build-Ordner.
 
+## V9.0: Intelligent Arena
+
+Die zusätzliche 2D-KI-Arena bietet Mensch gegen KI, drei Stufen, Replay und lokal gespeicherte Statistiken. Mit dem vorhandenen Grafik-Preset:
+
+```powershell
+cmake --preset gui2d
+cmake --build --preset gui2d --target vier-gewinnt-arena --parallel 2
+.\build-preset-gui2d\vier-gewinnt-arena.exe
+```
+
+[Anleitung, Datenformat und Abnahmekriterien](docs/V90_INTELLIGENT_ARENA.md). Die vier bisherigen F5-Profile und die Pflichtkonsole bleiben unverändert.
+
 ## Schulabgabe und Präsentation
 
 ~~~sh
@@ -74,6 +86,6 @@ Die tatsächlich verwendete Präsentationsfassung und die Abnahme durch die Lehr
 
 ## Tests und Nachweise
 
-[V8.4 Architecture & Performance](docs/V84_ARCHITECTURE_PERFORMANCE.md) · [V8.3 Security & Concurrency](docs/V83_SECURITY_CONCURRENCY.md) · [V8.2-Audit](docs/V82_INTEGRITY_AUDIT.md) · [Tests und Qualität](docs/QUALITY_AND_TESTS.md) · [Abnahmekriterien](docs/RELEASE_ABNAHME.md) · [Änderungen](CHANGELOG.md) · [KI-Nutzung](school/KI_NUTZUNG.md) · [Lizenzen](docs/LICENSING.md)
+[V9.0 Intelligent Arena](docs/V90_INTELLIGENT_ARENA.md) · [V8.4 Architecture & Performance](docs/V84_ARCHITECTURE_PERFORMANCE.md) · [V8.3 Security & Concurrency](docs/V83_SECURITY_CONCURRENCY.md) · [V8.2-Audit](docs/V82_INTEGRITY_AUDIT.md) · [Tests und Qualität](docs/QUALITY_AND_TESTS.md) · [Abnahmekriterien](docs/RELEASE_ABNAHME.md) · [Änderungen](CHANGELOG.md) · [KI-Nutzung](school/KI_NUTZUNG.md) · [Lizenzen](docs/LICENSING.md)
 
 Automatisierte Tests ersetzen keine praktische Vorführung auf dem Schul-PC. Die Originalunterlagen und früheren Prüfnachweise bleiben erhalten.
