@@ -7,6 +7,11 @@ on:
       - "include/GymAi.h"
       - "include/GymReplay.h"
       - "src/GymAi.cpp"
+      - "src/GymAiSearch.h"
+      - "src/Board.cpp"
+      - "include/Board.h"
+      - "tests/ai_performance_tests.cpp"
+      - "tests/ai_reference_v83.cpp"
       - "src/GymReplay.cpp"
       - "src/ai_main.cpp"
       - "src/AiConsoleUI.cpp"
@@ -39,6 +44,54 @@ jobs:
       - name: Run all C++ and integration tests
         shell: pwsh
         run: ctest --test-dir build-ai -C Release --output-on-failure
+      - name: Report deterministic AI performance comparison
+        shell: pwsh
+        run: ctest --test-dir build-ai -C Release -V -R '^ai_performance_regression
+        shell: pwsh
+        run: |
+          $exe = 'build-ai/Release/vier-gewinnt-ki.exe'
+          if (-not (Test-Path $exe)) { throw "AI executable missing: $exe" }
+          $output = @('00') | & $exe 2>&1
+          if ($LASTEXITCODE -ne 0) { throw "AI CLI smoke test returned $LASTEXITCODE" }
+          if (-not (($output -join [Environment]::NewLine) -match "KI-ARENA")) {
+            throw 'AI Arena did not print its expected title'
+          }
+      - name: Package ZIP with integrity manifest
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $stage = 'dist/ki-candidate'
+          $zipPath = 'dist/vier-gewinnt-ki-windows-candidate.zip'
+          New-Item -ItemType Directory -Force -Path $stage | Out-Null
+          Copy-Item -LiteralPath 'build-ai/Release/vier-gewinnt-ki.exe' -Destination "$stage/vier-gewinnt-ki.exe"
+          Copy-Item -LiteralPath 'docs/AI_REPLAY.md' -Destination "$stage/ANLEITUNG.md"
+          $sha = (Get-FileHash "$stage/vier-gewinnt-ki.exe" -Algorithm SHA256).Hash.ToLowerInvariant()
+          Set-Content -LiteralPath "$stage/SHA256SUMS.txt" -Value "$sha  vier-gewinnt-ki.exe" -Encoding ascii
+          if (Test-Path $zipPath) { Remove-Item $zipPath }
+          Compress-Archive -Path "$stage/*" -DestinationPath $zipPath -CompressionLevel Optimal
+          Add-Type -AssemblyName System.IO.Compression
+          $zip = [System.IO.Compression.ZipFile]::OpenRead((Resolve-Path $zipPath).Path)
+          try {
+            $names = @($zip.Entries | ForEach-Object { $_.FullName })
+            foreach ($required in @('vier-gewinnt-ki.exe', 'ANLEITUNG.md', 'SHA256SUMS.txt')) {
+              if ($required -notin $names) { throw "ZIP entry missing: $required" }
+            }
+            if ($names.Count -ne 3) { throw "Unexpected ZIP entries: $($names -join ', ')" }
+          } finally {
+            $zip.Dispose()
+          }
+          $zipHash = (Get-FileHash $zipPath -Algorithm SHA256).Hash.ToLowerInvariant()
+          Set-Content -LiteralPath "$zipPath.sha256" -Value "$zipHash  vier-gewinnt-ki-windows-candidate.zip" -Encoding ascii
+          Write-Host "AI release-candidate ZIP verified: $zipHash"
+      - name: Upload Windows candidate (not a public release)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: vier-gewinnt-ki-windows-candidate
+          path: |
+            dist/vier-gewinnt-ki-windows-candidate.zip
+            dist/vier-gewinnt-ki-windows-candidate.zip.sha256
+          if-no-files-found: error
+
       - name: Smoke-test actual interactive AI process
         shell: pwsh
         run: |

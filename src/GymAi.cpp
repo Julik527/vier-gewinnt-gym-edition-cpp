@@ -8,6 +8,7 @@
  * Original-Board bleibt unveraendert; ausserhalb 7x6/R/B wird abgelehnt.
  */
 #include "GymAi.h"
+#include "GymAiSearch.h"
 #include <array>
 #include <algorithm>
 #include <stdexcept>
@@ -54,56 +55,55 @@ int evaluate(const Board& board, char ai, char opponent) {
         if (cells[row][center] == ai) score += 5;
         if (cells[row][center] == opponent) score -= 5;
     }
-    constexpr std::array<std::pair<int, int>, 4> axes{{
-        {0, 1}, {1, 0}, {1, 1}, {1, -1}
-    }};
-    for (int row = 0; row < board.rows(); ++row) {
-        for (int col = 0; col < board.columns(); ++col) {
-            for (auto axis : axes) {
-                const int endRow = row + 3 * axis.first;
-                const int endCol = col + 3 * axis.second;
-                if (endRow < 0 || endRow >= board.rows()
-                    || endCol < 0 || endCol >= board.columns()) continue;
-                int own = 0;
-                int enemy = 0;
-                int empty = 0;
-                int playable = 0;
-                for (int offset = 0; offset < 4; ++offset) {
-                    const int r = row + offset * axis.first;
-                    const int c = col + offset * axis.second;
-                    const char token = cells[r][c];
-                    if (token == ai) ++own;
-                    else if (token == opponent) ++enemy;
-                    else {
-                        ++empty;
-                        if (freeRows[static_cast<std::size_t>(c)] == r) ++playable;
-                    }
-                }
-                score += windowScore(own, enemy, empty, playable);
+    for (const auto& window : gym_ai_detail::windows) {
+        int own = 0, enemy = 0, empty = 0, playable = 0;
+        for (const auto cell : window) {
+            const char token = cells[cell.row][cell.col];
+            if (token == ai) ++own;
+            else if (token == opponent) ++enemy;
+            else {
+                ++empty;
+                if (freeRows[static_cast<std::size_t>(cell.col)] == cell.row) ++playable;
             }
         }
+        score += windowScore(own, enemy, empty, playable);
     }
     return score;
 }
 
 int search(Board& board, int depth, int alpha, int beta,
            char nextPlayer, char ai, char opponent, int lastRow,
-           int lastColumn, char lastSymbol, std::size_t& nodes) {
+           int lastColumn, char lastSymbol, std::size_t& nodes,
+           gym_ai_detail::PositionKey key, gym_ai_detail::SearchCache& cache,
+           std::size_t& hits) {
     ++nodes;
     if (lastRow >= 0 && board.hasWon(lastRow, lastColumn, lastSymbol)) {
         return lastSymbol == ai ? kWin + depth : -kWin - depth;
     }
     if (board.isFull()) return 0;
-    if (depth == 0) return evaluate(board, ai, opponent);
+    int cached = 0;
+    if (cache.probe(key, depth, nextPlayer, alpha, beta, cached)) {
+        ++hits;
+        return cached;
+    }
+    const int originalAlpha = alpha, originalBeta = beta;
+    if (depth == 0) {
+        const int value = evaluate(board, ai, opponent);
+        // Leaf evaluations are exact regardless of the incoming search window.
+        cache.store(key, depth, nextPlayer, value, -kInfinity, kInfinity);
+        return value;
+    }
     const bool maximizing = nextPlayer == ai;
     int best = maximizing ? -kInfinity : kInfinity;
     for (int column : kCenterFirst) {
         if (board.nextFreeRow(column) < 0) continue;
         int row = -1;
         if (!board.drop(column, nextPlayer, row)) continue;
+        auto child = key;
+        child.toggle(row, column, nextPlayer);
         const int value = search(board, depth - 1, alpha, beta,
                                  otherSymbol(nextPlayer), ai, opponent,
-                                 row, column, nextPlayer, nodes);
+                                 row, column, nextPlayer, nodes, child, cache, hits);
         if (!board.undo(row, column))
             throw std::logic_error("KI: Suchzug konnte nicht entfernt werden.");
         if (maximizing) {
@@ -115,6 +115,7 @@ int search(Board& board, int depth, int alpha, int beta,
         }
         if (alpha >= beta) break;
     }
+    cache.store(key, depth, nextPlayer, best, originalAlpha, originalBeta);
     return best;
 }
 } // namespace
@@ -169,6 +170,13 @@ AiChoice chooseAiMove(const Board& board, char aiSymbol, AiLevel level) {
     }
     const int depth = std::min(level == AiLevel::Normal ? 4 : 7,
                                42 - board.tokenCount());
+    gym_ai_detail::PositionKey rootKey;
+    for (int row = 0; row < board.rows(); ++row)
+        for (int col = 0; col < board.columns(); ++col)
+            if (board.cells()[row][col] != '.')
+                rootKey.toggle(row, col, board.cells()[row][col]);
+    gym_ai_detail::SearchCache cache;
+    std::size_t hits = 0;
     int alpha = -kInfinity;
     int bestScore = -kInfinity;
     int bestColumn = -1;
@@ -176,9 +184,11 @@ AiChoice chooseAiMove(const Board& board, char aiSymbol, AiLevel level) {
         if (threats == 1 && column != threatColumn) continue;
         int row = -1;
         if (!position.drop(column, aiSymbol, row)) continue;
+        auto child = rootKey;
+        child.toggle(row, column, aiSymbol);
         const int score = search(position, depth - 1, alpha, kInfinity,
                                  opponent, aiSymbol, opponent,
-                                 row, column, aiSymbol, nodes);
+                                 row, column, aiSymbol, nodes, child, cache, hits);
         if (!position.undo(row, column)) throw std::logic_error("KI: Undo fehlgeschlagen.");
         if (bestColumn < 0 || score > bestScore) {
             bestColumn = column;
@@ -186,6 +196,6 @@ AiChoice chooseAiMove(const Board& board, char aiSymbol, AiLevel level) {
         }
         if (score > alpha) alpha = score;
     }
-    return {bestColumn, bestScore, nodes};
+    return {bestColumn, bestScore, nodes, hits};
 }
 } // namespace gym
