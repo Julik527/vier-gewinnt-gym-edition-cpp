@@ -11,6 +11,7 @@
 #include <chrono>
 #include <iostream>
 #include <stdexcept>
+#include <string>
 #include <vector>
 
 namespace gym { AiChoice chooseAiMoveReferenceV83(const Board&, char, AiLevel); }
