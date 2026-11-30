@@ -39,8 +39,22 @@ void reject(const string& content, const char* why) {
     check(scores.size() == 1 && scores.at("Existing") == 3, "transactional scores");
 }
 }
-int main() {
+int main(int argc, char** argv) {
     try {
+        if (argc == 3 && string(argv[1]) == "--worker") {
+            map<string, int> scores;
+            for (int i = 0; i < 20; ++i)
+                check(gym::recordScoreWins("data/highscore.txt", {{argv[2], 1}}, scores, valid),
+                      "concurrent worker write");
+            return 0;
+        }
+        if (argc == 2 && string(argv[1]) == "--hold-lock") {
+            gym::ScoreLock lock("data/highscore.txt");
+            check(static_cast<bool>(lock), "hold lock");
+            cout << "LOCKED" << endl;
+            std::this_thread::sleep_for(std::chrono::seconds(30));
+            return 0;
+        }
         istringstream good("\"Ada\" 2\n\"Ben\" 0\n\n");
         map<string, int> scores;
         check(gym::parseScores(good, scores, valid), "valid file");
@@ -59,6 +73,12 @@ int main() {
         reject(string(513, '\t') + "\n", "oversized blank row");
         reject("Ada 2\n", "unquoted");
         reject("\"\" 1\n", "empty name");
+        reject(string(gym::maxScoreBytes + 1, '\n'), "oversized total");
+        reject(string(1024 * 1024, 'x'), "oversized single record");
+        istringstream failed("\"Ada\" 2\n");
+        failed.setstate(ios::failbit);
+        check(!gym::parseScores(failed, scores, valid), "failed stream rejected");
+        check(scores.at("Ada") == numeric_limits<int>::max(), "failed stream preserves state");
         cout << "Highscores: strict loading and failure preservation OK.\n";
         return 0;
     } catch (const exception& e) {

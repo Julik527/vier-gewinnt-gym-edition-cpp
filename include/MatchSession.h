@@ -53,7 +53,7 @@ public:
     // Expliziter Snapshot-Export; bei ausstehendem Sieg nicht erlaubt.
     bool saveScores(const std::string& path = "data/highscore.txt") const;
     // Speichert genau den ausstehenden Sieg auf Basis der aktuell gültigen Datei.
-    // Wiederholungen nach Erfolg sind ohne erneute Gutschrift; keine Prozesssperre.
+    // Wiederholungen nach Erfolg sind ohne erneute Gutschrift; gemeinsame Prozesssperre.
     bool retryPendingScoreSave();
 
     const Board& board() const { return board_; }

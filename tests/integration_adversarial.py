@@ -152,6 +152,7 @@ def test_bad_highscores(binary: pathlib.Path, root: pathlib.Path) -> None:
         '"Good" 5\nnot-a-record\n',
         encoding="utf-8",
     )
+    original = (folder / "data" / "highscore.txt").read_bytes()
     output = play(binary, folder, ["4", "0"])
     # Diese Entwicklungsvariante benutzt ScoreFile.h: bewusst strenge
     # Validierung. Eine einzige manipulierte Zeile verwirft die gesamte
@@ -159,6 +160,11 @@ def test_bad_highscores(binary: pathlib.Path, root: pathlib.Path) -> None:
     contains(output, "Noch keine Siege gespeichert.")
     if "Good:" in output or "Ada:" in output or "Negative:" in output or "Unclean:" in output:
         raise AssertionError("Beschaedigte Bestenliste teilweise uebernommen")
+    output = play(binary, folder, ["1", "2", "Ada", "Ben", "1", "7", "2", "7",
+                                   "3", "7", "4", "0", "0", "j"])
+    contains(output, "GEWONNEN: Ada!", "Highscores noch nicht gesichert")
+    if (folder / "data" / "highscore.txt").read_bytes() != original:
+        raise AssertionError("Defekte Bestenliste wurde durch Sieg ueberschrieben")
 
 
 def test_blank_score_name(binary: pathlib.Path, root: pathlib.Path) -> None:

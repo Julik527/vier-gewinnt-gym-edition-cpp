@@ -54,6 +54,7 @@ private:
     int round_ = 1;
     bool animation_ = false; // Standard: ruhig, ohne Animation.
     std::map<std::string, int> highscores_;
+    std::map<std::string, int> pendingWins_; // Noch nicht dauerhaft gespeicherte Siege.
 
     // Der Startassistent fragt zuerst die Spielerzahl und danach die Namen ab.
     // Beide Schritte lassen sich mit 0 abbrechen, ohne eine Runde zu verändern.
@@ -74,7 +75,7 @@ private:
     bool loadGame(const std::string& path = "data/savegame.txt");
     // Liest die Siegerliste beim Programmstart ein.
     void loadHighscores();
-    bool saveHighscores() const;
+    bool saveHighscores();
     void addWin(const std::string& name);
 public:
     Game();

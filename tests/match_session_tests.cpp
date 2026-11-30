@@ -192,11 +192,11 @@ int main() {
                "large board");
         // INT_MAX is valid legacy data and must never wrap on a new win.
         {
-            ofstream maximum("data/maximum-scores.txt");
+            ofstream maximum("data/highscore.txt");
             maximum << R"("Ada" )" << numeric_limits<int>::max() << '\n';
         }
         MatchSession maximumMatch;
-        verify(maximumMatch.loadScores("data/maximum-scores.txt"), "load maximum highscore");
+        verify(maximumMatch.loadScores(), "load maximum highscore");
         verify(maximumMatch.begin({"Ada", "Ben"}), "start at highscore limit");
         win(maximumMatch);
         verify(maximumMatch.wins("Ada") == numeric_limits<int>::max(),
@@ -254,13 +254,14 @@ int main() {
         }
 
         // Two sessions loaded the same old score file; sequential saves must
-        // not overwrite each other's wins. True simultaneous saves remain unsupported.
+        // not overwrite each other's wins. Process tests also cover simultaneous writers.
         {
             MatchSession first;
             MatchSession second;
             verify(first.begin({"Ada", "Ben"}), "first stale session");
             verify(second.begin({"Ben", "Ada"}), "second stale session");
             win(first);
+            verify(!second.saveScores(), "stale snapshot cannot overwrite newer score");
             win(second);
             MatchSession latest;
             verify(latest.wins("Ada") == 11 && latest.wins("Ben") == 5,
