@@ -7,6 +7,11 @@ on:
       - "include/GymAi.h"
       - "include/GymReplay.h"
       - "src/GymAi.cpp"
+      - "src/GymAiSearch.h"
+      - "src/Board.cpp"
+      - "include/Board.h"
+      - "tests/ai_performance_tests.cpp"
+      - "tests/ai_reference_v83.cpp"
       - "src/GymReplay.cpp"
       - "src/ai_main.cpp"
       - "src/AiConsoleUI.cpp"
@@ -39,6 +44,9 @@ jobs:
       - name: Run all C++ and integration tests
         shell: pwsh
         run: ctest --test-dir build-ai -C Release --output-on-failure
+      - name: Report deterministic AI performance comparison
+        shell: pwsh
+        run: ctest --test-dir build-ai -C Release -V -R '^ai_performance_regression$'
       - name: Smoke-test actual interactive AI process
         shell: pwsh
         run: |

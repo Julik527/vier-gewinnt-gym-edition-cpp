@@ -190,6 +190,7 @@ private:
     int musicVolume_ = 40;
     float uiTime_ = 0.f;
     MatchSession match_;
+    vector<pair<string, int>> scoreRows_; // Snapshot beim Öffnen, nicht pro Frame.
     Screen screen_ = Screen::Menu;
     Screen helpReturn_ = Screen::Menu;
     int number_ = 2;
@@ -509,8 +510,10 @@ private:
                 } else if (choice == 3) {
                     if (match_.active()) screen_ = Screen::ConfirmLoad;
                     else load();
-                } else if (choice == 4) screen_ = Screen::Scores;
-                else if (choice == 5) { helpReturn_ = Screen::Menu; screen_ = Screen::Help; }
+                } else if (choice == 4) {
+                    scoreRows_ = match_.topScores(11);
+                    screen_ = Screen::Scores;
+                } else if (choice == 5) { helpReturn_ = Screen::Menu; screen_ = Screen::Help; }
                 else if (choice == 0) {
                     if (match_.active() || !match_.scoreSaved()) screen_ = Screen::ConfirmExit;
                     else window_.close();
@@ -825,12 +828,9 @@ private:
             case Screen::Result: arena(true); break;
             case Screen::Scores: {
                 label("BESTENLISTE - HARTES TRAINING ZÄHLT", 335, 178, 25, white, true);
-                vector<pair<string, int>> sorted(match_.scores().begin(), match_.scores().end());
-                std::sort(sorted.begin(), sorted.end(), [](const auto& a, const auto& b) {
-                    return a.second != b.second ? a.second > b.second : a.first < b.first;
-                });
+                const auto& sorted = scoreRows_;
                 if (sorted.empty()) label("Noch keine Siege eingetragen.", 410, 283, 22, muted);
-                for (size_t i = 0; i < sorted.size() && i < 11; ++i) {
+                for (size_t i = 0; i < sorted.size(); ++i) {
                     label(to_string(i + 1) + ".  " + sorted[i].first, 365,
                           227 + 36 * i, 20, i == 0 ? green : white);
                     label(to_string(sorted[i].second) + (sorted[i].second == 1 ? " Sieg" : " Siege"), 760,

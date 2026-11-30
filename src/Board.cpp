@@ -44,7 +44,9 @@ int rowCountForPlayers(int players) {
 Board::Board(int playerCount)
     : rows_(rowCountForPlayers(playerCount)),
       columns_(rows_ + 1),
-      grid_(rows_, vector<char>(columns_, '.')) {}
+      grid_(rows_, vector<char>(columns_, '.')) {
+    nextRow_.fill(rows_ - 1);
+}
 
 bool Board::inside(int row, int column) const {
     return row >= 0 && row < rows_ && column >= 0 && column < columns_;
@@ -54,10 +56,7 @@ bool Board::inside(int row, int column) const {
 // -1 bedeutet: Spalte existiert nicht oder ist bereits voll.
 int Board::nextFreeRow(int column) const {
     if (column < 0 || column >= columns_) return -1;
-    for (int row = rows_ - 1; row >= 0; --row) {
-        if (grid_[row][column] == '.') return row;
-    }
-    return -1;
+    return nextRow_[column];
 }
 
 // Zuerst Symbol und Spalte validieren; eine ungültige Eingabe ändert
@@ -72,16 +71,18 @@ bool Board::drop(int column, char symbol, int& rowPlaced) {
     rowPlaced = nextFreeRow(column);
     if (rowPlaced == -1) return false;
     grid_[rowPlaced][column] = symbol;
+    --nextRow_[column];
+    ++tokens_;
     return true;
 }
 
 // Nur die oberste Hantel einer Spalte darf entfernt werden.
 bool Board::undo(int row, int column) {
     if (!inside(row, column) || grid_[row][column] == '.') return false;
-    for (int r = 0; r < row; ++r) {
-        if (grid_[r][column] != '.') return false; // nur oberster Stein
-    }
+    if (row != nextRow_[column] + 1) return false; // nur oberster Stein
     grid_[row][column] = '.';
+    ++nextRow_[column];
+    --tokens_;
     return true;
 }
 
@@ -143,11 +144,7 @@ vector<pair<int, int>> Board::winningCells(int row, int column,
 }
 
 int Board::tokenCount() const {
-    int count = 0;
-    for (const auto& row : grid_) {
-        for (char cell : row) if (cell != '.') ++count;
-    }
-    return count;
+    return tokens_;
 }
 
 // Remis ist möglich, wenn kein Feld mehr frei ist.

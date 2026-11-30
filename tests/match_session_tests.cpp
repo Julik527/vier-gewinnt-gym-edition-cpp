@@ -275,6 +275,23 @@ int main() {
                    "no duplicated or lost scores after reload");
         }
 
+        {
+            // Ranking is bounded and deterministic, also for equal scores.
+            ofstream ranking("data/ranking.txt");
+            ranking << "\"Zoe\" 9\n\"Ada\" 9\n\"Ben\" 5\n\"Carl\" 0\n";
+            ranking.close();
+            MatchSession ranked;
+            verify(ranked.loadScores("data/ranking.txt"), "ranking fixture");
+            verify(ranked.topScores(0).empty(), "zero ranking limit");
+            const auto top = ranked.topScores(2);
+            verify(top.size() == 2 && top[0] == make_pair(string("Ada"), 9)
+                   && top[1] == make_pair(string("Zoe"), 9), "ranking order and tie");
+            const auto all = ranked.topScores(100);
+            verify(all.size() == 4 && all[2].first == "Ben" && all[3].first == "Carl",
+                   "ranking limit above number of entries");
+            verify(ranked.wins("Zoe") == 9, "ranking never mutates scores");
+        }
+
         fs::current_path(original);
         fs::remove_all(temp);
         cout << "MatchSession: GYM1, invalid files, atomic save, 2/4 players, "

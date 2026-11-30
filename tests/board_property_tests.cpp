@@ -98,6 +98,11 @@ void verifyBoard(const Board& board, const std::vector<std::string>& expected, i
     require(board.tokenCount() == count, "Falscher Steinzaehler");
     require(board.isFull() == (count == board.rows() * board.columns()),
             "Falsche Voll-Erkennung");
+    for (int col = 0; col < board.columns(); ++col) {
+        int free = board.rows() - 1;
+        while (free >= 0 && expected[free][col] != '.') --free;
+        require(board.nextFreeRow(col) == free, "Spaltencache weicht vom Referenzmodell ab");
+    }
     for (int row = 0; row < board.rows(); ++row) {
         for (int col = 0; col < board.columns(); ++col) {
             require(board.cells()[row][col] == expected[row][col],
@@ -163,6 +168,22 @@ void exercise(int players, std::mt19937& random, int gameNumber) {
         }
     }
     require(board.isFull(), "Vollstaendiges Spielbrett nicht als voll erkannt");
+    Board copied(board);
+    Board assigned(2);
+    assigned = copied;
+    Board moved(std::move(copied));
+    verifyBoard(assigned, expected, inserted);
+    verifyBoard(moved, expected, inserted);
+    // Vollständiges Leeren in zufälliger Spaltenreihenfolge; Original bleibt voll.
+    while (inserted > 0) {
+        int col = columns(random);
+        while (assigned.nextFreeRow(col) == assigned.rows() - 1) col = columns(random);
+        const int row = assigned.nextFreeRow(col) + 1;
+        require(assigned.undo(row, col), "Undo nach Kopie");
+        expected[row][col] = '.';
+        verifyBoard(assigned, expected, --inserted);
+    }
+    require(board.isFull() && moved.isFull(), "Kopien teilen keinen mutierbaren Zustand");
     for (int col = 0; col < board.columns(); ++col) {
         int placed = 27;
         require(board.nextFreeRow(col) == -1, "Gefuellte Spalte hat freien Platz");

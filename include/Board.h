@@ -21,6 +21,7 @@
  */
 
 #pragma once
+#include <array>
 #include <utility>
 #include <vector>
 
@@ -32,6 +33,9 @@ private:
     int columns_;
     // grid_[zeile][spalte] speichert ausschließlich '.', 'R', 'B', 'G' oder 'Y'.
     std::vector<std::vector<char>> grid_;
+    // Schwerkraft-Invariante: nächste freie Zeile und belegte Felder.
+    std::array<int, 11> nextRow_{};
+    int tokens_ = 0;
 
     bool inside(int row, int column) const;
     int countDirection(int row, int column, int dRow, int dColumn, char symbol) const;

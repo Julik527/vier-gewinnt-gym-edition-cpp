@@ -40,7 +40,7 @@ flowchart TD
 
 | Baustein | Wichtige Daten | Wesentliche Methoden und Funktionen |
 |:--|:--|:--|
-| `Board` | `rows_`, `columns_`, `grid_` | `nextFreeRow`, `drop`, `undo`, `hasWon`, `winningCells`, `isFull` |
+| `Board` | `rows_`, `columns_`, `grid_`, `nextRow_`, `tokens_` | `nextFreeRow`, `drop`, `undo`, `hasWon`, `winningCells`, `isFull` |
 | `Player` | Name, Symbol | `getName`, `getSymbol` |
 | `Game` | Ein Board, 2–4 Player, `vector<Move>`, Highscore-Map, Rundenzustand | `run`, `newGame`, `play`, `rematch`, `saveGame`, `loadGame` |
 | `MatchSession` | Ein Board, 2–4 Player, `vector<GymMove>`, Score-Map, Gewinnlinie | `begin`, `drop`, `undo`, `rematch`, `save`, `load`, `saveScores` |
@@ -58,7 +58,7 @@ flowchart TD
 
 ## Ein gültiger Spielzug
 
-Die Oberfläche wandelt eine Spaltenauswahl in einen nullbasierten Index um. `Board::nextFreeRow` sucht von unten nach Platz. `Board::drop` setzt ein Symbol. `gym::playMove` merkt sich den Zug, prüft `hasWon`, danach `isFull` und wechselt bei weiterlaufender Partie den Spieler. Ungültige Züge ändern weder Raster noch Zugfolge.
+Die Oberfläche wandelt eine Spaltenauswahl in einen nullbasierten Index um. `Board::nextFreeRow` liest die zwischengespeicherte nächste freie Zeile in konstanter Zeit; Drop und Undo halten Spaltencache und Steinzahl synchron. `Board::drop` setzt ein Symbol. `gym::playMove` merkt sich den Zug, prüft `hasWon`, danach `isFull` und wechselt bei weiterlaufender Partie den Spieler. Ungültige Züge ändern weder Raster noch Zugfolge.
 
 In der GUI berechnet `App` zunächst die Zielzeile und zeigt bei aktiver Animation eine fallende Hantel. Erst nach dem Fall übernimmt `MatchSession::drop` den Zug in den Spielzustand. Währenddessen blockiert die GUI weitere Spielaktionen. Die Konsole erzeugt ihre Animationsbilder in `console_ui`, ohne eine Grafikbibliothek zu benötigen.
 
@@ -77,6 +77,10 @@ Konsole, 2D und 3D verwenden `data/savegame.txt` im Format `GYM1` und `data/high
 Ein fehlgeschlagener Schreibvorgang bleibt sichtbar. Neue Runde, Revanche sowie Laden von Partie oder Bestenliste bleiben bis zur erfolgreichen Wiederholung gesperrt. Beide GUIs bieten Wiederholung per Schaltfläche bzw. R auf Ergebnis- und Menüseite. Beenden ohne Speicherung erfordert bei ausstehendem Highscore eine bewusste Bestätigung. Beschädigte Highscore-Dateien werden durch die GUI nicht still überschrieben. Die automatische Gewinnspeicherung liest die gültige aktuelle Bestenliste und ergänzt genau einen ausstehenden Sieg. Dadurch bleiben zwischenzeitlich sequenziell gespeicherte Punkte erhalten; V8.3 ergänzt die prozessübergreifende Sperre auch für die Konsole. GYM1 und die Schul-Menüstruktur bleiben unverändert.
 
 Die Sperrdatei `data/highscore.txt.lock` bleibt absichtlich bestehen. Windows verwendet einen exklusiven Handle, POSIX flock. Nach etwa zwei Sekunden Wartezeit meldet ein blockierter Writer einen Fehler; der Sieg bleibt im RAM vorgemerkt. Alle aktuellen Writer lesen unter derselben Sperre, validieren und ersetzen die Bestenliste. Alte Programmversionen, externe Editoren, Netzwerkdateisysteme und Stromausfall sind nicht durch diese Garantie abgedeckt. Details: [V8.3](V83_SECURITY_CONCURRENCY.md).
+
+## V8.4: Architektur und Performance
+
+Der Board-Kern hält Raster, freie Spaltenzeilen und Steinzahl als Invariante. Die Schnittstelle sowie Siegprüfung und GYM1 bleiben unverändert. Die KI nutzt `GymAiSearch.h` als internes Modul für 69 vorberechnete Bewertungsfenster und eine pro Suche begrenzte Transpositionstabelle. Volle Rot-/Blau-Bitmasken, Tiefe und Seite am Zug werden geprüft; Hashkollisionen dürfen keine falschen Treffer liefern. Die 2D-Bestenliste rendert einen begrenzten, beim Öffnen erstellten Snapshot aus `MatchSession::topScores`. Kein Sortieren der gesamten Liste pro Frame. Details und Messmethodik: [V8.4](V84_ARCHITECTURE_PERFORMANCE.md).
 
 ## Grenzen und offene Arbeiten
 

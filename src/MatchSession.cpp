@@ -127,6 +127,16 @@ int MatchSession::wins(const string& name) const {
     return found == scores_.end() ? 0 : found->second;
 }
 
+vector<pair<string, int>> MatchSession::topScores(size_t limit) const {
+    vector<pair<string, int>> result(std::min(limit, scores_.size()));
+    if (result.empty()) return result;
+    std::partial_sort_copy(scores_.begin(), scores_.end(), result.begin(), result.end(),
+        [](const auto& a, const auto& b) {
+            return a.second != b.second ? a.second > b.second : a.first < b.first;
+        });
+    return result;
+}
+
 bool MatchSession::save(const string& path) const {
     return active_ && gym::writeGame(path, board_, players_, moves_, current_);
 }
