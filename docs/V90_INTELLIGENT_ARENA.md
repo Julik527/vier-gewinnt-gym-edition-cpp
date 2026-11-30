@@ -27,6 +27,6 @@ Pro Stufe und gesamt: Siege, Niederlagen, Remis, Anzahl abgeschlossener Duelle, 
 `ArenaSession` (grafikfrei) → Board, GymAi, GymReplay, ScoreFile. `ArenaMain.cpp` → SFML, GymHud, GymPlatform. Worker liefert nur KI-Entscheidung und Zeitmessung, UI-Thread verarbeitet sie. Keine neuen Drittanbieterabhängigkeiten. Die beendete KI-Suche kann beim Schließen kurz abgewartet werden; kein Abbruchsignal. Dateisperren können bei Konflikt bis etwa zwei Sekunden blockieren.
 
 - Unit-Tests: Reihenfolge, ungültige Züge, echte KI, Paar-Undo, Gewinn/Niederlage/Remis, Replay-Isolation, Neustart, veraltete Statistik-Snapshots, beschädigte Datei, Retry und Deltaintegrität.
-- Headless GUI-Self-Test und Linux/Xvfb-Fenstertest mit asynchronem KI-Zug; Windows-Kandidaten-ZIP aus geprüfter EXE, DLLs, Anleitung, Commit-ID und SHA-256.
+- Headless GUI-Self-Test und Linux/Xvfb-Fenstertest mit asynchronem KI-Zug, Undo, Ergebnisanzeige, Replay-Ansichten und erneuter Statistiklesung in isoliertem Temp-Ordner; Windows-Kandidaten-ZIP aus geprüfter EXE, DLLs, Anleitung, Commit-ID und SHA-256.
 - Bestehende C++-, GUI-, Schul-ZIP- und Dokumentenprüfungen müssen grün sein. Manuelle Bedienung, visuelle Abnahme, reale Windows-Installation und Profiling bleiben gesonderte Abnahmepunkte.
 - Keine neue 3D-KI, keine persistente Replay-Bibliothek, kein Arena-Audio, kein Netzwerkmodus. Die bestehenden vier Programme, Schulunterlagen, Speicherformate und F5-Profile bleiben erhalten.

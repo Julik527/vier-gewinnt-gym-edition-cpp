@@ -35,8 +35,10 @@ void aiWin(ArenaSession& game) {
 int main() {
     const auto temp = fs::temp_directory_path() /
         ("gym-arena-" + std::to_string(std::chrono::steady_clock::now().time_since_epoch().count()));
+    bool created = false;
     try {
-        check(fs::create_directory(temp), "isolated temp directory");
+        created = fs::create_directory(temp);
+        check(created, "isolated temp directory");
         const auto path = (temp / "stats.txt").u8string();
         ArenaSession game(path);
         check(game.refreshStats() && game.totalStatistics().played() == 0, "empty stats");
@@ -90,7 +92,7 @@ int main() {
         return 0;
     } catch (const std::exception& e) {
         std::error_code ignored;
-        fs::remove_all(temp, ignored);
+        if (created) fs::remove_all(temp, ignored);
         std::cerr << e.what() << '\n';
         return 1;
     }

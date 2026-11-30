@@ -59,9 +59,9 @@ public:
     }
     void run(bool smoke) {
         sf::Clock clock;
-        int frames = 0;
+        int frames = 0, smokePhase = 0;
         if (smoke) {
-            if (!game_.start(AiLevel::Easy) || !game_.humanMove(3))
+            if (!game_.start(AiLevel::Normal) || !game_.humanMove(3))
                 throw std::runtime_error("Arena smoke setup");
             launchAi();
         }
@@ -88,9 +88,40 @@ public:
             }
             draw();
             if (smoke && ++frames >= 12 && !worker_.valid()) {
-                if (game_.board().tokenCount() != 2 || game_.turn() != 'R' || aiError_)
-                    throw std::runtime_error("Arena smoke AI move not applied");
-                window_.close();
+                if (smokePhase == 0) {
+                    if (game_.board().tokenCount() != 2 || game_.turn() != 'R' || aiError_)
+                        throw std::runtime_error("Arena smoke AI move not applied");
+                    if (!game_.undoPair() || game_.board().tokenCount() != 0 ||
+                        !game_.start(AiLevel::Easy))
+                        throw std::runtime_error("Arena smoke undo failed");
+                    // Script a legal result, using only the isolated smoke-test file.
+                    for (int col = 0; col < 3; ++col)
+                        if (!game_.humanMove(col) || !game_.aiMove(6))
+                            throw std::runtime_error("Arena smoke fixture failed");
+                    if (!game_.humanMove(3) || game_.outcome() != ArenaOutcome::HumanWin ||
+                        game_.pendingStats() || game_.totalStatistics().wins != 1)
+                        throw std::runtime_error("Arena smoke result failed");
+                    smokePhase = 1; frames = 0;
+                } else if (smokePhase == 1) {
+                    act(Action::Replay);
+                    if (!replay_ || replay_->position() != 0)
+                        throw std::runtime_error("Arena smoke replay opening failed");
+                    act(Action::Next);
+                    if (replay_->position() != 1 || game_.board().tokenCount() != 7)
+                        throw std::runtime_error("Arena smoke replay isolation failed");
+                    smokePhase = 2; frames = 0;
+                } else if (smokePhase == 2) {
+                    act(Action::Last);
+                    if (!replay_ || replay_->position() != 7 ||
+                        replay_->board().cells() != game_.board().cells())
+                        throw std::runtime_error("Arena smoke final replay failed");
+                    smokePhase = 3; frames = 0;
+                } else if (smokePhase == 3) {
+                    act(Action::Back);
+                    if (replay_ || !game_.refreshStats() || game_.totalStatistics().wins != 1)
+                        throw std::runtime_error("Arena smoke statistics failed");
+                    smokePhase = 4; frames = 0;
+                } else window_.close();
             }
             if (smoke && frames >= 600) throw std::runtime_error("Arena smoke timeout");
         }
@@ -371,12 +402,29 @@ int main(int argc,char** argv) {
             if (!game.aiMove(choice.column)||game.board().tokenCount()!=2) return 1;
             std::cout<<"Arena headless: OK\n"; return 0;
         }
-        if (!smoke) {
-            std::error_code error;
-            std::filesystem::create_directories("data",error);
+        if (smoke) {
+            // A unique directory prevents the window test from modifying user data.
+            const auto temp = std::filesystem::temp_directory_path() /
+                ("gym-arena-window-" + std::to_string(
+                    std::chrono::steady_clock::now().time_since_epoch().count()));
+            if (!std::filesystem::create_directory(temp))
+                throw std::runtime_error("Arena smoke temp directory collision");
+            try {
+                ArenaApp app((temp / "stats.txt").u8string(),true);
+                app.run(true);
+            } catch (...) {
+                std::error_code ignored;
+                std::filesystem::remove_all(temp,ignored);
+                throw;
+            }
+            std::filesystem::remove_all(temp);
+            std::cout<<"Arena window: async AI, undo, result, replay and statistics OK\n";
+            return 0;
         }
-        ArenaApp app("data/arena_stats.txt",smoke);
-        app.run(smoke);
+        std::error_code error;
+        std::filesystem::create_directories("data",error);
+        ArenaApp app("data/arena_stats.txt");
+        app.run(false);
         return 0;
     } catch (const std::exception& e) {
         std::cerr<<"Intelligent Arena: "<<e.what()<<'\n';
