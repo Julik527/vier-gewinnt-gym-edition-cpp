@@ -11,6 +11,7 @@
 #include "GymHud.h"
 #include "GymPlatform.h"
 #include <SFML/Graphics.hpp>
+#include <algorithm>
 #include <chrono>
 #include <filesystem>
 #include <future>
@@ -18,6 +19,7 @@
 #include <optional>
 #include <stdexcept>
 #include <string>
+#include <utility>
 #include <vector>
 
 namespace {
@@ -261,13 +263,23 @@ private:
     void drawBoard(const Board& board) {
         rect(BX-14,BY-10,7*Cell+28,6*Cell+20,panel,border);
         for (int col=0;col<7;++col) label(std::to_string(col+1),BX+col*Cell+31,BY-39,19,muted,true);
+        std::vector<std::pair<int,int>> winLine;
+        if (!playing() && (!replay_ || replay_->position() == replay_->totalMoves())) {
+            for (int row=0;row<6 && winLine.empty();++row)
+                for (int col=0;col<7 && winLine.empty();++col) {
+                    const char token=board.cells()[row][col];
+                    if (token!='.' && board.hasWon(row,col,token))
+                        winLine=board.winningCells(row,col,token);
+                }
+        }
         for (int row=0;row<6;++row) for (int col=0;col<7;++col) {
             const char token=board.cells()[row][col];
             sf::CircleShape shape(31.f);
             shape.setPosition({BX+col*Cell+9,BY+row*Cell+9});
             shape.setFillColor(token=='R'?blue:token=='B'?gold:dark);
-            shape.setOutlineThickness(2.f);
-            shape.setOutlineColor(token=='.'?border:white);
+            const bool winning=std::find(winLine.begin(),winLine.end(),std::make_pair(row,col))!=winLine.end();
+            shape.setOutlineThickness(winning?5.f:2.f);
+            shape.setOutlineColor(winning?green:token=='.'?border:white);
             window_.draw(shape);
             if (token!='.') label(token=='R'?"DU":"KI",BX+col*Cell+23,BY+row*Cell+27,15,
                                   token=='R'?white:dark,true,40);

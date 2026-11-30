@@ -66,6 +66,12 @@ int main() {
         humanWin(other);
         check(other.totalStatistics().played() == 3, "stale snapshot merged");
         check(game.refreshStats() && game.totalStatistics().played() == 3, "refresh");
+        check(game.start(AiLevel::Normal), "draw fixture start");
+        const int drawMoves[] = {1,0,0,6,4,0,3,2,1,1,0,5,0,4,1,4,5,5,5,4,4,5,0,3,5,2,6,6,3,1,6,1,4,6,6,3,3,3,2,2,2,2};
+        for (std::size_t i = 0; i < 42; ++i)
+            check(i % 2 == 0 ? game.humanMove(drawMoves[i]) : game.aiMove(drawMoves[i]), "draw move");
+        check(game.outcome() == ArenaOutcome::Draw && game.statistics(AiLevel::Normal).draws == 1, "draw saved");
+        check(game.replay().totalMoves() == 42 && game.totalStatistics().played() == 4, "draw replay");
         const std::string corrupt = "\"unknown\" 4\n";
         { std::ofstream out(fs::u8path(path)); out << corrupt; }
         check(!game.refreshStats() && !game.statsReadable(), "invalid stats rejected");
@@ -75,12 +81,12 @@ int main() {
         check(!game.retryStats(), "invalid data blocks retry");
         { std::ifstream in(fs::u8path(path)); std::string actual((std::istreambuf_iterator<char>(in)), {});
           check(actual == corrupt, "corrupt original preserved"); }
-        { std::ofstream out(fs::u8path(path)); out << "\"easy.win\" 1\n\"hard.loss\" 1\n\"normal.win\" 1\n"; }
+        { std::ofstream out(fs::u8path(path)); out << "\"easy.win\" 1\n\"hard.loss\" 1\n\"normal.win\" 1\n\"normal.draw\" 1\n"; }
         check(game.retryStats() && game.retryStats(), "repair and idempotent retry");
-        check(game.totalStatistics().played() == 4 && game.statistics(AiLevel::Easy).wins == 2, "one delta");
-        check(game.start(AiLevel::Normal) && game.totalStatistics().played() == 4, "new round no count");
+        check(game.totalStatistics().played() == 5 && game.statistics(AiLevel::Easy).wins == 2, "one delta");
+        check(game.start(AiLevel::Normal) && game.totalStatistics().played() == 5, "new round no count");
         fs::remove_all(temp);
-        std::cout << "Arena: turns, actual AI, undo, replay, restart, delta and repair OK.\n";
+        std::cout << "Arena: turns, actual AI, undo, win/loss/draw, replay, restart, delta and repair OK.\n";
         return 0;
     } catch (const std::exception& e) {
         std::error_code ignored;

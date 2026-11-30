@@ -82,12 +82,16 @@ Die Sperrdatei `data/highscore.txt.lock` bleibt absichtlich bestehen. Windows ve
 
 Der Board-Kern hält Raster, freie Spaltenzeilen und Steinzahl als Invariante. Die Schnittstelle sowie Siegprüfung und GYM1 bleiben unverändert. Die KI nutzt `GymAiSearch.h` als internes Modul für 69 vorberechnete Bewertungsfenster und eine pro Suche begrenzte Transpositionstabelle. Volle Rot-/Blau-Bitmasken, Tiefe und Seite am Zug werden geprüft; Hashkollisionen dürfen keine falschen Treffer liefern. Die 2D-Bestenliste rendert einen begrenzten, beim Öffnen erstellten Snapshot aus `MatchSession::topScores`. Kein Sortieren der gesamten Liste pro Frame. Details und Messmethodik: [V8.4](V84_ARCHITECTURE_PERFORMANCE.md).
 
+## V9.0: Intelligent Arena
+
+`vier-gewinnt-arena` ist ein zusätzlicher SFML-2D-Prozess. `ArenaSession` kapselt Board, Zugfolge, Ergebnis und Ergebnisstatistik ohne Grafikabhängigkeit. `GymAi` läuft auf einer Kopie asynchron; der UI-Thread übernimmt ausschließlich legale Ergebnisse. `MatchReplay` zeigt isolierte Snapshots abgeschlossener Duelle. Die Statistik nutzt die vorhandene transaktionale ScoreFile-Infrastruktur mit getrenntem Dateinamen und neun zulässigen Schlüsseln. [Details](V90_INTELLIGENT_ARENA.md).
+
 ## Grenzen und offene Arbeiten
 
 - Das `GYM1`-Format speichert keine laufende Revanche-Rundennummer. Nach dem Laden beginnt die Anzeige bei Runde 1.
 - Das 24-Byte-Limit für Namen ist bei UTF-8 nicht gleichbedeutend mit 24 sichtbaren Buchstaben.
 - Zugverwaltung und GYM1-Validierung sind gemeinsam. Menüs, Rundensteuerung und Highscore-Fehlerbehandlung bleiben getrennt.
-- Es gibt keine eigenständige 3D-Engine und keinen Netzwerkmodus. Der KI-Gegner ist ein optionaler Konsolenmodus.
+- Es gibt keine eigenständige 3D-Engine und keinen Netzwerkmodus. Der KI-Gegner ist als optionaler Konsolenmodus und eigenständige grafische Arena verfügbar.
 - Interaktive Zielgeräteprüfung und Unterrichtserklärung stehen noch aus.
 
 Weitere Belege: [Entwicklungsprotokoll](https://github.com/Julik527/vier-gewinnt-gym-edition-cpp/blob/6680d98ff3cf0371d8b013800a234e9fdb5e579b/docs/DEVELOPMENT_LOG_2026-10-28.md), [Qualität](QUALITY_AND_TESTS.md), [GUI-Testplan](pruefung/GUI_TESTPLAN.md).

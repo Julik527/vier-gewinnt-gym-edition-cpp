@@ -21,6 +21,8 @@ Die [Windows-Anleitung](WINDOWS_QUICKSTART.md) enthält Installation und Fehlerd
 
 Die Presets stehen in [CMakePresets.json](../CMakePresets.json). Alle Profile verwenden dieselbe Compiler- und Debuggerumgebung, aber getrennte Build-Ordner.
 
+Die Intelligent Arena V9.0 nutzt das vorhandene `gui2d`-Preset und ein separates Ziel `vier-gewinnt-arena`. Start über das Terminal nach dem Build (siehe [Anleitung](V90_INTELLIGENT_ARENA.md)); die vier bisherigen F5-Profile bleiben unverändert.
+
 ## Fehler eingrenzen
 
 - Bei einem Build-Fehler zuerst die erste konkrete Fehlermeldung im Terminal prüfen.
