@@ -72,6 +72,10 @@ Konsole, 2D und 3D verwenden `data/savegame.txt` im Format `GYM1` und `data/high
 
 `gym::writeSafely` schreibt zuerst eine temporäre Datei im Zielordner. Unter Windows ersetzt `MoveFileExW` das Ziel, unter anderen unterstützten Systemen `std::filesystem::rename`. Tests prüfen auch blockierte Temp-Dateien. Temporäre Dateien verwenden nun einen eindeutigen Suffix; die zuvor geteilte `.tmp`-Datei blockiert andere Aufrufe nicht mehr. `gym::parseScores` in `include/ScoreFile.h` prüft Highscore-Datensätze streng und verwirft die komplette Liste bei kaputten, doppelten oder abgeschnittenen Einträgen. Ein Datei-Ersatz ist **keine** Transaktion zwischen gleichzeitig gestarteten Spielinstanzen und garantiert nicht in allen Situationen vollständige Stromausfallsicherheit. Gleichzeitige Prozesse werden nicht durch eine Sperrdatei koordiniert. Der Demonstrationsstarter führt GUI und Konsole deshalb nacheinander aus.
 
+### V8.2-Kandidat: ausstehende GUI-Highscores
+
+Ein fehlgeschlagener Schreibvorgang bleibt sichtbar. Neue Runde, Revanche sowie Laden von Partie oder Bestenliste bleiben bis zur erfolgreichen Wiederholung gesperrt. Beide GUIs bieten Wiederholung per Schaltfläche bzw. R auf Ergebnis- und Menüseite. Beenden ohne Speicherung erfordert bei ausstehendem Highscore eine bewusste Bestätigung. Beschädigte Highscore-Dateien werden durch die GUI nicht still überschrieben. Die automatische Gewinnspeicherung liest die gültige aktuelle Bestenliste und ergänzt genau einen ausstehenden Sieg. Dadurch bleiben zwischenzeitlich sequenziell gespeicherte Punkte erhalten; eine prozessübergreifende Sperre für echte parallele Schreibzugriffe fehlt weiterhin. Pflichtkonsole und GYM1 bleiben unverändert.
+
 ## Grenzen und offene Arbeiten
 
 - Das `GYM1`-Format speichert keine laufende Revanche-Rundennummer. Nach dem Laden beginnt die Anzeige bei Runde 1.

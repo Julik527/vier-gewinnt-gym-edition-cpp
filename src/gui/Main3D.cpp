@@ -119,7 +119,7 @@ public:
                 if(event->is<sf::Event::Closed>()) {
                     if(match_.active() && dropActive_) {
                         notice("WARTEN BIS DER SPIELSTEIN LIEGT");
-                    } else if(match_.active()) page_=Page::ConfirmExit;
+                    } else if(match_.active() || !match_.scoreSaved()) page_=Page::ConfirmExit;
                     else window_.close();
                 }
                 if(const auto* key=event->getIf<sf::Event::KeyPressed>()) keyPressed(key->code);
@@ -209,6 +209,7 @@ private:
         notice("MUSIKLAUTSTAERKE: "+to_string(volume_)+" %");
     }
     void startNames() {
+        if(!match_.scoreSaved()){page_=Page::Result;notice("HIGHSCORE ZUERST SICHERN");return;}
         names_.clear();nameInput_.clear();page_=Page::Names;
         notice("NAMEN EINGEBEN, ENTER BESTAETIGT");
     }
@@ -295,12 +296,18 @@ private:
             case 6: if(match_.active()&&!dropActive_&&match_.save())notice("SPIELSTAND GESPEICHERT");else notice("SPEICHERN NICHT MOEGLICH");break;
             case 7: if(match_.active()&&!dropActive_&&match_.undo())notice("LETZTER ZUG RUECKGAENGIG");else notice("RUECKGAENGIG NICHT MOEGLICH");break;
             case 8: startDrop();break;
-            case 9: if(match_.rematch()){page_=Page::Playing;selected_=match_.board().columns()/2;notice("REVANCHE GESTARTET");}break;
+            case 9:
+                if(match_.rematch()){page_=Page::Playing;selected_=match_.board().columns()/2;notice("REVANCHE GESTARTET");}
+                else if(!match_.scoreSaved())notice("HIGHSCORE ZUERST SICHERN");
+                break;
             case 10: musicToggle();break;
             case 11: volumeBy(-10);break;
             case 12: volumeBy(10);break;
             case 13: window_.close();break;
             case 14:
+                if(!match_.scoreSaved() && !match_.retryPendingScoreSave()) {
+                    page_=Page::Result;notice("HIGHSCORE NICHT GESPEICHERT");break;
+                }
                 if(!match_.active()) { window_.close(); break; }
                 if(dropActive_) { notice("STEIN WIRD NOCH GESETZT"); break; }
                 if(match_.save()) {
@@ -310,7 +317,7 @@ private:
                     notice("SPEICHERN FEHLGESCHLAGEN - PARTIE BLEIBT OFFEN");
                 }
                 break;
-            case 15: page_=match_.active()?Page::Playing:Page::Menu;break;
+            case 15: page_=!match_.scoreSaved()?Page::Result:match_.active()?Page::Playing:Page::Menu;break;
             case 20: playerCount_=2;break;
             case 21: playerCount_=3;break;
             case 22: playerCount_=4;break;
@@ -322,6 +329,7 @@ private:
                     notice("HIGHSCORE NOCH NICHT GESPEICHERT - DATEIZUGRIFF PRUEFEN");
                 break;
             case 17:
+                if(!match_.scoreSaved()){page_=Page::Result;notice("HIGHSCORE ZUERST SICHERN");break;}
                 if(match_.load()) {
                     selected_=match_.board().columns()/2;
                     page_=Page::Playing;
@@ -340,6 +348,7 @@ private:
         if(key==K::F9) {musicToggle();return;}
         if(key==K::F10) {volumeBy(-10);return;}
         if(key==K::F11) {volumeBy(10);return;}
+        if(key==K::R && !match_.scoreSaved() && (page_==Page::Result||page_==Page::Menu)){act(18);return;}
         if(key==K::Escape) {
             if(dropActive_) {notice("WARTEN BIS DER SPIELSTEIN LIEGT");return;}
             if(page_==Page::Intro)page_=Page::Menu;
@@ -614,7 +623,7 @@ private:
             for(size_t i=0;i<help.size();++i)text(help[i],100,275+61.f*i,20,muted);
         } else if(page_==Page::ConfirmExit) {
             text("SPIEL VERLASSEN?",95,222,39,white,true);
-            text("Deine laufende Runde ist noch nicht beendet.",96,288,21,muted);
+            text(!match_.scoreSaved()?"Der Highscore ist noch nicht gesichert.":"Deine laufende Runde ist noch nicht beendet.",96,288,21,muted);
         } else if(page_==Page::ConfirmNew||page_==Page::ConfirmLoad) {
             text(page_==Page::ConfirmNew?"NEUES MATCH?":"SPIELSTAND LADEN?",
                  95,222,37,white,true);
@@ -634,7 +643,8 @@ private:
             button("4 SPIELER",1100,362,300,22);
             button("NEUES MATCH",1100,455,300,1);
             button("SPIELSTAND LADEN",1100,515,300,3);
-            if(match_.active())button("RUNDE FORTSETZEN",1100,575,300,2);
+            if(!match_.scoreSaved())button("HIGHSCORE ERNEUT SICHERN",1100,575,300,18);
+            else if(match_.active())button("RUNDE FORTSETZEN",1100,575,300,2);
             button("STEUERUNG",1100,675,300,4);
         } else if(page_==Page::Names) {
             text("GIB DEINEN NAMEN EIN",1100,247,18,muted);

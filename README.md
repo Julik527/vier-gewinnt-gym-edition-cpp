@@ -74,6 +74,6 @@ Die tatsächlich verwendete Präsentationsfassung und die Abnahme durch die Lehr
 
 ## Tests und Nachweise
 
-[Tests und Qualität](docs/QUALITY_AND_TESTS.md) · [Abnahmekriterien](docs/RELEASE_ABNAHME.md) · [Änderungen](CHANGELOG.md) · [KI-Nutzung](school/KI_NUTZUNG.md) · [Lizenzen](docs/LICENSING.md)
+[V8.2-Audit und offene Risiken](docs/V82_INTEGRITY_AUDIT.md) · [Tests und Qualität](docs/QUALITY_AND_TESTS.md) · [Abnahmekriterien](docs/RELEASE_ABNAHME.md) · [Änderungen](CHANGELOG.md) · [KI-Nutzung](school/KI_NUTZUNG.md) · [Lizenzen](docs/LICENSING.md)
 
 Automatisierte Tests ersetzen keine praktische Vorführung auf dem Schul-PC. Die Originalunterlagen und früheren Prüfnachweise bleiben erhalten.

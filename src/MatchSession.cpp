@@ -33,6 +33,21 @@
 
 using namespace std;
 
+namespace {
+// Eine fehlende Datei ist ein erlaubter Erststart; beschädigte Daten sind es nicht.
+// Der Stream wird vor dem späteren atomaren Ersatz geschlossen (auch unter Windows).
+bool readExistingScores(const string& path, map<string, int>& scores, bool& exists) {
+    const auto target = std::filesystem::u8path(path);
+    error_code error;
+    exists = std::filesystem::exists(target, error);
+    if (error) return false;
+    if (!exists) return true;
+    if (!std::filesystem::is_regular_file(target, error) || error) return false;
+    ifstream in(target);
+    return in && gym::parseScores(in, scores, MatchSession::validName);
+}
+} // namespace
+
 MatchSession::MatchSession() {
     error_code error;
     std::filesystem::create_directories("data", error);
@@ -52,6 +67,7 @@ bool MatchSession::begin(const vector<string>& names) {
         if (std::find(names.begin(), names.begin() + static_cast<std::ptrdiff_t>(i), names[i])
             != names.begin() + static_cast<std::ptrdiff_t>(i)) return false;
     }
+    if (!scoreSaved_) return false; // Erst den ausstehenden Sieg sichern.
     vector<Player> next;
     for (size_t i = 0; i < names.size(); ++i)
         next.emplace_back(names[i], gym::playerSymbols[i]);
@@ -81,8 +97,12 @@ bool MatchSession::drop(int column) {
         winner_ = players_[current_].getName();
         winLine_ = board_.winningCells(last.row, last.column, players_[current_].getSymbol());
         auto& victories = scores_[winner_];
-        if (victories < numeric_limits<int>::max()) ++victories;
-        scoreSaved_ = saveScores();
+        // Beim bereits gesättigten Zähler gibt es keinen zusätzlichen Siegpunkt.
+        if (victories < numeric_limits<int>::max()) {
+            ++victories;
+            scoreSaved_ = false;
+            retryPendingScoreSave();
+        }
     } else if (result == gym::TurnResult::Draw) {
         finished_ = true;
         active_ = false;
@@ -97,7 +117,7 @@ bool MatchSession::undo() {
 }
 
 bool MatchSession::rematch() {
-    if (!finished_ || players_.empty()) return false;
+    if (!finished_ || players_.empty() || !scoreSaved_) return false;
     board_ = Board(static_cast<int>(players_.size()));
     moves_.clear();
     winLine_.clear();
@@ -110,12 +130,31 @@ bool MatchSession::rematch() {
     return true;
 }
 
-// Wiederholt NUR das Schreiben. Der Sieg wurde bei drop() bereits gezählt.
+// Der lokale Sieg ist vorgemerkt. Auf Platte wird nur dieser eine Sieg
+// auf die zuletzt gültig gelesene Liste angewendet, nicht ein alter Snapshot.
+// Lesen und Ersetzen sind noch keine prozessübergreifende Transaktion.
 bool MatchSession::retryPendingScoreSave() {
-    if(scoreSaved_) return true;
-    if(!finished_ || winner_.empty()) return false;
-    scoreSaved_=saveScores();
-    return scoreSaved_;
+    if (scoreSaved_) return true;
+    if (!finished_ || winner_.empty()) return false;
+    try {
+        const string path = "data/highscore.txt";
+        map<string, int> latest;
+        bool exists = false;
+        if (!readExistingScores(path, latest, exists)) return false;
+        if (exists) {
+            auto& victories = latest[winner_];
+            if (victories < numeric_limits<int>::max()) ++victories;
+        } else {
+            // Kein Datenträgerstand vorhanden: lokaler Snapshot enthält den Sieg bereits.
+            latest = scores_;
+        }
+        if (!gym::writeScores(path, latest)) return false;
+        scores_.swap(latest);
+        scoreSaved_ = true;
+        return true;
+    } catch (...) {
+        return false;
+    }
 }
 
 int MatchSession::wins(const string& name) const {
@@ -129,7 +168,7 @@ bool MatchSession::save(const string& path) const {
 
 bool MatchSession::load(const string& path) {
     gym::SavedGame saved;
-    if (!gym::readGame(path, saved)) return false;
+    if (!scoreSaved_ || !gym::readGame(path, saved)) return false;
 
     board_ = std::move(saved.board);
     players_ = std::move(saved.players);
@@ -145,6 +184,7 @@ bool MatchSession::load(const string& path) {
 }
 
 bool MatchSession::loadScores(const string& path) {
+    if (!scoreSaved_) return false;
     ifstream in(std::filesystem::u8path(path));
     if (!in) return false;
     map<string, int> next;
@@ -154,5 +194,15 @@ bool MatchSession::loadScores(const string& path) {
 }
 
 bool MatchSession::saveScores(const string& path) const {
-    return gym::writeScores(path, scores_);
+    // Expliziter Snapshot-Export; die automatische Gewinnspeicherung nutzt
+    // ausschließlich retryPendingScoreSave(), damit kein Sieg doppelt gezählt wird.
+    if (!scoreSaved_) return false;
+    try {
+        map<string, int> verified;
+        bool exists = false;
+        if (!readExistingScores(path, verified, exists)) return false;
+        return gym::writeScores(path, scores_);
+    } catch (...) {
+        return false;
+    }
 }
