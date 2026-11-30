@@ -2,6 +2,8 @@
 
 ## In Entwicklung
 
+- V8.2-Kandidat: Ausstehende GUI-Highscores bleiben bis zur erfolgreichen Sicherung sichtbar; Revanche, Neustart und Laden sind bis dahin gesperrt. Beide GUIs ermöglichen Wiederholung; beschädigte Highscore-Dateien werden nicht still ersetzt. Regressionstests und Auditstatus ergänzt. Keine Freigabe vor CI und praktischer Abnahme.
+
 - KI: direkt spielbare Bedrohungen bewerten, Normal/Schwer bis Tiefe 4/7, Suchzüge per Undo, Zugtipps und Rücknahme eines Zugpaars; Replay markiert finale Gewinnzellen.
 
 - Gemeinsame Zugverwaltung und GYM1-Validierung für Konsole und Grafikversionen.

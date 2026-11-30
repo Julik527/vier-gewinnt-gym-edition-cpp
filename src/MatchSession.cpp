@@ -52,6 +52,7 @@ bool MatchSession::begin(const vector<string>& names) {
         if (std::find(names.begin(), names.begin() + static_cast<std::ptrdiff_t>(i), names[i])
             != names.begin() + static_cast<std::ptrdiff_t>(i)) return false;
     }
+    if (!scoreSaved_) return false; // Erst den ausstehenden Sieg sichern.
     vector<Player> next;
     for (size_t i = 0; i < names.size(); ++i)
         next.emplace_back(names[i], gym::playerSymbols[i]);
@@ -97,7 +98,7 @@ bool MatchSession::undo() {
 }
 
 bool MatchSession::rematch() {
-    if (!finished_ || players_.empty()) return false;
+    if (!finished_ || players_.empty() || !scoreSaved_) return false;
     board_ = Board(static_cast<int>(players_.size()));
     moves_.clear();
     winLine_.clear();
@@ -129,7 +130,7 @@ bool MatchSession::save(const string& path) const {
 
 bool MatchSession::load(const string& path) {
     gym::SavedGame saved;
-    if (!gym::readGame(path, saved)) return false;
+    if (!scoreSaved_ || !gym::readGame(path, saved)) return false;
 
     board_ = std::move(saved.board);
     players_ = std::move(saved.players);
@@ -145,6 +146,7 @@ bool MatchSession::load(const string& path) {
 }
 
 bool MatchSession::loadScores(const string& path) {
+    if (!scoreSaved_) return false;
     ifstream in(std::filesystem::u8path(path));
     if (!in) return false;
     map<string, int> next;
@@ -154,5 +156,17 @@ bool MatchSession::loadScores(const string& path) {
 }
 
 bool MatchSession::saveScores(const string& path) const {
+    // Vorhandene beschädigte oder unlesbare Daten niemals still ersetzen.
+    // Dies ist keine Sperre gegen konkurrierende Prozesse.
+    const auto target = std::filesystem::u8path(path);
+    error_code error;
+    const bool exists = std::filesystem::exists(target, error);
+    if (error) return false;
+    if (exists) {
+        if (!std::filesystem::is_regular_file(target, error) || error) return false;
+        ifstream in(target);
+        map<string, int> verified;
+        if (!in || !gym::parseScores(in, verified, validName)) return false;
+    }
     return gym::writeScores(path, scores_);
 }

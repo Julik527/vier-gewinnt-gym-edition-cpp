@@ -213,12 +213,34 @@ int main() {
             verify(!pending.scoreSaved(), "failed automatic score save is visible");
             verify(pending.wins("Ada") == 1, "win credited once in memory");
             verify(!pending.retryPendingScoreSave(), "retry fails while blocked");
+            verify(!pending.rematch(), "pending win blocks rematch");
+            verify(!pending.begin({"Other", "Player"}), "pending win blocks new game");
+            verify(!pending.load("data/savegame.txt"), "pending win blocks game load");
+            verify(!pending.loadScores(unicodeScore), "pending win blocks score reload");
+            verify(!pending.scoreSaved() && pending.finished() && pending.winner() == "Ada"
+                   && pending.wins("Ada") == 1, "pending result and credit preserved");
             fs::remove("data/highscore.txt");
             verify(pending.retryPendingScoreSave(), "retry succeeds after unblocking");
             verify(pending.scoreSaved(), "score save status now true");
             verify(pending.wins("Ada") == 1, "retry must not award twice");
             MatchSession reloaded;
             verify(reloaded.wins("Ada") == 1, "retry survives process restart");
+            verify(pending.retryPendingScoreSave(), "successful retry is idempotent");
+            verify(pending.rematch(), "rematch allowed after retry");
+        }
+
+        // A corrupt existing score file must not be destroyed by a GUI win.
+        {
+            const string corrupt = "\"Ada\" 9\n\"Truncated\"\n";
+            { ofstream broken("data/highscore.txt", ios::binary); broken << corrupt; }
+            MatchSession guarded;
+            verify(guarded.begin({"Ada", "Ben"}), "begin with corrupt score file");
+            win(guarded);
+            verify(!guarded.scoreSaved(), "corrupt score file blocks replacement");
+            verify(!guarded.retryPendingScoreSave(), "corrupt score file blocks retry");
+            { ifstream in("data/highscore.txt", ios::binary);
+              const string actual((istreambuf_iterator<char>(in)), istreambuf_iterator<char>());
+              verify(actual == corrupt, "corrupt original preserved byte for byte"); }
         }
 
         fs::current_path(original);

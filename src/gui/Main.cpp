@@ -136,7 +136,7 @@ public:
             uiTime_ += dt;
             while (const auto event = window_.pollEvent()) {
                 if (event->is<sf::Event::Closed>()) {
-                    if (match_.active()) screen_ = Screen::ConfirmExit;
+                    if (match_.active() || !match_.scoreSaved()) screen_ = Screen::ConfirmExit;
                     else window_.close();
                     continue;
                 }
@@ -366,7 +366,8 @@ private:
         switch (screen_) {
             case Screen::Menu:
                 add(b, "NEUES SPIEL", 132, 289, 452, 1);
-                add(b, "SPIEL FORTSETZEN", 132, 357, 452, 2, match_.active());
+                if (!match_.scoreSaved()) add(b, "HIGHSCORE ERNEUT SICHERN", 132, 357, 452, 6);
+                else add(b, "SPIEL FORTSETZEN", 132, 357, 452, 2, match_.active());
                 add(b, "SPIELSTAND LADEN", 132, 425, 452, 3);
                 add(b, "BESTENLISTE", 132, 493, 452, 4);
                 add(b, "ANLEITUNG", 132, 561, 452, 5);
@@ -399,6 +400,7 @@ private:
                 compact(b, "REVANCHE", 516, 1);
                 compact(b, "NEUE SPIELER", 568, 2);
                 compact(b, "HAUPTMENUE", 620, 0);
+                if (!match_.scoreSaved()) compact(b, "HIGHSCORE ERNEUT SICHERN", 672, 6);
                 break;
             case Screen::Scores: case Screen::Help:
                 add(b, "ZURÜCK", 420, 673, 440, 0);
@@ -460,6 +462,7 @@ private:
         }
     }
     void newSetup() {
+        if (!match_.scoreSaved()) { screen_ = Screen::Result; notice_ = "Highscore zuerst sichern."; return; }
         names_.clear(); input_.clear(); number_ = 2;
         notice_.clear();
         screen_ = Screen::Count;
@@ -491,6 +494,10 @@ private:
             toggleMusic();
             return;
         }
+        if (choice == 6 && (screen_ == Screen::Result || screen_ == Screen::Menu)) {
+            notice_ = match_.retryPendingScoreSave() ? "Highscore gespeichert." : "Highscore nicht gespeichert - Datei pruefen.";
+            return;
+        }
         audio_.button();
         switch (screen_) {
             case Screen::Menu:
@@ -505,7 +512,7 @@ private:
                 } else if (choice == 4) screen_ = Screen::Scores;
                 else if (choice == 5) { helpReturn_ = Screen::Menu; screen_ = Screen::Help; }
                 else if (choice == 0) {
-                    if (match_.active()) screen_ = Screen::ConfirmExit;
+                    if (match_.active() || !match_.scoreSaved()) screen_ = Screen::ConfirmExit;
                     else window_.close();
                 }
                 break;
@@ -536,8 +543,9 @@ private:
                 else if (choice == 0) screen_ = Screen::Menu;
                 break;
             case Screen::Result:
-                if (choice == 1 && match_.rematch()) {
-                    selectedColumn_ = 0; screen_ = Screen::Arena; notice_.clear();
+                if (choice == 1) {
+                    if (match_.rematch()) { selectedColumn_ = 0; screen_ = Screen::Arena; notice_.clear(); }
+                    else if (!match_.scoreSaved()) notice_ = "Highscore zuerst sichern.";
                 } else if (choice == 2) newSetup();
                 else if (choice == 0) screen_ = Screen::Menu;
                 break;
@@ -554,11 +562,13 @@ private:
                 if (choice == 1) load(); else screen_ = Screen::Menu;
                 break;
             case Screen::ConfirmExit:
-                if (choice == 1) window_.close(); else screen_ = Screen::Menu;
+                if (choice == 1) window_.close();
+                else screen_ = !match_.scoreSaved() ? Screen::Result : Screen::Menu;
                 break;
         }
     }
     void load() {
+        if (!match_.scoreSaved()) { screen_ = Screen::Result; notice_ = "Highscore zuerst sichern."; return; }
         if (match_.load()) {
             falling_ = false; notice_ = "Spielstand geladen."; selectedColumn_ = 0;
             screen_ = Screen::Arena;
@@ -636,6 +646,8 @@ private:
             toggleMusic();
             return;
         }
+        if (key == sf::Keyboard::Key::R && !match_.scoreSaved() &&
+            (screen_ == Screen::Result || screen_ == Screen::Menu)) { act(6); return; }
         if (key == sf::Keyboard::Key::Escape) {
             if (screen_ == Screen::Arena && falling_) return;
             if (screen_ == Screen::Arena || screen_ == Screen::Result) screen_ = Screen::Menu;
@@ -838,6 +850,11 @@ private:
                 label("Nach einem Sieg: Revanche mit denselben Spielern moeglich.", 304, 465, 19, muted);
                 break;
             case Screen::ConfirmNew: case Screen::ConfirmLoad: case Screen::ConfirmExit:
+                if (screen_ == Screen::ConfirmExit && !match_.scoreSaved()) {
+                    label("HIGHSCORE NICHT GESPEICHERT.", 360, 249, 25, white, true);
+                    label("Ohne Sicherung beenden? Der Sieg geht verloren.", 330, 317, 20, muted);
+                    break;
+                }
                 label("DU HAST NOCH EINE LAUFENDE RUNDE.", 360, 249, 25, white, true);
                 label(screen_ == Screen::ConfirmNew ? "Neue Runde starten und bisherige Runde verlassen?"
                       : screen_ == Screen::ConfirmLoad ? "Den laufenden Spielstand durch die Datei ersetzen?"
