@@ -38,6 +38,7 @@ if(BUILD_TESTING)
 
     add_executable(score_file_tests tests/score_file_tests.cpp)
     target_include_directories(score_file_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/include")
+    target_link_libraries(score_file_tests PRIVATE Threads::Threads)
 
     add_test(NAME board_unit_tests COMMAND board_tests)
     add_test(NAME board_property_tests COMMAND board_property_tests)

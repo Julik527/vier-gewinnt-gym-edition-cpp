@@ -58,6 +58,7 @@ Testing/
 
 # Player data and runtime states (never publish)
 data/*.txt
+data/*.lock
 !data/.gitkeep
 
 # IDE / OS

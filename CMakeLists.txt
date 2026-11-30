@@ -297,6 +297,11 @@ if(BUILD_TESTING)
                         "$<TARGET_FILE:vier-gewinnt-ki>")
             set_tests_properties(ai_console_flow_tests PROPERTIES TIMEOUT 60)
         endif()
+        add_test(NAME score_concurrency_process_tests
+            COMMAND "${Python3_EXECUTABLE}"
+                    "${CMAKE_CURRENT_SOURCE_DIR}/tests/score_concurrency_test.py"
+                    "$<TARGET_FILE:score_file_tests>" "$<TARGET_FILE:vier-gewinnt>")
+        set_tests_properties(score_concurrency_process_tests PROPERTIES TIMEOUT 90)
         add_test(NAME audio_pack_installer_tests
             COMMAND "${Python3_EXECUTABLE}"
                     "${CMAKE_CURRENT_SOURCE_DIR}/tests/install_sci_fi_audio_test.py")

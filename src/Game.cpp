@@ -374,31 +374,30 @@ bool Game::loadGame(const string& path) {
     return true;
 }
 
-// Liest die bisher gespeicherten Siege aus der Highscore-Datei.
+// Liest nur einen vollständig geprüften Snapshot.
 void Game::loadHighscores() {
-    highscores_.clear();
-    ifstream in("data/highscore.txt");
-    if (!in) return;
-    map<string, int> verified;
-    if (!gym::parseScores(in, verified, validName)) {
-        cerr << "Warnung: Beschaedigte Bestenliste wird ignoriert." << endl;
-        return;
-    }
-    highscores_ = std::move(verified);
+    if (gym::readScoreSnapshot("data/highscore.txt", highscores_, validName)) return;
+    error_code error;
+    if (std::filesystem::exists("data/highscore.txt", error) || error)
+        cerr << "Warnung: Beschaedigte oder nicht lesbare Bestenliste wird ignoriert.\n";
 }
 
-// Schreibt alle aktuellen Siege in die Highscore-Datei.
-bool Game::saveHighscores() const {
-    return gym::writeScores("data/highscore.txt", highscores_);
+// Nur noch nicht gesicherte Siege hinzufügen; kein veralteter Gesamtstand.
+bool Game::saveHighscores() {
+    if (pendingWins_.empty()) return true;
+    if (!gym::recordScoreWins("data/highscore.txt", pendingWins_, highscores_, validName))
+        return false;
+    pendingWins_.clear();
+    return true;
 }
 
-// Nach einem Sieg bekommt der Gewinner genau einen Punkt dazu.
 void Game::addWin(const string& name) {
-    // Ein manipuliertes INT_MAX darf nicht in einen negativen Wert ueberlaufen.
     auto& victories = highscores_[name];
     if (victories < numeric_limits<int>::max()) ++victories;
-    else cerr << "Warnung: Maximaler Highscore erreicht.\n";
-    if (!saveHighscores()) cerr << "Warnung: Highscore konnte nicht gespeichert werden.\n";
+    auto& pending = pendingWins_[name];
+    if (pending < numeric_limits<int>::max()) ++pending;
+    if (!saveHighscores())
+        cerr << "Warnung: Highscore konnte nicht gespeichert werden. Erneuter Versuch beim naechsten Sieg, Bestenliste oder Beenden.\n";
 }
 
 // Die meisten Siege sollen in der Liste ganz oben stehen.
@@ -479,6 +478,8 @@ void Game::run() {
             }
             break;
         case 4:
+            if (!saveHighscores()) cerr << "Warnung: Highscore noch nicht gespeichert.\n";
+            else loadHighscores();
             showHighscores();
             console_ui::pauseForReading();
             break;
@@ -489,6 +490,11 @@ void Game::run() {
         case 0:
             if (active_ && !confirmed(ask(
                 "\n  Die laufende Runde verlassen? Ungespeicherte Zuege gehen verloren. [j/N]: "))) {
+                cout << "  Zurueck zum Hauptmenue.\n";
+                break;
+            }
+            if (!saveHighscores() && !confirmed(ask(
+                "\n  Highscores noch nicht gesichert. Trotzdem beenden? [j/N]: "))) {
                 cout << "  Zurueck zum Hauptmenue.\n";
                 break;
             }
