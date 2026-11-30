@@ -74,7 +74,7 @@ Konsole, 2D und 3D verwenden `data/savegame.txt` im Format `GYM1` und `data/high
 
 ### V8.2-Kandidat: ausstehende GUI-Highscores
 
-Ein fehlgeschlagener Schreibvorgang bleibt sichtbar. Neue Runde, Revanche sowie Laden von Partie oder Bestenliste bleiben bis zur erfolgreichen Wiederholung gesperrt. Beide GUIs bieten Wiederholung per Schaltfläche bzw. R auf Ergebnis- und Menüseite. Beenden ohne Speicherung erfordert bei ausstehendem Highscore eine bewusste Bestätigung. Beschädigte Highscore-Dateien werden durch die GUI nicht still überschrieben. Das verhindert keine konkurrierenden Schreibzugriffe. Pflichtkonsole und GYM1 bleiben unverändert.
+Ein fehlgeschlagener Schreibvorgang bleibt sichtbar. Neue Runde, Revanche sowie Laden von Partie oder Bestenliste bleiben bis zur erfolgreichen Wiederholung gesperrt. Beide GUIs bieten Wiederholung per Schaltfläche bzw. R auf Ergebnis- und Menüseite. Beenden ohne Speicherung erfordert bei ausstehendem Highscore eine bewusste Bestätigung. Beschädigte Highscore-Dateien werden durch die GUI nicht still überschrieben. Die automatische Gewinnspeicherung liest die gültige aktuelle Bestenliste und ergänzt genau einen ausstehenden Sieg. Dadurch bleiben zwischenzeitlich sequenziell gespeicherte Punkte erhalten; eine prozessübergreifende Sperre für echte parallele Schreibzugriffe fehlt weiterhin. Pflichtkonsole und GYM1 bleiben unverändert.
 
 ## Grenzen und offene Arbeiten
 

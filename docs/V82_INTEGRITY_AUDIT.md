@@ -12,7 +12,7 @@ Gezielte statische Prüfung der Persistenz, GUI-Aktionspfade, CMake, vorhandener
 | 2D ohne Retry-Schaltfläche, 3D Retry nur Ergebnis | Retry auf Ergebnis und Menü; R als Shortcut |
 | Verlassen bei ungesichertem Sieg ohne Warnung | Bestätigung in beiden GUIs |
 | GUI überschreibt beschädigte vorhandene Bestenliste | Validierung vor Ersatz; Byte-Erhalt getestet durch neue Regression |
-| Zwei Instanzen können veraltete Highscores überschreiben | Offen: atomarer Ersatz ist keine Read-Modify-Write-Transaktion |
+| Veraltete Highscore-Snapshots | GUI-Gewinnspeicherung liest die aktuelle Liste und ergänzt genau einen Sieg; sequenzielle Zugriffe geprüft durch neue Regression. Echte parallele Zugriffe bleiben offen. |
 | Pflichtkonsole behandelt fehlerhafte Score-Datei anders | Bewusst unverändert |
 | GUI-Monolithen / gemeinsame Session-Logik | Offen, Issue #3 |
 | Keine Releases, reale Geräteabnahme offen | Issues #2, #4 |
@@ -24,7 +24,7 @@ Alle acht Workflows besitzen `contents: read`. Trigger: push, pull_request, work
 
 ## Test- und Freigabestatus
 
-Vorheriger grüner Build: [11 Jobs am 26.11.](https://github.com/Julik527/vier-gewinnt-gym-edition-cpp/actions/runs/45839901262), nicht der neue Commit. Neue Regressionen: blockierte Datei, Revanche/Neustart/Load-Sperre, Score-Reload-Sperre, Wiederholung ohne Doppelzählung, beschädigte Datei bytegenau erhalten. Lokaler Clone scheiterte an DNS; Kandidat benötigt neue CI-Läufe. Keine Aussage über reale Windows-Bedienbarkeit oder Audio.
+Vorheriger grüner Build: [11 Jobs am 26.11.](https://github.com/Julik527/vier-gewinnt-gym-edition-cpp/actions/runs/45839901262), nicht der neue Commit. Neue Regressionen: blockierte Datei, Revanche/Neustart/Load-Sperre, Score-Reload-Sperre, Wiederholung ohne Doppelzählung, beschädigte Datei bytegenau erhalten, reparierte Rangliste plus einen Sieg übernehmen, sequenzielle veraltete Sitzungen ohne Datenverlust. Lokaler Clone scheiterte an DNS; Kandidat benötigt neue CI-Läufe. Keine Aussage über reale Windows-Bedienbarkeit oder Audio.
 
 Vor Merge: C++-, Dokumentations- und Schulchecks prüfen; 2D/3D auf Windows mit blockiertem Ziel, Wiederholung, Abbruch und bewusster Beendigung testen. Korrupte Highscore-Datei zuerst separat sichern und prüfen; kein automatisches Löschen. Gleichzeitige Spielinstanzen bis zu einer gemeinsamen Sperr-/Delta-Lösung vermeiden. Keine automatische Zusammenführung.
 

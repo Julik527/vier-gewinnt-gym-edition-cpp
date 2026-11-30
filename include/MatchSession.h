@@ -50,9 +50,10 @@ public:
     bool load(const std::string& path = "data/savegame.txt");
     // Keine Überschreibung ausstehender Siege durch erneutes Laden.
     bool loadScores(const std::string& path = "data/highscore.txt");
+    // Expliziter Snapshot-Export; bei ausstehendem Sieg nicht erlaubt.
     bool saveScores(const std::string& path = "data/highscore.txt") const;
-    // Wiederholt einen fehlgeschlagenen Dateischreibvorgang, ohne den
-    // bereits im Speicher vergebenen Sieg nochmals hochzuzählen.
+    // Speichert genau den ausstehenden Sieg auf Basis der aktuell gültigen Datei.
+    // Wiederholungen nach Erfolg sind ohne erneute Gutschrift; keine Prozesssperre.
     bool retryPendingScoreSave();
 
     const Board& board() const { return board_; }
