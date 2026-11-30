@@ -8,7 +8,7 @@
 
 | Baustein | Funktion |
 | --- | --- |
-| GymAi.h / GymAi.cpp | Drei Schwierigkeitsstufen mit Minimax und Alpha-Beta-Pruning |
+| GymAi.h / GymAi.cpp / GymAiSearch.h | Drei Schwierigkeitsstufen mit Minimax, Alpha-Beta-Pruning und begrenztem Suchcache |
 | GymReplay.h / GymReplay.cpp | Legale Zugfolge zu einzelnen Spielfeld-Snapshots zusammensetzen |
 | ai_main.cpp / AiConsoleUI.cpp | Separate, gestaltete KI-Konsole mit Menue, Spielstand, Hilfe, Schwierigkeit, Vorschau, Partie-Pause und Replay |
 | ai_replay_tests.cpp | Deterministische Tests fuer Gewinne, Blockade, Zustandsgrenzen und Replay |
@@ -69,7 +69,7 @@ Alternativ gelten die manuellen CMake-Befehle oben.
 ## Spielregeln und Stufen
 
 - **Einfach (1):** Nimmt einen unmittelbaren Sieg, sonst die erste freie Spalte in fester Mitte-zuerst-Reihenfolge; kein Minimax.
-- **Normal (2):** Minimax mit Alpha-Beta-Pruning bis Tiefe 4; erkennt unmittelbare Siege und blockiert einen direkt bevorstehenden Sieg.
+- **Normal (2):** Minimax mit Alpha-Beta-Pruning bis Tiefe 4; erkennt unmittelbare Siege und blockiert einen direkt bevorstehenden Sieg. V8.4 verwendet einen begrenzten Cache je Suche (Normal 2048, Schwer 32768 Einträge).
 - **Schwer (3):** Dasselbe Verfahren mit Tiefe 7 und groesserem Suchraum.
 
 Die Heuristik bewertet Viererfenster, direkt spielbare Bedrohungen und die Mitte des Spielfelds. Der Suchbaum arbeitet auf einer einzigen lokalen Board-Kopie mit Einwurf und Undo. Die Ausgangsposition bleibt unverändert. Ein Zugtipp verwendet die schwere Stufe für das menschliche Symbol R. Undo entfernt ein vollständiges Zugpaar nur während einer laufenden Partie. Der Computer verwendet **regelbasierte Suche**, kein maschinelles Lernen und keinen Trainingsdatensatz. Optimales Spiel wird fuer keine Stufe garantiert. Der KI-Modus unterstuetzt nur zwei Spieler auf dem 7x6-Feld mit den Symbolen R und B.

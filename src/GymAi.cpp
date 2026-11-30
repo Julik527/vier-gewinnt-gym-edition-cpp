@@ -175,7 +175,7 @@ AiChoice chooseAiMove(const Board& board, char aiSymbol, AiLevel level) {
         for (int col = 0; col < board.columns(); ++col)
             if (board.cells()[row][col] != '.')
                 rootKey.toggle(row, col, board.cells()[row][col]);
-    gym_ai_detail::SearchCache cache;
+    gym_ai_detail::SearchCache cache(level == AiLevel::Hard);
     std::size_t hits = 0;
     int alpha = -kInfinity;
     int bestScore = -kInfinity;

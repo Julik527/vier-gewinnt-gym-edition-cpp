@@ -2,6 +2,10 @@
 
 ## In Entwicklung
 
+- V8.4-Kandidat: Board verwaltet Spaltenhöhe und Steinzahl inkrementell; O(1) für nächste freie Zeile, Steinzahl, Vollprüfung und Undo bei unveränderter API.
+- KI: vorkompilierte 69 Viererfenster, begrenzte Transpositionstabelle mit vollständigem Positionsschlüssel und Alpha-Beta-Schranken; Normal/Schwer behalten Tiefe, Bewertungsfunktion und Mitte-zuerst-Reihenfolge.
+- 2D-Bestenliste: begrenzte Rangliste beim Öffnen statt vollständiger Kopie und Sortierung pro Frame. Referenzvergleich mit V8.3, erweiterte Board- und Ranking-Regressionen.
+
 - V8.3-Kandidat: Gemeinsame Betriebssystem-Sperre für Highscore-Transaktionen in Konsole, 2D und 3D; Delta-Updates, begrenzte Parser-Eingabe, sichere Snapshot-Exporte und Mehrprozess-Regression. C++17, GYM1 und Highscore-Textformat bleiben kompatibel.
 - CI: alle externen Action-Referenzen auf überprüfte Commit-SHAs fixiert, Checkout-Credentials deaktiviert, Dependabot für Actions konfiguriert. Keine automatische Zusammenführung.
 

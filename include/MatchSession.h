@@ -24,6 +24,7 @@
 #include "Board.h"
 #include "Player.h"
 #include "GameState.h"
+#include <cstddef>
 #include <map>
 #include <string>
 #include <utility>
@@ -67,6 +68,8 @@ public:
     bool finished() const { return finished_; }
     bool scoreSaved() const { return scoreSaved_; }
     int wins(const std::string& name) const;
+    // Begrenzte Rangliste; Siege absteigend, bei Gleichstand Name aufsteigend.
+    std::vector<std::pair<std::string, int>> topScores(std::size_t limit) const;
     static bool validName(const std::string& name);
 
 private:

@@ -54,7 +54,7 @@ struct Entry {
 
 class SearchCache {
 public:
-    SearchCache() : entries_(capacity) {}
+    explicit SearchCache(bool hard) : entries_(hard ? (1u << 15) : (1u << 11)) {}
     bool probe(const PositionKey& key, int depth, char next, int alpha, int beta, int& score) const {
         const auto& entry = entries_[index(key)];
         if (entry.depth != depth || entry.next != next ||
@@ -74,8 +74,7 @@ public:
         entries_[index(key)] = {key, depth, score, next, bound};
     }
 private:
-    static constexpr std::size_t capacity = 1u << 15;
-    static std::size_t index(const PositionKey& key) {
+    std::size_t index(const PositionKey& key) const {
         // Unsigned arithmetic is defined modulo 2^64. Hash only chooses a slot.
         auto hash = key.red ^ (key.blue * UINT64_C(0x9E3779B97F4A7C15));
         hash ^= hash >> 30;
@@ -83,7 +82,7 @@ private:
         hash ^= hash >> 27;
         hash *= UINT64_C(0x94D049BB133111EB);
         hash ^= hash >> 31;
-        return static_cast<std::size_t>(hash) & (capacity - 1);
+        return static_cast<std::size_t>(hash) & (entries_.size() - 1);
     }
     std::vector<Entry> entries_;
 };
