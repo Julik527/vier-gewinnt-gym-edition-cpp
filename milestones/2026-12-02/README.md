@@ -26,6 +26,25 @@ Die Agenda steht direkt nach der Titelfolie; alle Folien-Fußzeilen wurden auf d
 
 Folie 10 ist ausschließlich für optionales Feedback nach dem Vortrag bestimmt. Die Zeiten sind Zielwerte, keine gemessenen Sprechzeiten. Vorrang hat die zuverlässige Pflicht-Konsole, nicht die freiwillige Grafik- oder KI-Arena.
 
+## Folienübergänge
+
+Die ausgewählte V7.2 enthält native PowerPoint-Übergänge (Morph, Wischen, Schieben und Verblassen). Morph verwendet die Objektoption mit Fade-Fallback für ältere PowerPoint-Versionen. Die Schul-Logos besitzen eine gemeinsame Morph-Objektkennung, ihre Bilddaten und Positionen bleiben unverändert.
+
+| Folie | Übergang | Dauer |
+|---|---|---|
+| 1 | Verblassen | 0,70 s |
+| 2 | Morph | 1,10 s |
+| 3 | Morph | 0,85 s |
+| 4 | Morph | 0,95 s |
+| 5 | Wischen nach unten | 0,65 s |
+| 6 | Morph | 0,90 s |
+| 7 | Morph | 0,85 s |
+| 8 | Schieben nach links | 0,70 s |
+| 9 | Morph | 1,10 s |
+| 10 | Verblassen | 0,65 s |
+
+Die Folien wechseln ausschließlich manuell. Keine automatischen Zeitwechsel oder Sounds. Tatsächliche Wiedergabe im Bildschirmpräsentationsmodus vor dem Termin prüfen.
+
 ## Vorführung und Freigabe
 
 - [ ] PowerPoint und Quellcode lokal verfügbar; PDF bei Bedarf neu exportiert.

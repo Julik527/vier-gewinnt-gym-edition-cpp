@@ -70,8 +70,70 @@ def validate_selected() -> None:
     print("Selected V7.2: ZIP integrity, date, teacher, agenda, 10 slides and notes verified.")
 
 
+def validate_motion() -> None:
+    import zipfile
+    import xml.etree.ElementTree as ET
+
+    p = "http://schemas.openxmlformats.org/presentationml/2006/main"
+    mc = "http://schemas.openxmlformats.org/markup-compatibility/2006"
+    p14 = "http://schemas.microsoft.com/office/powerpoint/2010/main"
+    p159 = "http://schemas.microsoft.com/office/powerpoint/2015/09/main"
+    r = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+    rel = "http://schemas.openxmlformats.org/package/2006/relationships"
+    expected = [
+        ("fade", 700), ("morph", 1100), ("morph", 850), ("morph", 950),
+        ("wipe", 650), ("morph", 900), ("morph", 850), ("push", 700),
+        ("morph", 1100), ("fade", 650),
+    ]
+    with zipfile.ZipFile(SELECTED) as archive:
+        presentation = ET.fromstring(archive.read("ppt/presentation.xml"))
+        rels = ET.fromstring(archive.read("ppt/_rels/presentation.xml.rels"))
+        targets = {node.attrib["Id"]: node.attrib["Target"]
+                   for node in rels.findall(f"{{{rel}}}Relationship")}
+        ids = presentation.find(f"{{{p}}}sldIdLst")
+        if ids is None or len(ids) != len(expected):
+            raise AssertionError("V7.2 motion: incorrect slide order/count")
+        for i, (entry, (effect, duration)) in enumerate(zip(ids, expected), 1):
+            target = targets[entry.attrib[f"{{{r}}}id"]]
+            root = ET.fromstring(archive.read("ppt/" + target))
+            alt = root.findall(f"{{{mc}}}AlternateContent")
+            if len(alt) != 1:
+                raise AssertionError(f"V7.2 motion: missing transition on slide {i}")
+            choice = alt[0].find(f"{{{mc}}}Choice")
+            fallback = alt[0].find(f"{{{mc}}}Fallback")
+            if choice is None or fallback is None:
+                raise AssertionError(f"V7.2 motion: invalid compatibility wrapper on {i}")
+            modern = choice.find(f"{{{p}}}transition")
+            legacy = fallback.find(f"{{{p}}}transition")
+            if modern is None or legacy is None:
+                raise AssertionError(f"V7.2 motion: missing transition branch on {i}")
+            if modern.get(f"{{{p14}}}dur") != str(duration):
+                raise AssertionError(f"V7.2 motion: incorrect duration on {i}")
+            for transition in (modern, legacy):
+                if transition.get("advClick") != "1" or "advTm" in transition.attrib:
+                    raise AssertionError(f"V7.2 motion: slide {i} must advance manually")
+            if effect == "morph":
+                morph = modern.find(f"{{{p159}}}morph")
+                if morph is None or morph.get("option") != "byObject" or legacy.find(f"{{{p}}}fade") is None:
+                    raise AssertionError(f"V7.2 motion: invalid morph/fallback on {i}")
+            else:
+                for transition in (modern, legacy):
+                    node = transition.find(f"{{{p}}}{effect}")
+                    if node is None:
+                        raise AssertionError(f"V7.2 motion: missing {effect} on {i}")
+                    if effect == "wipe" and node.get("dir") != "d":
+                        raise AssertionError("V7.2 motion: incorrect wipe direction")
+                    if effect == "push" and node.get("dir") != "l":
+                        raise AssertionError("V7.2 motion: incorrect push direction")
+            logo_names = [el.get("name") for el in root.iter(f"{{{p}}}cNvPr")]
+            if logo_names.count("!!Bernd-Blindow-Schullogo ORIGINAL") != 1:
+                raise AssertionError(f"V7.2 motion: morph logo match missing on {i}")
+    print("Selected V7.2: 10 transitions, six native Morph effects with fade fallback, manual advance, logo match verified.")
+
+
 def validate() -> None:
     validate_selected()
+    validate_motion()
     slides = Presentation(PRESENTATION)
     with fitz.open(PDF) as pdf:
         if len(slides.slides) != 8 or len(pdf) != 8:
