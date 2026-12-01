@@ -55,6 +55,10 @@ def main():
     cmake = (root / "CMakeLists.txt").read_text(encoding="utf-8")
     flags = ("GYM_BUILD_GUI", "GYM_BUILD_3D", "GYM_BUILD_AI")
     used = set()
+    toolchain_bin = str(launches[0]["miDebuggerPath"]).removesuffix("/gdb.exe")
+    check(re.fullmatch(r"[A-Za-z]:/(?:[^/]+/)*ucrt64/bin", toolchain_bin) is not None,
+          "UCRT64-Werkzeugpfad muss ein absoluter Windows-Pfad sein")
+    toolchain_path = toolchain_bin + ";${env:PATH}"
 
     for mode, (target, *values) in modes.items():
         cfg = configs[mode]
@@ -71,8 +75,8 @@ def main():
         check(len(matching) == 1, f"{mode}: falsche EXE")
         profile = matching[0]
         check(profile["cwd"] == "${workspaceFolder}", f"{mode}: Arbeitsordner")
-        check(profile["miDebuggerPath"].endswith("/ucrt64/bin/gdb.exe"), f"{mode}: GDB")
-        check(any(e["name"] == "PATH" and "ucrt64/bin" in e["value"]
+        check(profile["miDebuggerPath"] == toolchain_bin + "/gdb.exe", f"{mode}: GDB")
+        check(any(e["name"] == "PATH" and e["value"] == toolchain_path
                   for e in profile["environment"]), f"{mode}: DLL-Pfad")
         build = tasks[profile["preLaunchTask"]]
         check(build["args"] == ["--build", "--preset", mode, "--target", target,
@@ -81,14 +85,14 @@ def main():
               f"{mode}: Build-Reihenfolge")
         configure = tasks[build["dependsOn"][0]]
         check(configure["args"] == ["--preset", mode,
-              "-DCMAKE_C_COMPILER=C:/msys64/ucrt64/bin/gcc.exe",
-              "-DCMAKE_CXX_COMPILER=C:/msys64/ucrt64/bin/g++.exe"],
+              f"-DCMAKE_C_COMPILER={toolchain_bin}/gcc.exe",
+              f"-DCMAKE_CXX_COMPILER={toolchain_bin}/g++.exe"],
               f"{mode}: Konfiguration")
         for task in (configure, build):
-            check(task["type"] == "process" and task["command"].endswith("/ucrt64/bin/cmake.exe"),
+            check(task["type"] == "process" and task["command"] == toolchain_bin + "/cmake.exe",
                   f"{mode}: CMake")
             check(task["options"]["cwd"] == "${workspaceFolder}", f"{mode}: Build-Ordner")
-            check("ucrt64/bin" in task["options"]["env"]["PATH"], f"{mode}: Werkzeugpfad")
+            check(task["options"]["env"]["PATH"] == toolchain_path, f"{mode}: Werkzeugpfad")
             used.add(task["label"])
 
     check(used == set(tasks), "Nicht verwendete Aufgaben")
