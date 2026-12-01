@@ -1,6 +1,6 @@
 # Projektdokumentation
 
-[Startseite](../README.md) · [Schulabgabe](../school/README.md) · [Abgabedateien](schule/ABGABEDATEIEN.md) · [Präsentationsversionen](../milestones/PRAESENTATION_VERSIONEN.md)
+[Startseite](../README.md) · [Schulabgabe](../school/README.md) · [Abgabedateien](schule/ABGABEDATEIEN.md) · [Präsentationsversionen](../archiv/PRAESENTATION_VERSIONEN.md)
 
 ## Aktuelle Einzelpräsentation
 - [V7.2 – 02.12.2026, Herr Funke](../milestones/2026-12-02/README.md)

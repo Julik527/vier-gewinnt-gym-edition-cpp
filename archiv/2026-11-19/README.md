@@ -1,8 +1,8 @@
 # Meilenstein – 19.11.2026 | Einzelpräsentation
 
-[Alle Meilensteine](../README.md) · [Präsentationsversionen](../PRAESENTATION_VERSIONEN.md) · [Präsentationsordner](../../praesentation/README.md) · [Schulabgabe](../../school/README.md)
+[Alle Meilensteine](../../milestones/README.md) · [Präsentationsversionen](../PRAESENTATION_VERSIONEN.md) · [Präsentationsordner](../../praesentation/README.md) · [Schulabgabe](../../school/README.md)
 
-**Historischer Termin:** Der Vortrag wurde auf den 02.12.2026 verschoben. Die [verbindlich ausgewählte V7.2 bei Herrn Funke](../2026-12-02/README.md) ersetzt diesen Wegweiser für die aktuelle Vorbereitung. Die nachfolgenden Angaben dokumentieren den damaligen Stand.
+**Historischer Termin:** Der Vortrag wurde auf den 02.12.2026 verschoben. Die [verbindlich ausgewählte V7.2 bei Herrn Funke](../../milestones/2026-12-02/README.md) ersetzt diesen Wegweiser für die aktuelle Vorbereitung. Die nachfolgenden Angaben dokumentieren den damaligen Stand.
 
 **Ziel:** Etwa zehn Minuten Einzelpräsentation zum aktuellen C++17-Schulprojekt. Die Konsolenversion bildet den Pflichtumfang; 2D und 3D sind zusätzliche Erweiterungen.
 

@@ -5,8 +5,8 @@
 - [PowerPoint V7.2 – 8 Kernfolien + optionale Feedbackfolie](Vier_Gewinnt_Einzelpraesentation_2026-12-02_V7.2.pptx)
 - [Fachgesprächsfragen](../../praesentation/FACHGESPRAECH_KURZANTWORTEN.md)
 - [Schulkonsole und Startanleitung](../../school/README.md)
-- [Originalpaket V7.1 (historisch, unverändert)](../meilenstein-1-und-2/v7.1/README.md)
-- [Versionsregister](../PRAESENTATION_VERSIONEN.md)
+- [Originalpaket V7.1 (historisch, unverändert)](../../archiv/meilenstein-1-und-2/v7.1/README.md)
+- [Versionsregister](../../archiv/PRAESENTATION_VERSIONEN.md)
 
 Die PowerPoint-Titelfolie trägt den neuen Termin; alle Folien-Fußzeilen wurden auf den Dokumentstand 01.12.2026 aktualisiert. Die Folienwahl wurde auf der Schlussfolie aus der Liste offener Aufgaben entfernt. Originale, Logos und Sprechernotizen bleiben erhalten. Die ursprüngliche PDF-Datei gehört zur Archivfassung; eine PDF für V7.2 ist separat aus der neuen PPTX zu exportieren, nicht mit der alten PDF zu verwechseln.
 

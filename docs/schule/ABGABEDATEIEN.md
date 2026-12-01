@@ -22,7 +22,7 @@ Dieser Wegweiser trennt **aktuelle Abgabe**, **Vortragsunterlagen** und **histor
 
 ## Archiv: Präsentation für den ursprünglichen 19.11.2026
 
-**Damals verwendete Repository-Arbeitsfassung:** acht Folien aus `praesentation/`. Die separat importierte V6-Alternative und der zwölf Folien umfassende Überblick sind im [Versionsregister](../../milestones/PRAESENTATION_VERSIONEN.md) verlinkt. Die aktuelle Vortragsfassung ist oben eindeutig ausgewählt; die praktische Abnahme bleibt offen.
+**Damals verwendete Repository-Arbeitsfassung:** acht Folien aus `praesentation/`. Die separat importierte V6-Alternative und der zwölf Folien umfassende Überblick sind im [Versionsregister](../../archiv/PRAESENTATION_VERSIONEN.md) verlinkt. Die aktuelle Vortragsfassung ist oben eindeutig ausgewählt; die praktische Abnahme bleibt offen.
 
 - [Aktuelle Folien (PPTX)](../../praesentation/Vier_Gewinnt_Meilenstein_10_Minuten.pptx)
 - [Aktuelle Folien (PDF)](../../praesentation/Vier_Gewinnt_Meilenstein_10_Minuten.pdf)
@@ -31,13 +31,13 @@ Dieser Wegweiser trennt **aktuelle Abgabe**, **Vortragsunterlagen** und **histor
 
 ## Historische Präsentationen V7.1
 
-- [V7.1 mit Schullogo und Herrn Funke](../../milestones/meilenstein-1-und-2/v7.1/README.md): zwei PowerPoints, zwei PDFs, Vorschauen und technische Prüfnachweise. Keine stillschweigende Ersetzung der bisherigen Schul-Arbeitsfassung.
+- [V7.1 mit Schullogo und Herrn Funke](../../archiv/meilenstein-1-und-2/v7.1/README.md): zwei PowerPoints, zwei PDFs, Vorschauen und technische Prüfnachweise. Keine stillschweigende Ersetzung der bisherigen Schul-Arbeitsfassung.
 
 ## Meilensteinpaket V6
 
-- [V6-Leitfragen und Projektstatus](../../milestones/meilenstein-1-und-2/README.md)
-- [V6-Präsentationen, DOCX, PDF und Nachweise](../../milestones/meilenstein-1-und-2/v6/README.md) – vollständig in `main`, mit eigener Prüfsummenliste. Die vorhandene Schulabgabe wird nicht ersetzt.
-- [Eindeutige Zuordnung der Präsentationsversionen](../../milestones/PRAESENTATION_VERSIONEN.md).
+- [V6-Leitfragen und Projektstatus](../../archiv/meilenstein-1-und-2/README.md)
+- [V6-Präsentationen, DOCX, PDF und Nachweise](../../archiv/meilenstein-1-und-2/v6/README.md) – vollständig in `main`, mit eigener Prüfsummenliste. Die vorhandene Schulabgabe wird nicht ersetzt.
+- [Eindeutige Zuordnung der Präsentationsversionen](../../archiv/PRAESENTATION_VERSIONEN.md).
 
 ## Längerfristige Projektunterlagen
 

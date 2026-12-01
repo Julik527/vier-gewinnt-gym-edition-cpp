@@ -1,10 +1,10 @@
 # Präsentationsfassungen | Versions- und Freigaberegister
 
-[Meilensteine](README.md) · [Präsentationen](../praesentation/README.md) · [V6-Dateiindex](meilenstein-1-und-2/v6/README.md) · [Abgaben](../docs/schule/ABGABEDATEIEN.md)
+[Meilensteine](../milestones/README.md) · [Präsentationen](../praesentation/README.md) · [V6-Dateiindex](meilenstein-1-und-2/v6/README.md) · [Abgaben](../docs/schule/ABGABEDATEIEN.md)
 
-**Stand: 01.12.2026. Verbindlich ausgewählt:** [V7.2 – Einzelpräsentation 02.12.2026 bei Herrn Funke](2026-12-02/README.md). Acht Kernfolien und optionale Feedbackfolie. Dies ist die Auswahl des Schülers, keine Lehrkraftfreigabe. Generalprobe und Schul-PC-Test sind offen.
+**Stand: 01.12.2026. Verbindlich ausgewählt:** [V7.2 – Einzelpräsentation 02.12.2026 bei Herrn Funke](../milestones/2026-12-02/README.md). Acht Kernfolien und optionale Feedbackfolie. Dies ist die Auswahl des Schülers, keine Lehrkraftfreigabe. Generalprobe und Schul-PC-Test sind offen.
 
-[PowerPoint V7.2 öffnen](2026-12-02/Vier_Gewinnt_Einzelpraesentation_2026-12-02_V7.2.pptx). Die folgenden Fassungen sind historische Originale, nicht weitere aktive Vortragsfassungen.
+[PowerPoint V7.2 öffnen](../milestones/2026-12-02/Vier_Gewinnt_Einzelpraesentation_2026-12-02_V7.2.pptx). Die folgenden Fassungen sind historische Originale, nicht weitere aktive Vortragsfassungen.
 
 ## Archiv: welche Fassung gehörte zu welchem Termin?
 
@@ -30,9 +30,9 @@ Die beiden 8-Folien-Dateien sind **nicht identisch** (unterschiedliche Git-Blob-
 - [ ] PowerPoint auf dem Schulrechner öffnen, Layout und Beamerlesbarkeit prüfen
 - [ ] Codezitate, Schaubilder, Logos, Kontrast und eventuell verwendete Medien kontrollieren
 - [ ] Vortrag dreimal laut stoppen und die tatsächlichen Zeiten notieren
-- [ ] Ergebnis im [Meilenstein 02.12.](2026-12-02/README.md) ergänzen; keine erfundenen Nachweise
+- [ ] Ergebnis im [Meilenstein 02.12.](../milestones/2026-12-02/README.md) ergänzen; keine erfundenen Nachweise
 - [ ] Falls erforderlich: ausdrückliche Freigabe der Lehrkraft dokumentieren
 
-**Bei einem Versionswechsel:** Die Arbeitsfassung in `README.md`, `praesentation/README.md`, `docs/schule/ABGABEDATEIEN.md`, `docs/README.md` und `milestones/2026-11-19/README.md` gemeinsam anpassen. Frühere Originale bleiben nachvollziehbar erhalten.
+**Bei einem Versionswechsel:** Die Arbeitsfassung in `README.md`, `praesentation/README.md`, `docs/schule/ABGABEDATEIEN.md`, `docs/README.md` und `archiv/2026-11-19/README.md` gemeinsam anpassen. Frühere Originale bleiben nachvollziehbar erhalten.
 
 Das Prüfprinzip folgt dem bereitgestellten **JK AXIS Designsystem V3.13.1**: Dateiintegrität, Gestaltungskontrolle und schulische Freigabe sind getrennte Prüfschritte. Die Designsystem-ZIP ist eine Referenz und wurde nicht als zweite Sammlung in das C++-Repository übernommen.

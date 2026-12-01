@@ -10,7 +10,7 @@ import xml.etree.ElementTree as ET
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGE = ROOT / "milestones" / "meilenstein-1-und-2" / "v7.1" / "Originalpaket"
+PACKAGE = ROOT / "archiv" / "meilenstein-1-und-2" / "v7.1" / "Originalpaket"
 INDEX = PACKAGE.parent / "README.md"
 MANIFEST = PACKAGE / "SHA256SUMS.txt"
 errors = []

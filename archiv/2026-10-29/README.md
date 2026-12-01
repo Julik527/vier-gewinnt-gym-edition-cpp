@@ -1,6 +1,6 @@
 # Meilenstein – 29.10.2026
 
-[Alle Meilensteine](../README.md) · [Projektstartseite](../../README.md)
+[Alle Meilensteine](../../milestones/README.md) · [Projektstartseite](../../README.md)
 
 **Einordnung:** Historischer Entwicklungsstand. Der damalige Bericht und die damaligen CI-Snapshots sind keine aktuelle Freigabe des heutigen Quellcodes.
 

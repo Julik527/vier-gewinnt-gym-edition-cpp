@@ -8,7 +8,7 @@
 
 ## Archiv: frühere Einzelpräsentation am 19.11.2026
 
-**Versionshinweis:** Diese acht Folien sind die **damalige Repository-Arbeitsfassung**. Die später importierte [V6-Variante](../milestones/meilenstein-1-und-2/v6/README.md) ist eine separate Alternative. Vortragsnotizen und PDF-/PPTX-Dateien unterschiedlicher Fassungen nicht kombinieren. [Fassungen und Auswahl dokumentieren](../milestones/PRAESENTATION_VERSIONEN.md). Eine schulische Freigabe ist nicht nachgewiesen.
+**Versionshinweis:** Diese acht Folien sind die **damalige Repository-Arbeitsfassung**. Die später importierte [V6-Variante](../archiv/meilenstein-1-und-2/v6/README.md) ist eine separate Alternative. Vortragsnotizen und PDF-/PPTX-Dateien unterschiedlicher Fassungen nicht kombinieren. [Fassungen und Auswahl dokumentieren](../archiv/PRAESENTATION_VERSIONEN.md). Eine schulische Freigabe ist nicht nachgewiesen.
 
 Dr. Litera hat am 11.11.2026 eine Einzelpräsentation von ungefähr zehn Minuten angekündigt. Die neue Präsentation umfasst **acht Folien mit insgesamt 600 Sekunden geplanter Zeit**. Eine gemessene Generalprobe bleibt notwendig.
 
@@ -23,7 +23,7 @@ Die Dateien werden aus [einem gemeinsamen Python-Skript](../scripts/build_milest
 
 ## Historische V7.1-Grundlage
 
-Die [V7.1-Dateien](../milestones/meilenstein-1-und-2/v7.1/README.md) enthalten Schullogo und Herrn Funke sowie optionale Feedbackfolien. Sie wurden als unveränderte Grundlage für V7.2 verwendet. Die Auswahl ist im [Versionenregister](../milestones/PRAESENTATION_VERSIONEN.md) dokumentiert.
+Die [V7.1-Dateien](../archiv/meilenstein-1-und-2/v7.1/README.md) enthalten Schullogo und Herrn Funke sowie optionale Feedbackfolien. Sie wurden als unveränderte Grundlage für V7.2 verwendet. Die Auswahl ist im [Versionenregister](../archiv/PRAESENTATION_VERSIONEN.md) dokumentiert.
 
 ## Ältere Unterlagen: anderes Präsentationsformat
 

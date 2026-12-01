@@ -65,9 +65,8 @@ python scripts/package-school-console.py --verify
 ~~~
 
 - [Schulabgabe: Anleitung und Checkliste](school/README.md)
-- [Präsentationsfassungen und Freigabestatus](milestones/PRAESENTATION_VERSIONEN.md)
 - **[Verbindliche Einzelpräsentation V7.2 – 02.12.2026, Herr Funke](milestones/2026-12-02/README.md)**
-- [Archiv der früheren Vortragsfassungen](praesentation/README.md)
+- [Archiv der früheren Meilensteine](archiv/README.md)
 
 Die Vortragsfassung V7.2 ist vom Schüler ausgewählt; tatsächliche Vorführung und Lehrkraftabnahme bleiben separat zu bestätigen.
 

@@ -10,18 +10,18 @@ from urllib.parse import unquote
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-V6 = ROOT / "milestones" / "meilenstein-1-und-2" / "v6"
+V6 = ROOT / "archiv" / "meilenstein-1-und-2" / "v6"
 MANIFEST = V6 / "SHA256SUMS.txt"
 LINK_DOCS = [
     ROOT / "milestones" / "README.md",
-    ROOT / "milestones" / "PRAESENTATION_VERSIONEN.md",
-    ROOT / "milestones" / "2026-10-29" / "README.md",
-    ROOT / "milestones" / "2026-11-19" / "README.md",
+    ROOT / "archiv" / "PRAESENTATION_VERSIONEN.md",
+    ROOT / "archiv" / "2026-10-29" / "README.md",
+    ROOT / "archiv" / "2026-11-19" / "README.md",
     ROOT / "praesentation" / "README.md",
     ROOT / "docs" / "README.md",
     ROOT / "README.md",
-    ROOT / "milestones" / "2026-11-26" / "README.md",
-    ROOT / "milestones" / "meilenstein-1-und-2" / "README.md",
+    ROOT / "archiv" / "2026-11-26" / "README.md",
+    ROOT / "archiv" / "meilenstein-1-und-2" / "README.md",
     ROOT / "docs" / "schule" / "ABGABEDATEIEN.md",
 ]
 errors: list[str] = []
@@ -92,8 +92,8 @@ for doc in [*V6.rglob("*.md"), *LINK_DOCS]:
 # Präsentation und Archiv enthalten verschiedene, separat geführte Folienfassungen.
 presentation_specs = [
     ("praesentation/Vier_Gewinnt_Meilenstein_10_Minuten.pptx", 8),
-    ("milestones/meilenstein-1-und-2/v6/praesentationen/07_Einzelpraesentation_19_11_2026_10_Min_JK_AXIS.pptx", 8),
-    ("milestones/meilenstein-1-und-2/v6/praesentationen/06_Praesentation_Meilenstein_1_und_2_JK_AXIS.pptx", 12),
+    ("archiv/meilenstein-1-und-2/v6/praesentationen/07_Einzelpraesentation_19_11_2026_10_Min_JK_AXIS.pptx", 8),
+    ("archiv/meilenstein-1-und-2/v6/praesentationen/06_Praesentation_Meilenstein_1_und_2_JK_AXIS.pptx", 12),
 ]
 for rel, expected_slides in presentation_specs:
     ppt = ROOT / rel

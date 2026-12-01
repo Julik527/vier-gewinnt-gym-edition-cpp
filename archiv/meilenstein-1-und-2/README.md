@@ -1,6 +1,6 @@
 # Meilenstein 1 und 2 | V6-Leitfragen und Dokumentenimport
 
-[Alle Meilensteine](../README.md) · [19.11.2026](../2026-11-19/README.md) · [26.11.2026](../2026-11-26/README.md) · [Schulabgabe](../../school/README.md)
+[Alle Meilensteine](../../milestones/README.md) · [19.11.2026](../2026-11-19/README.md) · [26.11.2026](../2026-11-26/README.md) · [Schulabgabe](../../school/README.md)
 
 **Stand 17.11.2026:** Das bereinigte V6-Paket wurde mit [PR #28](https://github.com/Julik527/vier-gewinnt-gym-edition-cpp/pull/28) nach `main` übernommen. Die [automatische Dateiprüfung des Import-Commits](https://github.com/Julik527/vier-gewinnt-gym-edition-cpp/actions/runs/44171452189) war erfolgreich; Schul-PC-Test, Generalprobe und Freigabe sind getrennte, bisher nicht nachgewiesene Schritte.
 

@@ -34,7 +34,7 @@ class RepositoryConsistencyTests(unittest.TestCase):
         self.assertIn("Die Konsole ist die Schulabgabe", readme)
         self.assertIn("vier F5-Profilen", readme)
         self.assertIn("cmake --preset console", readme)
-        self.assertIn("milestones/PRAESENTATION_VERSIONEN.md", readme)
+        self.assertIn("milestones/2026-12-02/README.md", readme)
         self.assertIn("docs/RELEASE_ABNAHME.md", readme)
 
     def test_windows_guide_has_no_obsolete_branch_switch(self):
