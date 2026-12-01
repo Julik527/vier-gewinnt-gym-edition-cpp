@@ -5,6 +5,6 @@
 - [PowerPoint für den Beamer öffnen](2026-12-02/Vier_Gewinnt_Einzelpraesentation_2026-12-02_V7.2.pptx)
 - [Vortragsablauf und Vorbereitung](2026-12-02/README.md)
 
-Acht Kernfolien, ca. zehn Minuten. Folie 9 nur für optionales Feedback nach dem Vortrag.
+Neun Kernfolien einschließlich Agenda, ca. zehn Minuten. Folie 10 nur für optionales Feedback nach dem Vortrag.
 
 Alle vorherigen Fassungen und historischen Nachweise wurden in das separate [Archiv](../archiv/README.md) verschoben. Dort ist keine weitere aktive Präsentation auszuwählen.

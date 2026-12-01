@@ -50,8 +50,8 @@ def validate_selected() -> None:
         if archive.testzip() is not None:
             raise AssertionError("V7.2: invalid ZIP member")
     deck = Presentation(SELECTED)
-    if len(deck.slides) != 9:
-        raise AssertionError("V7.2: expected 8 core slides and 1 feedback slide")
+    if len(deck.slides) != 10:
+        raise AssertionError("V7.2: expected 9 core slides including agenda and 1 feedback slide")
     for i, slide in enumerate(deck.slides, 1):
         visible = " ".join(shape.text for shape in slide.shapes if shape.has_text_frame)
         if "19.11.2026" in visible or "17.11.2026" in visible:
@@ -61,9 +61,13 @@ def validate_selected() -> None:
             raise AssertionError(f"V7.2: missing notes on slide {i}")
         if i == 1 and ("02.12.2026" not in visible or "Herr Funke" not in visible):
             raise AssertionError("V7.2: missing confirmed date or teacher")
-        if i == 9 and ("Funke" not in visible or "OPTIONAL" not in visible):
+        if i == 2 and ("Agenda" not in visible or "Live-Demo" not in visible or "Objektorientierter Aufbau" not in visible):
+            raise AssertionError("V7.2: agenda must directly follow cover")
+        if i <= 9 and f"{i:02d} / 09" not in visible:
+            raise AssertionError(f"V7.2: invalid slide numbering on slide {i}")
+        if i == 10 and ("Funke" not in visible or "OPTIONAL" not in visible):
             raise AssertionError("V7.2: missing optional feedback attribution")
-    print("Selected V7.2: ZIP integrity, date, teacher, 9 slides and notes verified.")
+    print("Selected V7.2: ZIP integrity, date, teacher, agenda, 10 slides and notes verified.")
 
 
 def validate() -> None:

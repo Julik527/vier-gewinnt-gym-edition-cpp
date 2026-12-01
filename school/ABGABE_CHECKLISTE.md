@@ -4,7 +4,7 @@
 
 ## Aktualisierte Vorgabe für den Prüfungstag 02.12.2026
 
-Die E-Mail von Dr. Litera vom 11.11.2026 nennt eine **Einzelpräsentation von ungefähr 10 Minuten**; die Aktualisierung vom 18.11.2026 nennt im Betreff den 02.12.2026. Julian bestätigt Herrn Funke als Präsentationslehrkraft. Die früheren 15+15-Minuten-Materialien sind für diesen speziellen Prüfungstag zu lang. Die [verbindlich ausgewählte V7.2](../milestones/2026-12-02/README.md) enthält acht Kernfolien plus eine optionale Feedbackfolie; vor der Abgabe reale Redezeit messen.
+Die E-Mail von Dr. Litera vom 11.11.2026 nennt eine **Einzelpräsentation von ungefähr 10 Minuten**; die Aktualisierung vom 18.11.2026 nennt im Betreff den 02.12.2026. Julian bestätigt Herrn Funke als Präsentationslehrkraft. Die früheren 15+15-Minuten-Materialien sind für diesen speziellen Prüfungstag zu lang. Die [verbindlich ausgewählte V7.2](../milestones/2026-12-02/README.md) enthält neun Kernfolien inklusive Agenda plus eine optionale Feedbackfolie; vor der Abgabe reale Redezeit messen.
 
 - [ ] Einen einzigen zehnminütigen Vortrag (nicht 15+15) mit Stoppuhr geprobt.
 - [ ] Exakter präsentierter Git-Commit und CI-Status dokumentiert.

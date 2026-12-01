@@ -4,7 +4,7 @@
 
 ## Verbindliche Einzelpräsentation am 02.12.2026
 
-[**V7.2 – Herr Funke, acht Kernfolien plus optionales Feedback**](../milestones/2026-12-02/README.md) ist die ausgewählte Vortragsfassung. Die eingebetteten Sprechernotizen dieser PPTX sind maßgeblich; die PDF der alten Fassung nicht verwenden. Die Auswahl ist keine schulische Abnahme.
+[**V7.2 – Herr Funke, neun Kernfolien inklusive Agenda plus optionales Feedback**](../milestones/2026-12-02/README.md) ist die ausgewählte Vortragsfassung. Die eingebetteten Sprechernotizen dieser PPTX sind maßgeblich; die PDF der alten Fassung nicht verwenden. Die Auswahl ist keine schulische Abnahme.
 
 ## Archiv: frühere Einzelpräsentation am 19.11.2026
 
