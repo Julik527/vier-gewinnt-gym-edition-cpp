@@ -2,7 +2,9 @@
 
 [Alle Meilensteine](../../README.md) · [Versionsregister](../../PRAESENTATION_VERSIONEN.md) · [V6-Archiv](../v6/README.md) · [Einzelpräsentation 19.11.](../../2026-11-19/README.md)
 
-**Stand: 17.11.2026 · Neueste archivierte Präsentationsfassung, noch keine dokumentierte schulische Freigabe.**
+**Stand: 17.11.2026 · Archivierte Präsentationsgrundlage, noch keine dokumentierte schulische Freigabe.**
+
+**Archivhinweis 01.12.2026:** Die [abgeleitete V7.2 für den 02.12.2026](../../2026-12-02/README.md) ist die verbindlich ausgewählte Vortragsfassung. Die Originaldateien und ihre Prüfsummen in diesem Ordner bleiben unverändert.
 
 Die JK-AXIS-V7.1-Fassung ist als **neue, separat versionierte Dateiablage** in GitHub aufgenommen. Die vorherigen V6- und ursprünglichen acht Folien wurden **nicht überschrieben**. Die originalen Dateien des bereitgestellten ZIP liegen **bytegenau** im Unterordner [`Originalpaket/`](Originalpaket/).
 

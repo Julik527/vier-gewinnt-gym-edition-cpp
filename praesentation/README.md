@@ -2,9 +2,13 @@
 
 **Projekt:** Vier Gewinnt | Gym Edition · C++17 · ITA 2026/27
 
-## Aktuelle Einzelpräsentation am 19.11.2026
+## Verbindliche Einzelpräsentation am 02.12.2026
 
-**Versionshinweis:** Diese acht Folien sind die **aktuelle Repository-Arbeitsfassung**. Die später importierte [V6-Variante](../milestones/meilenstein-1-und-2/v6/README.md) ist eine separate Alternative. Vortragsnotizen und PDF-/PPTX-Dateien unterschiedlicher Fassungen nicht kombinieren. [Fassungen und Auswahl dokumentieren](../milestones/PRAESENTATION_VERSIONEN.md). Eine schulische Freigabe ist nicht nachgewiesen.
+[**V7.2 – Herr Funke, acht Kernfolien plus optionales Feedback**](../milestones/2026-12-02/README.md) ist die ausgewählte Vortragsfassung. Die eingebetteten Sprechernotizen dieser PPTX sind maßgeblich; die PDF der alten Fassung nicht verwenden. Die Auswahl ist keine schulische Abnahme.
+
+## Archiv: frühere Einzelpräsentation am 19.11.2026
+
+**Versionshinweis:** Diese acht Folien sind die **damalige Repository-Arbeitsfassung**. Die später importierte [V6-Variante](../milestones/meilenstein-1-und-2/v6/README.md) ist eine separate Alternative. Vortragsnotizen und PDF-/PPTX-Dateien unterschiedlicher Fassungen nicht kombinieren. [Fassungen und Auswahl dokumentieren](../milestones/PRAESENTATION_VERSIONEN.md). Eine schulische Freigabe ist nicht nachgewiesen.
 
 Dr. Litera hat am 11.11.2026 eine Einzelpräsentation von ungefähr zehn Minuten angekündigt. Die neue Präsentation umfasst **acht Folien mit insgesamt 600 Sekunden geplanter Zeit**. Eine gemessene Generalprobe bleibt notwendig.
 
@@ -17,9 +21,9 @@ Dr. Litera hat am 11.11.2026 eine Einzelpräsentation von ungefähr zehn Minuten
 
 Die Dateien werden aus [einem gemeinsamen Python-Skript](../scripts/build_milestone_10min.py) erzeugt. Die beiden Formate enthalten dieselben acht Kapitel. Die tatsächliche Bildschirmdarstellung und Dauer müssen im Vortragsraum kontrolliert werden.
 
-## Neuere V7.1-Kandidatenfassung
+## Historische V7.1-Grundlage
 
-Die [V7.1-Dateien](../milestones/meilenstein-1-und-2/v7.1/README.md) enthalten Schullogo und Herrn Funke sowie optionale Feedbackfolien. Sie ersetzen die hier gepflegte Arbeitsfassung **nicht automatisch**. Die Auswahl ist im [Versionenregister](../milestones/PRAESENTATION_VERSIONEN.md) dokumentiert.
+Die [V7.1-Dateien](../milestones/meilenstein-1-und-2/v7.1/README.md) enthalten Schullogo und Herrn Funke sowie optionale Feedbackfolien. Sie wurden als unveränderte Grundlage für V7.2 verwendet. Die Auswahl ist im [Versionenregister](../milestones/PRAESENTATION_VERSIONEN.md) dokumentiert.
 
 ## Ältere Unterlagen: anderes Präsentationsformat
 

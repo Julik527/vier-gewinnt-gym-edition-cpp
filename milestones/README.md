@@ -4,7 +4,11 @@
 
 Dieser Bereich führt chronologisch durch Planung, Präsentation und Live-Demo. **Die datierten Ordner sind Wegweiser:** Sie verlinken auf Originaldateien, statt PDF-, DOCX- oder PPTX-Kopien anzulegen. Das vollständige V6-Archiv liegt einmalig unter [`meilenstein-1-und-2/v6/`](meilenstein-1-und-2/v6/README.md).
 
-## Termine und dokumentierter Stand
+## Aktueller Termin
+
+**[02.12.2026 – V7.2, Herr Funke](2026-12-02/README.md)** ist die verbindliche Einzelpräsentation. Acht Kernfolien, optionale Feedbackfolie. Die früheren datierten Ordner sind historische Nachweise, keine parallelen Abgabefassungen.
+
+## Historische Termine und dokumentierter Stand
 
 | Datum | Ziel / Meilenstein | Nachweislage | Unterlagen |
 |:--|:--|:--|:--|
@@ -12,11 +16,11 @@ Dieser Bereich führt chronologisch durch Planung, Präsentation und Live-Demo. 
 | **19.11.2026** | Einzelpräsentation, ca. zehn Minuten | Folien und Lernunterlagen vorhanden; Generalprobe/Schul-PC offen | [Präsentation](2026-11-19/README.md) |
 | **26.11.2026** | Zwei-Spieler-Konsole mit Live-Demo | Demoplan und Testvorlage vorhanden; Zielgerätetest offen | [Meilenstein 2](2026-11-26/README.md) |
 
-## Zuerst auswählen: Präsentationsfassung
+## Archiv: bisherige Präsentationsfassungen
 
-Für **19.11.2026** existieren zwei **verschiedene** 8-Folien-Präsentationen. Die im bestehenden Ordner `praesentation/` gepflegte Fassung bleibt die **aktuelle Repository-Arbeitsfassung**; die später importierte V6-Leitfragenversion ist eine **Alternative**. Der zwölf Folien umfassende M1+M2-Projektüberblick ist wiederum ein anderes Format. Alle Pfade, Leitfäden und Freigabeschritte stehen im [Präsentationsregister](PRAESENTATION_VERSIONEN.md).
+Für **19.11.2026** existieren zwei **verschiedene** 8-Folien-Präsentationen. Die im bestehenden Ordner `praesentation/` gepflegte Fassung war die **damalige Repository-Arbeitsfassung**; die später importierte V6-Leitfragenversion ist eine **Alternative**. Der zwölf Folien umfassende M1+M2-Projektüberblick ist wiederum ein anderes Format. Alle Pfade, Leitfäden und Freigabeschritte stehen im [Präsentationsregister](PRAESENTATION_VERSIONEN.md).
 
-## Neu: V7.1 mit Schullogo und Lehrerfeedback
+## Historische Grundlage: V7.1 mit Schullogo und Lehrerfeedback
 
 Die [V7.1-Fassung](meilenstein-1-und-2/v7.1/README.md) liegt **getrennt** von V6 vor: PowerPoint und PDF mit acht Kernfolien plus optionalem Feedback für den 19.11. sowie zwölf Kernfolien plus Feedback für den M1+M2-Überblick. Originales Schullogo und Herr Funke sind integriert. Die schulische Endfassung ist noch nicht als freigegeben dokumentiert.
 

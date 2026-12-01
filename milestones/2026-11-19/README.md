@@ -2,6 +2,8 @@
 
 [Alle Meilensteine](../README.md) · [Präsentationsversionen](../PRAESENTATION_VERSIONEN.md) · [Präsentationsordner](../../praesentation/README.md) · [Schulabgabe](../../school/README.md)
 
+**Historischer Termin:** Der Vortrag wurde auf den 02.12.2026 verschoben. Die [verbindlich ausgewählte V7.2 bei Herrn Funke](../2026-12-02/README.md) ersetzt diesen Wegweiser für die aktuelle Vorbereitung. Die nachfolgenden Angaben dokumentieren den damaligen Stand.
+
 **Ziel:** Etwa zehn Minuten Einzelpräsentation zum aktuellen C++17-Schulprojekt. Die Konsolenversion bildet den Pflichtumfang; 2D und 3D sind zusätzliche Erweiterungen.
 
 ## Ergebnis- und Abnahmestand
@@ -15,7 +17,7 @@
 | Offen | Verbindliche Auswahl, Stoppuhr-Generalprobe, Schul-PC-/Beamerkontrolle und Lehrkraftabnahme |
 | Vorführung | Gezeigten Git-Commit dokumentieren; historischer CI-Status ist kein aktueller Live-Test |
 
-**Versionen:** Die unten verlinkten Dateien aus `praesentation/` bleiben die **aktuelle Repository-Arbeitsfassung**. Die abweichende V6-Fassung ist im [Versionenregister](../PRAESENTATION_VERSIONEN.md) getrennt aufgeführt. Keine PDF- und PPTX-Dateien verschiedener Fassungen mischen.
+**Versionen:** Die unten verlinkten Dateien aus `praesentation/` bleiben die **damalige Repository-Arbeitsfassung**. Die abweichende V6-Fassung ist im [Versionenregister](../PRAESENTATION_VERSIONEN.md) getrennt aufgeführt. Keine PDF- und PPTX-Dateien verschiedener Fassungen mischen.
 
 ## Maßgebliche Dateien
 

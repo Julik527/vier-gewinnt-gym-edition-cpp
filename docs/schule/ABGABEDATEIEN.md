@@ -15,16 +15,21 @@ Dieser Wegweiser trennt **aktuelle Abgabe**, **Vortragsunterlagen** und **histor
 - [Testprotokoll zum tatsächlichen Ausfüllen](../../school/TESTPROTOKOLL.md)
 - [Skript zur Erstellung des isolierten Schul-ZIP](../../scripts/package-school-console.py)
 
-## Präsentation für den 19.11.2026
+## Verbindliche Präsentation für den 02.12.2026
 
-**Aktuelle Repository-Arbeitsfassung:** acht Folien aus `praesentation/`. Die separat importierte V6-Alternative und der zwölf Folien umfassende Überblick sind im [Versionsregister](../../milestones/PRAESENTATION_VERSIONEN.md) verlinkt. Die tatsächliche Schul-Endfassung muss vor dem Vortrag ausgewählt und geprüft werden.
+- [V7.2 bei Herrn Funke – Termin, PowerPoint und Vortragsregie](../../milestones/2026-12-02/README.md)
+- [Prüfungslernzettel (Themen aus der Lehrermail; ursprünglicher Dateiname)](PT_PRUEFUNG_19_11_2026.md)
+
+## Archiv: Präsentation für den ursprünglichen 19.11.2026
+
+**Damals verwendete Repository-Arbeitsfassung:** acht Folien aus `praesentation/`. Die separat importierte V6-Alternative und der zwölf Folien umfassende Überblick sind im [Versionsregister](../../milestones/PRAESENTATION_VERSIONEN.md) verlinkt. Die aktuelle Vortragsfassung ist oben eindeutig ausgewählt; die praktische Abnahme bleibt offen.
 
 - [Aktuelle Folien (PPTX)](../../praesentation/Vier_Gewinnt_Meilenstein_10_Minuten.pptx)
 - [Aktuelle Folien (PDF)](../../praesentation/Vier_Gewinnt_Meilenstein_10_Minuten.pdf)
 - [Zeit- und Sprechplan](../../praesentation/MEILENSTEIN_10_MIN_2026-11-19.md)
 - [Prüfungslernzettel](PT_PRUEFUNG_19_11_2026.md)
 
-## Neue Präsentationen V7.1
+## Historische Präsentationen V7.1
 
 - [V7.1 mit Schullogo und Herrn Funke](../../milestones/meilenstein-1-und-2/v7.1/README.md): zwei PowerPoints, zwei PDFs, Vorschauen und technische Prüfnachweise. Keine stillschweigende Ersetzung der bisherigen Schul-Arbeitsfassung.
 

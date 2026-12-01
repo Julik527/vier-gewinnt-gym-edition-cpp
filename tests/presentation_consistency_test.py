@@ -29,6 +29,7 @@ from pptx import Presentation
 ROOT = Path(__file__).resolve().parents[1]
 PRESENTATION = ROOT / "praesentation/Vier_Gewinnt_Meilenstein_10_Minuten.pptx"
 PDF = ROOT / "praesentation/Vier_Gewinnt_Meilenstein_10_Minuten.pdf"
+SELECTED = ROOT / "milestones/2026-12-02/Vier_Gewinnt_Einzelpraesentation_2026-12-02_V7.2.pptx"
 TIME = re.compile(r"(\d{2}):(\d{2})\s*[–-]\s*(\d{2}):(\d{2})")
 
 
@@ -43,7 +44,30 @@ def minutes_and_seconds(mm: str, ss: str) -> int:
     return int(mm) * 60 + sec
 
 
+def validate_selected() -> None:
+    import zipfile
+    with zipfile.ZipFile(SELECTED) as archive:
+        if archive.testzip() is not None:
+            raise AssertionError("V7.2: invalid ZIP member")
+    deck = Presentation(SELECTED)
+    if len(deck.slides) != 9:
+        raise AssertionError("V7.2: expected 8 core slides and 1 feedback slide")
+    for i, slide in enumerate(deck.slides, 1):
+        visible = " ".join(shape.text for shape in slide.shapes if shape.has_text_frame)
+        if "19.11.2026" in visible or "17.11.2026" in visible:
+            raise AssertionError(f"V7.2: stale date on slide {i}")
+        notes = slide.notes_slide.notes_text_frame
+        if notes is None or not notes.text.strip():
+            raise AssertionError(f"V7.2: missing notes on slide {i}")
+        if i == 1 and ("02.12.2026" not in visible or "Herr Funke" not in visible):
+            raise AssertionError("V7.2: missing confirmed date or teacher")
+        if i == 9 and ("Funke" not in visible or "OPTIONAL" not in visible):
+            raise AssertionError("V7.2: missing optional feedback attribution")
+    print("Selected V7.2: ZIP integrity, date, teacher, 9 slides and notes verified.")
+
+
 def validate() -> None:
+    validate_selected()
     slides = Presentation(PRESENTATION)
     with fitz.open(PDF) as pdf:
         if len(slides.slides) != 8 or len(pdf) != 8:
