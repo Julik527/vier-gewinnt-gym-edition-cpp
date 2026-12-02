@@ -8,6 +8,10 @@ Entwickelt wurde ein objektorientiertes C++-Konsolenspiel für zwei bis vier Per
 
 Die **Schulabgabe enthält ausschließlich das Konsolenprogramm**. Die über das Entwicklungsrepository möglichen grafischen Experimente gehören nicht zum Abgabeumfang.
 
+## Aktueller Kurzvortrag M2 + M3
+
+Die Grundversion (M2) und das vollständige Regelwerk (M3) werden gemeinsam erläutert. Nach gültigem Einwurf wird zuerst Sieg, dann Remis geprüft; nur bei fortlaufender Partie wechselt der Spieler. Der eigenständige M3-Testtreiber demonstriert einen horizontalen Sieg, ein Remis nach 42 gültigen Zügen und Fehlerfälle. Die persönliche Abnahme bleibt offen. Der M3-Pflichttermin ist der 17.12.2026.
+
 ## 2. Spielablauf
 
 1. Im Hauptmenü `Neues Spiel` wählen.

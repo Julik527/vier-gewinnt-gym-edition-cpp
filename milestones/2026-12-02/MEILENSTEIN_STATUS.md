@@ -13,7 +13,7 @@
 
 ## Empfehlung für den aktuellen Kurzvortrag
 
-M2 ist der Schwerpunkt. M3-Regeln als bereits implementierten technischen Vorsprung erwähnen und bei Bedarf mit dem getrennten Testtreiber zeigen. M4-Funktionen knapp als Ausblick benennen; keine zusätzliche GUI-, KI- oder vollständige Abschlussdemo. Die vorhandene V7.2 bleibt unverändert. Kein Anspruch auf eine Note oder vorgezogene Lehrerabnahme.
+M2 und M3 sind die gemeinsamen Schwerpunkte der aktualisierten V7.2. M3-Regeln als bereits implementierten technischen Vorsprung mit dem getrennten Testtreiber zeigen. M4-Funktionen knapp als Ausblick benennen; keine zusätzliche GUI-, KI- oder vollständige Abschlussdemo. Der reguläre M3-Termin bleibt unverändert. Kein Anspruch auf eine Note oder vorgezogene Lehrerabnahme.
 
 **Nächster Pflichttermin nach der Planung: 17.12.2026 (M3).** Falls Herr Funke eine abweichende aktuelle Vorgabe nennt, hat sie Vorrang.
 

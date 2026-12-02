@@ -65,9 +65,12 @@ def validate_selected() -> None:
             raise AssertionError("V7.2: agenda must directly follow cover")
         if i == 5 and ("return nextRow_[column];" not in visible or "for (int row = rows_ - 1" in visible):
             raise AssertionError("V7.2: gravity slide must match current cached next-row algorithm")
-        expected_times = ["00:00–00:35","00:35–00:55","00:55–01:45","01:45–02:45","02:45–04:00","04:00–05:10","05:10–06:05","06:05–07:45","07:45–08:50"]
+        expected_times = ["00:00–00:30","00:30–00:50","00:50–01:35","01:35–02:30","02:30–03:40","03:40–04:50","04:50–05:55","05:55–07:50","07:50–08:50"]
         if i <= 9 and expected_times[i - 1] not in notes.text:
             raise AssertionError(f"V7.2: incorrect speaker timing on {i}")
+        required = {1: ("M2 + M3",), 3: ("M2", "M3", "Remis"), 6: ("GEWINNERKENNUNG", "vollem Feld"), 7: ("REMIS", "isFull()", "42"), 8: ("M3-TEST", "42 legale Züge", "Originaltests"), 9: ("M2", "M3", "Remis")}
+        if any(term not in visible for term in required.get(i, ())):
+            raise AssertionError(f"V7.2 M2/M3: missing content on slide {i}")
         if i <= 9 and f"{i:02d} / 09" not in visible:
             raise AssertionError(f"V7.2: invalid slide numbering on slide {i}")
         if i == 10 and ("Funke" not in visible or "OPTIONAL" not in visible):
@@ -136,9 +139,48 @@ def validate_motion() -> None:
     print("Selected V7.2: 10 transitions, six native Morph effects with fade fallback, manual advance, logo match verified.")
 
 
+def validate_navigation_and_support() -> None:
+    import zipfile
+    import xml.etree.ElementTree as ET
+    a = "http://schemas.openxmlformats.org/drawingml/2006/main"
+    r = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+    rel = "http://schemas.openxmlformats.org/package/2006/relationships"
+    with zipfile.ZipFile(SELECTED) as archive:
+        # Keep every original image byte-identical.
+        media = {"ppt/media/image1.png":1343250844,"ppt/media/image3.png":3712876746,"ppt/media/image2.png":575745818}
+        for path, crc in media.items():
+            assert archive.getinfo(path).CRC == crc, path
+        for num in range(1, 11):
+            root = ET.fromstring(archive.read(f"ppt/slides/slide{num}.xml"))
+            relationships = ET.fromstring(archive.read(f"ppt/slides/_rels/slide{num}.xml.rels"))
+            targets = {node.attrib["Id"]: node.attrib["Target"] for node in relationships}
+            jumps = [node for node in root.iter(f"{{{a}}}hlinkClick") if node.get("action") == "ppaction://hlinksldjump"]
+            expected = ["slide2.xml", "slide3.xml", "slide4.xml", "slide5.xml", "slide7.xml", "slide8.xml"] if num == 10 else ["slide10.xml"]
+            assert [targets[node.attrib[f"{{{r}}}id"]] for node in jumps] == expected, num
+    support = SELECTED.parent / "unterlagen"
+    for name, count, keywords in (
+        ("01_Sprechkarten.pdf", 3, ("M2 und M3", "Remis", "05:55")),
+        ("02_Klassenhandout.pdf", 1, ("M2", "M3", "Remis", "42")),
+        ("03_Codeerklaerung_Fachgespraech.pdf", 4, ("TurnResult::Draw", "isFull()", "42")),
+        ("04_Live_Demo_Checkliste.pdf", 1, ("05:55", "07:50", "M3")),
+    ):
+        with fitz.open(support / name) as doc:
+            assert len(doc) == count, name
+            combined = " ".join(page.get_text() for page in doc)
+            assert all(keyword in combined for keyword in keywords), name
+            for page in doc:
+                assert page.get_images(), f"School logo missing: {name}"
+                for block in page.get_text("blocks"):
+                    if block[6] == 0:
+                        assert 0 <= block[0] <= block[2] <= page.rect.width + 1, (name, block)
+                        assert 0 <= block[1] <= block[3] <= page.rect.height + 1, (name, block)
+    print("M2/M3: clickable agenda, return navigation, original media and four synchronized PDFs verified.")
+
+
 def validate() -> None:
     validate_selected()
     validate_motion()
+    validate_navigation_and_support()
     slides = Presentation(PRESENTATION)
     with fitz.open(PDF) as pdf:
         if len(slides.slides) != 8 or len(pdf) != 8:

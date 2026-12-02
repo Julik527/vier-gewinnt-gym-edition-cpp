@@ -1,92 +1,93 @@
-# Vortragstext | V7.2
+# Vortragstext | V7.2 – M2 + M3
 
-Zielzeit 08:50; Reserve 01:10. Sprechtext mit KI-Unterstützung erstellt; persönliche Probe erforderlich. Quellcodebasis: 521e7dba0516128fd7ed61f106ece92c33fc45f9.
+Zielzeit 08:50; Reserve 01:10. Sprechtext mit KI-Unterstützung; persönliche Probe erforderlich. Code-Snapshot: b6005b3536486cbc14397b24a5279e3f60b12f0c.
 
-## Folie 01 | 00:00–00:35 | Einstieg und Leitfrage
+## Folie 01 | 00:00–00:30 | Projekt und Leitfrage
 
-Guten Tag zusammen. Mein Projekt heißt Vier Gewinnt – Gym Edition. Es ist ein objektorientiertes Konsolenspiel in C++17. Heute zeige ich den zweiten Meilenstein und erkläre, wie die Klassen gültige Spielzüge und eine zuverlässige Gewinnerkennung ermöglichen.
+Guten Tag zusammen. Mein Projekt heißt Vier Gewinnt – Gym Edition. Heute zeige ich die Zwei-Spieler-Grundversion und den technischen Fortschritt beim dritten Meilenstein. Meine Leitfrage ist: Wie sorgen klare C++-Klassen für gültige Züge und ein korrektes Spielergebnis?
 
-**Regie:** Titelfolie: Leitfrage zeigen. Ruhig beginnen.
+**Regie:** Ruhig beginnen. M2 und M3 benennen.
 
-## Folie 02 | 00:35–00:55 | Agenda
+## Folie 02 | 00:30–00:50 | Agenda
 
-Zuerst stelle ich die Anforderungen vor. Danach erkläre ich die Klassenstruktur, den Einwurf und die Gewinnerkennung. Anschließend zeige ich die Speicherung, eine kurze Live-Demo und mein Fazit.
+Zuerst ordne ich die Meilensteine ein. Dann erkläre ich die Klassen, den Einwurf und die Gewinnprüfung. Anschließend zeige ich Remis, Fehlerbehandlung und die beiden kurzen Funktionsdemos.
 
-**Regie:** Nicht jeden Agendapunkt einzeln wiederholen.
+**Regie:** Agenda anklickbar; im Vortrag normal weiter.
 
-## Folie 03 | 00:55–01:45 | Meilenstein 2
+## Folie 03 | 00:50–01:35 | M2 und M3
 
-Das Vorführziel ist die Grundversion für zwei Spieler auf sieben Spalten und sechs Reihen. Sie müssen abwechselnd gültige Züge machen können. Das Spiel prüft, ob jemand gewonnen hat. Das Gesamtprojekt unterstützt zusätzlich drei und vier Spieler, Undo, Spielstände und Highscores. Die Grafikvarianten sind freiwillige Erweiterungen, nicht Teil der Pflichtkonsole.
+Meilenstein zwei umfasst das spielbare Feld mit zwei Personen, gültige Eingaben und den Zugwechsel. Meilenstein drei erweitert das Regelwerk um Gewinn, Remis und Fehlerfälle. Diese Regeln sind bereits implementiert und automatisch getestet. Der reguläre M3-Termin ist der 17. Dezember. Die persönliche Abnahme steht noch aus.
 
-**Regie:** Unterschied Vorführziel / Gesamtprojekt zeigen.
+**Regie:** M2 links, M3 rechts. M4 nur als Ausblick.
 
-## Folie 04 | 01:45–02:45 | Objektorientierte Architektur
+## Folie 04 | 01:35–02:30 | Objektorientierte Architektur
 
-In main wird ein Game-Objekt erzeugt. Game steuert das Menü und den Spielablauf. Board speichert das Spielfeld und enthält die Regeln. Player enthält Name und Symbol. ConsoleUI übernimmt die Textausgabe. Auf die privaten Attribute greift man über öffentliche Methoden zu. Dadurch kann ich die Spielfeldregeln unabhängig von der Oberfläche testen.
+In main entsteht ein Game-Objekt. Game steuert das Menü und den Ablauf. Board speichert das Spielfeld und die Regeln. Player enthält Name und Symbol. ConsoleUI übernimmt die Ausgabe. So kann ich die Spielfeldlogik unabhängig von der Oberfläche testen.
 
-**Regie:** Code: main.cpp, Game game; game.run();
+**Regie:** main.cpp zeigen: Game game; game.run();
 
-## Folie 05 | 02:45–04:00 | Schwerkraft und Einwurf
+## Folie 05 | 02:30–03:40 | Schwerkraft und Einwurf
 
-Wenn der Spieler Spalte vier eingibt, wird daraus intern Index drei. nextFreeRow prüft die Grenzen und liest die nächste freie Zeile aus nextRow_. Beim leeren Spielfeld ist das Zeile fünf. Minus eins bedeutet ungültig oder voll. drop setzt den Stein in das freie Feld, verringert nextRow_ und erhöht die Steinanzahl. rowPlaced ist eine Referenz; damit erhält der Aufrufer die erreichte Zeile.
+Spalte vier entspricht intern Index drei. nextFreeRow prüft die Spaltengrenzen und liest nextRow_. Beim leeren Spielfeld ist die freie Zeile fünf. Minus eins bedeutet ungültig oder voll. drop setzt den Stein und verringert nextRow_. Über den Referenzparameter rowPlaced erhält der Aufrufer die erreichte Zeile.
 
-**Regie:** Zeige return nextRow_[column]; dann drop. Keine Suchschleife behaupten.
+**Regie:** Board.cpp: nextFreeRow, drop. Index 5 wird 4.
 
-## Folie 06 | 04:00–05:10 | Gewinnerkennung
+## Folie 06 | 03:40–04:50 | Gewinnerkennung
 
-Nach einem gültigen Zug prüft Board vier Achsen: horizontal, vertikal und beide Diagonalen. Die Methode countDirection zählt gleiche, zusammenhängende Nachbarsteine. Sie wird für jede Achse in beide Richtungen aufgerufen. Der zuletzt gesetzte Stein zählt einmal dazu. Ist die Summe mindestens vier, gibt hasWon true zurück. Damit wird auch ein Gewinn erkannt, wenn der neue Stein mitten in der Reihe liegt.
+Nach jedem gültigen Zug prüft Board vier Achsen: horizontal, vertikal und beide Diagonalen. countDirection zählt gleiche Nachbarsteine in beiden Richtungen. Der letzte Stein zählt einmal dazu. Ab vier zusammenhängenden Steinen gibt hasWon true zurück. Was passiert aber, wenn das Spielfeld vollständig belegt ist und niemand gewonnen hat?
 
-**Regie:** Beispiel: links zwei + neuer Stein + rechts einer = vier.
+**Regie:** Kurz auf Antwort warten; dann Folie 7.
 
-## Folie 07 | 05:10–06:05 | GYM1: Speichern und Laden
+## Folie 07 | 04:50–05:55 | Remis und Fehlerbehandlung
 
-Eine Partie wird im Textformat GYM1 gespeichert. Beim Laden wird der Inhalt zunächst geprüft und auf einem separaten Kandidaten-Spielfeld nachgespielt. Erst wenn die Daten und das Raster zusammenpassen, wird der Spielzustand übernommen. Eine ungültige Datei soll die laufende Partie nicht verändern. Beim Speichern reduziert eine temporäre Datei das Risiko beschädigter Spielstände.
+Bei einem ungültigen Zug endet playMove sofort. Nach einem gültigen Zug prüft das Programm zuerst den Sieg. Ist kein Sieg vorhanden und sind alle 42 Felder belegt, entsteht ein Remis. Nur wenn die Partie weiterläuft, wird zum nächsten Spieler gewechselt. Diese Reihenfolge verhindert falsche Ergebnisse.
 
-**Regie:** Code: Game::loadGame; Rückgabe false vor Übernahme.
+**Regie:** GameState.h: drop, hasWon, isFull, Modulo.
 
-## Folie 08 | 06:05–07:45 | Live-Demo
+## Folie 08 | 05:55–07:50 | Live-Demo M2 und M3
 
-Ich starte ein neues Spiel mit zwei Personen. Mit V 4 zeige ich nur eine Vorschau. Die Eingabe null ist ungültig; der Spieler bleibt am Zug. Jetzt setze ich mit vier einen Stein. Mit U nehme ich den Zug zurück und mit M gehe ich ins Hauptmenü. So sieht man den Unterschied zwischen Vorschau, gültigem Zug und Rücknahme.
+Im ersten Profil zeige ich die Vorschau, eine ungültige Spalte, einen gültigen Zug und Undo. Danach starte ich den vorbereiteten M3-Test. Er prüft einen horizontalen Sieg, ein Remis nach 42 gültigen Zügen und die Fehlerbehandlung. Die anderen Gewinnrichtungen werden durch die regulären Board-Tests abgedeckt.
 
-**Regie:** Eingaben: 1 > 2 > Ada > Ben > V 4 > 0 > 4 > U > M. Bei Problem zur Folie zurück.
+**Regie:** M2 bereits offen: V 4 > 0 > 4 > U. Dann vorbereiteten M3-Test starten; kein Build live.
 
-## Folie 09 | 07:45–08:50 | Fazit und Ausblick
+## Folie 09 | 07:50–08:50 | Fazit und Ausblick
 
-Zusammengefasst: Board kapselt die Regeln und Game steuert die Bedienung. Die klare Trennung erleichtert Tests. Die automatische Qualitätssicherung prüft unter anderem Züge, Gewinnrichtungen und Dateifehler. Sie ersetzt nicht die persönliche Vorführung. Mein nächster Lernschritt ist, den Code selbstständig noch sicherer zu erklären und gezielt zu verändern. Vielen Dank für eure Aufmerksamkeit.
+M2 ist technisch umgesetzt. Auch das M3-Regelwerk ist vorhanden und die automatisierten Funktionsprüfungen sind erfolgreich. Die getrennten Klassen machen den Code nachvollziehbar und testbar. Mein nächster Schritt ist der persönliche Funktionsnachweis und die sichere Erklärung des Codes. Vielen Dank für eure Aufmerksamkeit.
 
-**Regie:** Bei 08:50 Schluss. Folie 10 nur für Feedback, wenn Zeit.
+**Regie:** Spätestens 08:50 Schluss. Folie 10 nur Feedback.
 
 ## Quellen am geprüften Commit
 
-- [src/main.cpp](https://github.com/Julik527/vier-gewinnt-gym-edition-cpp/blob/521e7dba0516128fd7ed61f106ece92c33fc45f9/src/main.cpp)
-- [include/Board.h](https://github.com/Julik527/vier-gewinnt-gym-edition-cpp/blob/521e7dba0516128fd7ed61f106ece92c33fc45f9/include/Board.h)
-- [src/Board.cpp](https://github.com/Julik527/vier-gewinnt-gym-edition-cpp/blob/521e7dba0516128fd7ed61f106ece92c33fc45f9/src/Board.cpp)
-- [include/Player.h](https://github.com/Julik527/vier-gewinnt-gym-edition-cpp/blob/521e7dba0516128fd7ed61f106ece92c33fc45f9/include/Player.h)
-- [src/Game.cpp](https://github.com/Julik527/vier-gewinnt-gym-edition-cpp/blob/521e7dba0516128fd7ed61f106ece92c33fc45f9/src/Game.cpp)
-- [include/GameState.h](https://github.com/Julik527/vier-gewinnt-gym-edition-cpp/blob/521e7dba0516128fd7ed61f106ece92c33fc45f9/include/GameState.h)
+- [src/main.cpp](https://github.com/Julik527/vier-gewinnt-gym-edition-cpp/blob/b6005b3536486cbc14397b24a5279e3f60b12f0c/src/main.cpp)
+- [include/Board.h](https://github.com/Julik527/vier-gewinnt-gym-edition-cpp/blob/b6005b3536486cbc14397b24a5279e3f60b12f0c/include/Board.h)
+- [src/Board.cpp](https://github.com/Julik527/vier-gewinnt-gym-edition-cpp/blob/b6005b3536486cbc14397b24a5279e3f60b12f0c/src/Board.cpp)
+- [include/Player.h](https://github.com/Julik527/vier-gewinnt-gym-edition-cpp/blob/b6005b3536486cbc14397b24a5279e3f60b12f0c/include/Player.h)
+- [src/Game.cpp](https://github.com/Julik527/vier-gewinnt-gym-edition-cpp/blob/b6005b3536486cbc14397b24a5279e3f60b12f0c/src/Game.cpp)
+- [include/GameState.h](https://github.com/Julik527/vier-gewinnt-gym-edition-cpp/blob/b6005b3536486cbc14397b24a5279e3f60b12f0c/include/GameState.h)
+- [milestones/2026-12-02/code/demo_m3.cpp](https://github.com/Julik527/vier-gewinnt-gym-edition-cpp/blob/b6005b3536486cbc14397b24a5279e3f60b12f0c/milestones/2026-12-02/code/demo_m3.cpp)
 
 ## Fachgespräch
 
-**Warum class statt struct?** Beide können Methoden enthalten. class ist standardmäßig private, struct public. Board kapselt seinen Zustand.
+**Warum class statt struct?** class ist standardmäßig private, struct public. Beide können Methoden haben. Board kapselt seinen Zustand.
 
-**Was bedeutet int& rowPlaced?** Eine Referenz auf eine Variable des Aufrufers; die Methode schreibt die erreichte Zeile hinein.
+**Was bedeutet int& rowPlaced?** Referenz: Die Methode schreibt die Zeile in die Variable des Aufrufers.
 
-**Warum const bei nextFreeRow?** Die Methode liest den Zustand, verändert normale Member nicht.
+**Warum const bei nextFreeRow?** Die Methode liest den Zustand und verändert normale Member nicht.
 
-**Warum beginnt der Index bei null?** C++-Container sind nullbasiert. Die sichtbare Spalte 4 wird zu Index 3.
+**Was macht --nextRow_[column]?** Nach dem Einwurf liegt das nächste freie Feld eine Zeile höher.
 
-**Was macht --nextRow_[column]?** Nach einem Einwurf liegt das nächste freie Feld eine Zeile höher. Bei voller Spalte steht dort -1.
+**Warum beide Richtungen zählen?** Der letzte Stein kann in der Mitte der Gewinnlinie liegen.
 
-**Warum nicht nur nach rechts zählen?** Der letzte Stein kann in der Mitte der Gewinnlinie liegen; deshalb beide Richtungen.
+**Was ist Remis?** Vollständiges Feld ohne Gewinner; bei zwei Spielern sind es 42 Steine.
 
-**Wann wechselt der Spieler?** In playMove erst nach einem gültigen Zug, der weder Sieg noch Remis ist; Modulo stellt die Rotation her.
+**Warum zuerst Sieg, dann Remis?** Auch der letzte freie Platz kann einen Sieg erzeugen.
 
-**Warum kein delete im Board?** std::vector und std::array verwalten ihre Ressourcen automatisch; kein eigenes new erforderlich.
+**Wann wechselt der Spieler?** Erst nach gültigem Zug ohne Sieg oder Remis. Modulo sorgt für Rotation.
 
-**Was ist GYM1?** Kennung eines textbasierten Spielstandformats; beim Laden wird der Inhalt vor der Übernahme validiert.
+**Warum kein delete im Board?** std::vector und std::array verwalten ihre Ressourcen automatisch.
 
-**Sind GUI und KI Pflicht?** Nein. Die Pflichtabgabe ist die C++17-Konsole.
+**Was ist GYM1 (M4)?** Textformat für Spielstände; Laden prüft den Kandidaten vor der Übernahme.
 
-**Was beweist CI?** Automatisierte Builds und Tests für einen bestimmten Commit, keine persönliche Abnahme.
+**Was beweist CI?** Automatisierte Builds und Tests, keine persönliche Abnahme.
 
-**Wie wurde KI eingesetzt?** Unterstützung bei Entwurf, Implementierung, Review, Tests und Dokumentation; eigene Beiträge und Verständnis getrennt belegen.
+**Wie wurde KI eingesetzt?** Unterstützung bei Entwurf, Code, Prüfung und Dokumentation; Eigenbeiträge belegen.

@@ -1,6 +1,6 @@
 # Einzelpräsentation | 02.12.2026 | Herr Funke
 
-**Verbindlich ausgewählte Vortragsfassung:** V7.2, basierend auf V7.1. Termin Mittwoch, 02.12.2026; Präsentationslehrkraft Herr Funke (Bestätigung durch Julian am 01.12.2026). Geplanter Kernvortrag 8:50 plus 1:10 Reserve bis zur Zehn-Minuten-Grenze.
+**Verbindlich ausgewählte Vortragsfassung:** V7.2 – gemeinsame M2/M3-Fassung (aktualisiert am 02.12.2026). Termin Mittwoch, 02.12.2026; Präsentationslehrkraft Herr Funke (Bestätigung durch Julian am 01.12.2026). Geplanter Kernvortrag 8:50 plus 1:10 Reserve bis zur Zehn-Minuten-Grenze.
 
 - [PowerPoint V7.2 – 9 Kernfolien (mit Agenda) + optionale Feedbackfolie](Vier_Gewinnt_Einzelpraesentation_2026-12-02_V7.2.pptx)
 - [Fachgesprächsfragen](../../praesentation/FACHGESPRAECH_KURZANTWORTEN.md)
@@ -8,12 +8,12 @@
 - [Originalpaket V7.1 (historisch, unverändert)](../../archiv/meilenstein-1-und-2/v7.1/README.md)
 - [Versionsregister](../../archiv/PRAESENTATION_VERSIONEN.md)
 
-Die Agenda steht direkt nach der Titelfolie; alle Folien-Fußzeilen wurden auf den Dokumentstand 01.12.2026 aktualisiert. Die Folienwahl wurde auf der Schlussfolie aus der Liste offener Aufgaben entfernt. Originale und Logos bleiben erhalten. Die Sprechernotizen enthalten die angepassten Zeitfenster und den Agenda-Übergang. Die ursprüngliche PDF-Datei gehört zur Archivfassung; eine PDF für V7.2 ist separat aus der neuen PPTX zu exportieren, nicht mit der alten PDF zu verwechseln.
+Die Agenda steht direkt nach der Titelfolie; alle Folien-Fußzeilen tragen den Dokumentstand 02.12.2026. Sechs anklickbare Agenda-Punkte springen direkt zu den Themen; jede andere Folie hat eine Agenda-Schaltfläche. Die Publikumsfrage auf Folie 6 wird auf Folie 7 aufgelöst. Die Logos und die bisherigen Übergänge bleiben erhalten. Die Folienwahl wurde auf der Schlussfolie aus der Liste offener Aufgaben entfernt. Originale und Logos bleiben erhalten. Die Sprechernotizen enthalten die angepassten Zeitfenster und den Agenda-Übergang. Die ursprüngliche PDF-Datei gehört zur Archivfassung; eine PDF für V7.2 ist separat aus der neuen PPTX zu exportieren, nicht mit der alten PDF zu verwechseln.
 
 ## Code-Demo und Meilensteinorientierung
 
 - **[Code-Demo – startfertiger VS-Code-Ordner](code/README.md)**: unveränderter C++17-Regelkern, vollständige Schulkonsole, CMake, VS-Code-JSON, separate M3-Testdemo.
-- [Meilensteinübersicht mit Pflichtterminen](MEILENSTEIN_STATUS.md): M2 als Vortragsfokus, M3 als technischer Vorsprung. M3 ist laut Aufgabenblatt für den 17.12.2026 geplant; die Mail zur Einzelpräsentation verlangt keine frühere M3-Abnahme.
+- [Meilensteinübersicht mit Pflichtterminen](MEILENSTEIN_STATUS.md): M2 und M3 als gemeinsamer Vortragsfokus, M3 als bereits implementierter technischer Vorsprung. M3 ist laut Aufgabenblatt für den 17.12.2026 geplant; die Mail zur Einzelpräsentation verlangt keine frühere M3-Abnahme.
 
 ## Vortragsunterlagen – nur diese Fassung verwenden
 
@@ -23,21 +23,21 @@ Die Agenda steht direkt nach der Titelfolie; alle Folien-Fußzeilen wurden auf d
 - [04 Live-Demo und Checkliste (PDF, 1 Seite)](unterlagen/04_Live_Demo_Checkliste.pdf): Eingaben, Soll-Ergebnisse und Plan B.
 - [Vortragstext und Quellen (Markdown)](unterlagen/VORTRAGSTEXT.md).
 
-**Zeitstrategie:** 8:50 Zielzeit einschließlich Demo, 1:10 Reserve bis 10:00. Für langsameres Sprechtempo; die Zeit ist nicht gemessen. Erst eine laute Generalprobe mit Stoppuhr bestätigt die individuelle Dauer. Folie 5 wurde an die aktuelle nextRow_-Implementierung angepasst; alte Suchschleife ist nicht mehr aktuell. Die V7.2 bleibt die einzige Vortragsdatei.
+**Zeitstrategie:** 8:50 Zielzeit einschließlich Demo, 1:10 Reserve bis 10:00. Für langsameres Sprechtempo; die Zeit ist nicht gemessen. Erst eine laute Generalprobe mit Stoppuhr bestätigt die individuelle Dauer. Folie 5 entspricht der aktuellen nextRow_-Implementierung. Folien 6–8 erläutern Gewinn, Remis, Fehlerbehandlung und zwei kurze Demos; M4 ist nur Ausblick. Die V7.2 bleibt die einzige Vortragsdatei.
 
 ## Vortragsregie (Ziel 8:50, Grenze 10:00)
 
 | Folie | Zeitfenster | Thema |
 |---|---|---|
-| 1 | 00:00–00:35 | Projektziel und Leitfrage |
-| 2 | 00:35–00:55 | Agenda |
-| 3 | 00:55–01:45 | Anforderungen und Meilenstein 2 |
-| 4 | 01:45–02:45 | OOP und Klassentrennung |
-| 5 | 02:45–04:00 | Schwerkraft und Einwurf |
-| 6 | 04:00–05:10 | Gewinnerkennung |
-| 7 | 05:10–06:05 | GYM1 und Dateioperationen |
-| 8 | 06:05–07:45 | Konsolendemo |
-| 9 | 07:45–08:50 | Fazit, Testergebnisse und offene Nachweise |
+| 1 | 00:00–00:30 | Projekt und Leitfrage |
+| 2 | 00:30–00:50 | Agenda |
+| 3 | 00:50–01:35 | M2 und M3 |
+| 4 | 01:35–02:30 | Objektorientierte Architektur |
+| 5 | 02:30–03:40 | Schwerkraft und Einwurf |
+| 6 | 03:40–04:50 | Gewinnerkennung |
+| 7 | 04:50–05:55 | Remis und Fehlerbehandlung |
+| 8 | 05:55–07:50 | Live-Demo M2 und M3 |
+| 9 | 07:50–08:50 | Fazit und Ausblick |
 
 Folie 10 ist ausschließlich für optionales Feedback nach dem Vortrag bestimmt. Die Zeiten sind Zielwerte, keine gemessenen Sprechzeiten. Vorrang hat die zuverlässige Pflicht-Konsole, nicht die freiwillige Grafik- oder KI-Arena.
 

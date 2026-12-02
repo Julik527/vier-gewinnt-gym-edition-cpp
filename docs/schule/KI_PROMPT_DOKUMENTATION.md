@@ -476,3 +476,7 @@ Weitere spätere Eingaben fortlaufend mit P-44 usw. ergänzen. Dafür Original o
 ## Code-Demo und Meilensteinorientierung vom 02.12.2026
 
 KI-Unterstützung: Abgleich der Originalplanung mit der Kurzpräsentation, Einrichtung eines eingefrorenen Konsolen-Snapshots mit VS-Code-JSON und zusätzlichem M3-Testtreiber. Der ursprüngliche Spielcode bleibt unverändert. Die vorzeitige technische Implementierung ersetzt nicht die persönliche Meilensteinabnahme.
+
+## Gemeinsame M2/M3-Kurzpräsentation vom 02.12.2026
+
+Auftrag: vorhandene V7.2 um M3 (Gewinn, Remis, Fehlerbehandlung und Funktionsdemo) ergänzen und alle Unterlagen synchronisieren. KI hat PowerPoint-Text, anklickbare Agenda und Rücksprungnavigation, Sprechernotizen, Sprechkarten, Klassenhandout, Code-Coach und Demo-Checkliste angepasst. Originale Bilddaten und Morph-Übergänge bleiben erhalten. Persönliche Probe und Abnahme sind offen; keine vorgezogene Lehrerfreigabe behauptet.
