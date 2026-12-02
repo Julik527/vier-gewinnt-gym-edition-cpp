@@ -25,6 +25,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE_FILES = {
+    "PROJEKTINFO.txt": "PROJEKTINFO.txt",
     "school/CMakeLists.txt": "CMakeLists.txt",
     "school/README.md": "README.md",
     "school/HANDOUT.md": "HANDOUT.md",
@@ -60,6 +61,23 @@ def digest(payload: bytes) -> str:
     return hashlib.sha256(payload).hexdigest()
 
 
+def validate_project_info(payload: bytes) -> dict[str, str]:
+    text = payload.decode("utf-8")
+    fields: dict[str, str] = {}
+    allowed = {"Name", "Klasse", "Programm", "Partner", "GitHub-Benutzer",
+               "Abgabedatum", "Compiler", "Starten", "KI-Nutzung"}
+    for line in text.splitlines():
+        if not line.strip() or line.startswith("#"):
+            continue
+        key, sep, value = line.partition(":")
+        if not sep or key not in allowed or key in fields:
+            raise ValueError(f"Ungueltige PROJEKTINFO-Zeile: {line}")
+        fields[key] = value.strip()
+    if any(not fields.get(key) for key in ("Name", "Klasse", "Programm")):
+        raise ValueError("PROJEKTINFO: Pflichtfeld fehlt oder ist leer")
+    return fields
+
+
 def entries() -> dict[str, bytes]:
     collected: dict[str, bytes] = {}
     for source, destination in PACKAGE_FILES.items():
@@ -69,6 +87,7 @@ def entries() -> dict[str, bytes]:
         if destination in collected:
             raise ValueError(f"Doppelter Archivpfad: {destination}")
         collected[destination] = path.read_bytes()
+    validate_project_info(collected["PROJEKTINFO.txt"])
     return collected
 
 
@@ -111,11 +130,13 @@ def verify_zip(path: Path) -> None:
         for name, expected in checksums.items():
             if digest(archive.read(name)) != expected:
                 raise ValueError(f"Datei verändert: {name}")
+        validate_project_info(archive.read("PROJEKTINFO.txt"))
     sha_path = path.with_name(path.name + ".sha256")
-    if sha_path.is_file():
-        expected_line = f"{digest(path.read_bytes())}  {path.name}"
-        if sha_path.read_text(encoding="ascii").strip() != expected_line:
-            raise ValueError("Externe ZIP-SHA256-Prüfsumme stimmt nicht")
+    if not sha_path.is_file():
+        raise FileNotFoundError("Externe ZIP-SHA256-Datei fehlt")
+    expected_line = f"{digest(path.read_bytes())}  {path.name}"
+    if sha_path.read_text(encoding="ascii").strip() != expected_line:
+        raise ValueError("Externe ZIP-SHA256-Prüfsumme stimmt nicht")
 
 
 def main() -> None:

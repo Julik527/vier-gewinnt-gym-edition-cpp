@@ -23,6 +23,7 @@ Die E-Mail von Dr. Litera vom 11.11.2026 nennt eine **Einzelpräsentation von un
 
 ## Qualität / CI
 
+- [ ] PROJEKTINFO.txt im Repository-Stammordner und im erzeugten ZIP geprüft; Startbefehl am Zielrechner ausgeführt.
 - [ ] Schul-Konsolen-ZIP anhand seiner SHA-256-Datei geprüft.
 - [ ] ZIP **ausgepackt** und auf Windows im Debug-Modus gebaut.
 - [ ] ZIP ausgepackt und auf Windows im Release-Modus gebaut.

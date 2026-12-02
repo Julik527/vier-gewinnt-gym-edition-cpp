@@ -10,8 +10,9 @@ GitHub-Benutzer: Julik527
 # Abgabedatum gemäß bereitgestellter Lehrervorlage; kein Nachweis einer erfolgten Abgabe.
 Abgabedatum: 2026-12-01
 Compiler: g++ (MSYS2 UCRT64), C++17; alternativ MSVC mit C++17
-# Start aus dem Repository-Hauptverzeichnis im MSYS2-UCRT64-Terminal; CMake >= 3.21 und Ninja erforderlich.
-Starten: cmake --preset console && cmake --build --preset console --target vier-gewinnt && ./build-preset-console/vier-gewinnt.exe
-# Linux mit CMake und Ninja: cmake --preset console && cmake --build --preset console --target vier-gewinnt && ./build-preset-console/vier-gewinnt
+# Start im Repository oder entpackten Schul-ZIP; MSYS2-UCRT64, CMake >= 3.16, Ninja.
+Starten: cmake -S . -B build-school -G Ninja && cmake --build build-school --target vier-gewinnt && ./build-school/vier-gewinnt.exe
+# Linux: gleicher Build, Programmstart ./build-school/vier-gewinnt.
+# Visual Studio: cmake -S . -B build-msvc; cmake --build build-msvc --config Debug --target vier-gewinnt; build-msvc/Debug/vier-gewinnt.exe
 # Nur die C++-Konsole ist Schulabgabe; 2D, 3D und KI-Gegner sind freiwillige Erweiterungen.
-KI-Nutzung: ChatGPT für Architektur- und Implementierungsunterstützung, Code-Review, Tests, Fehlerbehebung, CI und Dokumentation; Promptregister: docs/schule/KI_PROMPT_DOKUMENTATION.md; ergänzende Erklärung: school/KI_NUTZUNG.md
+KI-Nutzung: ChatGPT für Architektur- und Implementierungsunterstützung, Code-Review, Tests, Fehlerbehebung, CI und Dokumentation; Promptregister: https://github.com/Julik527/vier-gewinnt-gym-edition-cpp/blob/main/docs/schule/KI_PROMPT_DOKUMENTATION.md; ergänzende Erklärung: school/KI_NUTZUNG.md (im ZIP: KI_NUTZUNG.md)

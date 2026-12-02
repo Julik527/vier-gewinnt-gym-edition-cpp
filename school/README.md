@@ -48,6 +48,7 @@ FACHGESPRAECH.md   Erklärhilfen für die eigenständige mündliche Präsentatio
 ABGABE_CHECKLISTE.md  Schulische Nachweise und offene Prüfpunkte
 TESTPROTOKOLL.md   Leere Vorlage für echte manuelle Testergebnisse
 KI_NUTZUNG.md      Transparente Dokumentation der KI-Unterstützung
+PROJEKTINFO.txt    Pflichtangaben der Lehrkraft (aus Repository-Stammordner)
 MANIFEST.json      SHA-256-Dateiliste des Abgabe-Archivs
 ```
 

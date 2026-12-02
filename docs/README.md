@@ -5,6 +5,9 @@
 ## Aktuelle Einzelpräsentation
 - [V7.2 – 02.12.2026, Herr Funke](../milestones/2026-12-02/README.md)
 
+## Projekt-Lernpfad
+- [28 Einheiten: C++, Python, CMake, Tests, Grafik und KI](entwicklung/PROJEKT_LERNPFAD.md)
+
 ## Schnellstart
 - [Windows und MSYS2](WINDOWS_QUICKSTART.md)
 - [VS Code und F5](VS_CODE_DEBUG.md)

@@ -16,8 +16,12 @@ on:
     branches:
       - main
       - "school/**"
+      - "PROJEKTINFO.txt"
+      - "tests/school_package_test.py"
     paths:
       - "school/**"
+      - "PROJEKTINFO.txt"
+      - "tests/school_package_test.py"
       - "scripts/package-school-console.py"
       - "src/Board.cpp"
       - "src/Game.cpp"
@@ -34,6 +38,8 @@ on:
   pull_request:
     paths:
       - "school/**"
+      - "PROJEKTINFO.txt"
+      - "tests/school_package_test.py"
       - "scripts/package-school-console.py"
       - "src/Board.cpp"
       - "src/Game.cpp"
@@ -68,6 +74,8 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.11"
+      - name: Test school archive integrity and metadata
+        run: python tests/school_package_test.py
       - name: Assemble and integrity-check the console-only submission
         shell: bash
         run: |

@@ -21,6 +21,14 @@ Die Konsole ist die Schulabgabe. SFML-2D, OpenGL-3D und ein optionaler KI-Gegner
 | 3 | 9 × 8 |
 | 4 | 11 × 10 |
 
+## Orientierung
+
+| Ziel | Einstieg |
+|---|---|
+| Lehrkraft / Pflichtabgabe | [Projektinfo](PROJEKTINFO.txt), [Schulkonsole](school/README.md) |
+| Entwicklung und Lernen | [Code-Lernpfad](docs/entwicklung/PROJEKT_LERNPFAD.md), [Architektur](docs/ARCHITECTURE.md) |
+| Technische Prüfung | [GitHub Actions](https://github.com/Julik527/vier-gewinnt-gym-edition-cpp/actions), [Abnahmekriterien](docs/RELEASE_ABNAHME.md) |
+
 ## Schnellstart
 
 Voraussetzung: C++17-Compiler und CMake ab 3.16. Für die Schulversion ist keine Grafikbibliothek nötig.
@@ -45,7 +53,7 @@ Weitere Presets: `gui2d`, `gui3d` und `ai`. Für die Grafikversionen werden CMak
 
 F5 und der Terminal-Build verwenden dieselben Presets und getrennte Build-Ordner.
 
-## V9.0: Intelligent Arena
+## V9.0: Intelligent Arena (Entwicklungskandidat)
 
 Die zusätzliche 2D-KI-Arena bietet Mensch gegen KI, drei Stufen, Replay und lokal gespeicherte Statistiken. Mit dem vorhandenen Grafik-Preset:
 
@@ -55,7 +63,7 @@ cmake --build --preset gui2d --target vier-gewinnt-arena --parallel 2
 .\build-preset-gui2d\vier-gewinnt-arena.exe
 ```
 
-[Anleitung, Datenformat und Abnahmekriterien](docs/V90_INTELLIGENT_ARENA.md). Die vier bisherigen F5-Profile und die Pflichtkonsole bleiben unverändert.
+[Anleitung, Datenformat und Abnahmekriterien](docs/V90_INTELLIGENT_ARENA.md). Keine veröffentlichte Endabnahme; reale Windows- und Grafiktests bleiben offen. Die vier bisherigen F5-Profile und die Pflichtkonsole bleiben unverändert.
 
 ## Schulabgabe und Präsentation
 

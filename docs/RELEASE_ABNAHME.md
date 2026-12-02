@@ -1,6 +1,6 @@
 # Release- und Abnahmecheckliste | Vier Gewinnt – Gym Edition
 
-**Stand:** 11.11.2026 · **Zweck:** Technische und manuelle Freigabekriterien für die Veröffentlichung.
+**Stand:** 02.12.2026 · **Zweck:** Technische und manuelle Freigabekriterien für die Veröffentlichung.
 
 ## A. Automatisierte Prüfungen (je Release-Kandidat)
 
@@ -26,7 +26,17 @@ Für **jeden** Test Ergebnis mit Datum, Commit, Windows-Version, Grafikkarte, Au
 - [ ] Musik F9/F10/F11 tatsächlich gehört, Stumm-Verhalten und fehlende Audiogeräte geprüft.
 - [ ] UTF-8-Namen/Umlaute, Schulkennzeichen und Windows-Pfade mit `ß` praktisch geprüft.
 - [ ] 2D-/3D-Paket auf einem zweiten Windows-Rechner ohne Entwicklungswerkzeuge ausgepackt und gestartet.
-- [ ] PowerPoint-Datei und PDF auf dem Schulbeamer geprüft; die für den 19.11.2026 geltende zehnminütige Einzelpräsentation mit Stoppuhr erprobt. Die 30-minütige Projektgeneralprobe gehört zum späteren Termin.
+- [ ] PowerPoint-Datei und PDF auf dem Schulbeamer geprüft; die für den 02.12.2026 ausgewählte zehnminütige Einzelpräsentation mit Stoppuhr erprobt. Die 30-minütige Projektgeneralprobe gehört zum späteren Termin.
+
+## B2. Intelligent Arena V9.0 – separate Freigabeschranke
+
+- [ ] Windows-Kandidatenpaket mit Commit-ID und SHA-256 auspacken und ohne IDE starten.
+- [ ] Alle drei KI-Stufen, Ziffern- und Maussteuerung, Paar-Undo und Neustart während einer laufenden Partie prüfen.
+- [ ] Sieg, Niederlage und Remis einzeln nachvollziehen; Statistik nach Neustart erneut lesen.
+- [ ] Replay vor/zurück, Wiedergabe/Pause und unveränderte Originalpartie prüfen.
+- [ ] Fehler bei Statistikdatei oder Schreibrechten provozieren; Retry ohne Doppelzählung nachvollziehen.
+- [ ] Fenstergröße, Skalierung, tatsächliche Reaktionszeit und Schließen während einer KI-Suche prüfen.
+- [ ] Ergebnis mit Datum, Commit, System, Ist-Verhalten und Beleg dokumentieren. Keine Freigabe bei blockierenden Fehlern.
 
 ## C. Architektur- und Veröffentlichungsprüfung
 

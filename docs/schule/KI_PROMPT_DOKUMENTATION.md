@@ -462,3 +462,9 @@ Die dokumentierten Ergebnisse entstanden mit KI-Unterstützung. Welche Stellen d
 | KI-Unterstützung und eigene Beiträge ehrlich abgrenzen | Diese Projektakte und eigene Testnotizen |
 
 Weitere spätere Eingaben fortlaufend mit P-44 usw. ergänzen. Dafür Original oder Rekonstruktion, Datum, überprüftes Ergebnis und tatsächlichen Kontrollstand angeben.
+
+## Ergänzung vom 02.12.2026
+
+**Aufträge (sinngemäß):** Projektinfo nach Lehrervorlage in den Repository-Stammordner legen; anschließend Abgabereife und technische Qualität weiter verbessern. Der Schüler setzt sich ausdrücklich das Ziel, den vorhandenen Code täglich selbst zu verstehen und C++, Python, CMake und Grafik zu lernen.
+
+**KI-Beitrag:** Projektinfo, ZIP-Integration, Metadaten-/Integritätstests, Abnahmecheckliste, Lernpfad und README-Orientierung. Persönliche Testdurchführung und eigenständig erstellter Code sind getrennt nachzuweisen. Keine Bestnote, vollständige Eigenleistung oder Lehrkraftfreigabe wird aus diesem Auftrag abgeleitet.

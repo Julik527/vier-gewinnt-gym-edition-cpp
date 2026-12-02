@@ -3,6 +3,17 @@
 **Stand:** Arbeitstag 28.10.2026 · **Quellcodebasis:** `02eb79f8c432ef4578cf650ca2b74efa4d448769`
 **Branch:** `quality/gameplay-persistence-2026-10-28` · **Übergabe:** Draft-PR #1
 
+## Aktueller Prüfstand vom 02.12.2026 (vor ZIP-Integration)
+
+| Prüfung | Commit | Ergebnis |
+|---|---|---|
+| [C++ Build and Tests](https://github.com/Julik527/vier-gewinnt-gym-edition-cpp/actions/runs/46728609576) | f10f9f3d | Erfolg |
+| [Document Checks](https://github.com/Julik527/vier-gewinnt-gym-edition-cpp/actions/runs/46862434441) | 63f8358a | Erfolg |
+| [V6 Milestone Import Checks](https://github.com/Julik527/vier-gewinnt-gym-edition-cpp/actions/runs/46862434439) | 63f8358a | Erfolg |
+| [School Console](https://github.com/Julik527/vier-gewinnt-gym-edition-cpp/actions/runs/46727957025) | fe204c27 | Erfolg |
+
+Diese Läufe wurden an unterschiedlichen Commits ausgeführt. Neue ZIP- und Metadatenprüfungen müssen am neuen Stand separat erfolgreich sein. [Aktuelle Actions](https://github.com/Julik527/vier-gewinnt-gym-edition-cpp/actions). Keine persönliche Abnahme wird daraus abgeleitet.
+
 ## Update: Aufgabenblatt-51-Prüfung vom 31.10.2026
 
 Der historische CI-Snapshot unten bleibt als Stand vom 28.10. dokumentiert. Danach waren am Commit [466f5530](https://github.com/Julik527/vier-gewinnt-gym-edition-cpp/commit/466f5530ea72b13c6068188c755fb6b44b142804) die [9 C++-/GUI-Jobs erfolgreich](https://github.com/Julik527/vier-gewinnt-gym-edition-cpp/actions/runs/41202025895) und die [Dokumentenprüfung erfolgreich](https://github.com/Julik527/vier-gewinnt-gym-edition-cpp/actions/runs/41202025887). Das deckt unter anderem MSYS2 UCRT64, Linux, Windows und GUI-Tests ab.
