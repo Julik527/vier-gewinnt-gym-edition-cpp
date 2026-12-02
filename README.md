@@ -64,6 +64,7 @@ python scripts/package-school-console.py
 python scripts/package-school-console.py --verify
 ~~~
 
+- [PROJEKTINFO.txt – Pflichtangaben für die Lehrkraft](PROJEKTINFO.txt)
 - [Schulabgabe: Anleitung und Checkliste](school/README.md)
 - **[Verbindliche Einzelpräsentation V7.2 – 02.12.2026, Herr Funke](milestones/2026-12-02/README.md)**
 - [Archiv der früheren Meilensteine](archiv/README.md)
