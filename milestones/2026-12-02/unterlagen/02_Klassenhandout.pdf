@@ -1,0 +1,81 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 1 /Kids [6 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 4176 >>
+stream
+0.063 0.118 0.196 rg 0 774 595 68 re f
+0.192 0.408 0.929 rg 0 771 595 3 re f
+BT /F2 21 Tf 1 1 1 rg 1 0 0 1 40 813 Tm (JK AXIS) Tj ET
+BT /F1 9 Tf 1 1 1 rg 1 0 0 1 40 793 Tm (VIER GEWINNT | GYM EDITION) Tj ET
+BT /F2 9 Tf 1 1 1 rg 1 0 0 1 342 814 Tm (BERND-BLINDOW-SCHULEN) Tj ET
+BT /F1 9 Tf 1 1 1 rg 1 0 0 1 342 797 Tm (Ravensburg | ITA 09/25 | C++17) Tj ET
+BT /F2 10 Tf 0.192 0.408 0.929 rg 1 0 0 1 40 744 Tm (KLASSENHANDOUT / A4 / EINSEITIG) Tj ET
+BT /F2 23 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 714 Tm (Vier Gewinnt | Gym Edition) Tj ET
+BT /F1 9.5 Tf 0.28 0.34 0.43 rg 1 0 0 1 40 694 Tm (Meilenstein 2 | Pflichtkonsole | Pr\344sentation: Herr Funke) Tj ET
+0.94 0.96 0.99 rg 40 41 515 1 re f
+BT /F1 9 Tf 0.28 0.34 0.43 rg 1 0 0 1 40 24 Tm (02.12.2026  |  Meilenstein 2  |  V7.2  |  Julian Krau\337) Tj ET
+BT /F2 9 Tf 0.28 0.34 0.43 rg 1 0 0 1 505 24 Tm (1 / 1) Tj ET
+BT /F2 12.5 Tf 0.192 0.408 0.929 rg 1 0 0 1 40 673 Tm (01  Projektziel) Tj ET
+BT /F1 11 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 654 Tm (Objektorientiertes Vier-Gewinnt-Spiel in C++17. Vorf\374hrziel: zwei Personen auf einem 7 \327 6) Tj ET
+BT /F1 11 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 639 Tm (Feld, abwechselnde g\374ltige Z\374ge und Gewinnerkennung. Gesamtprojekt: 2\2264 Personen, Undo,) Tj ET
+BT /F1 11 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 624 Tm (Spielst\344nde und Highscores. Grafik und KI sind freiwillige Erweiterungen.) Tj ET
+0.94 0.96 0.99 rg 40 559 515 42 re f
+BT /F2 12 Tf 0.063 0.118 0.196 rg 1 0 0 1 53 585 Tm (2 Spieler: 7 \327 6) Tj ET
+BT /F2 12 Tf 0.063 0.118 0.196 rg 1 0 0 1 218 585 Tm (3 Spieler: 9 \327 8) Tj ET
+BT /F2 12 Tf 0.063 0.118 0.196 rg 1 0 0 1 383 585 Tm (4 Spieler: 11 \327 10) Tj ET
+BT /F1 10 Tf 0.28 0.34 0.43 rg 1 0 0 1 53 567 Tm (42 Felder) Tj ET
+BT /F1 10 Tf 0.28 0.34 0.43 rg 1 0 0 1 218 567 Tm (72 Felder) Tj ET
+BT /F1 10 Tf 0.28 0.34 0.43 rg 1 0 0 1 383 567 Tm (110 Felder) Tj ET
+BT /F2 12.5 Tf 0.192 0.408 0.929 rg 1 0 0 1 40 538 Tm (02  Klassen und Verantwortung) Tj ET
+BT /F1 11 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 519 Tm (main.cpp erzeugt Game. Game steuert den Ablauf; Board speichert das Raster und die Regeln.) Tj ET
+BT /F1 11 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 504 Tm (Player speichert Name und Symbol. ConsoleUI \374bernimmt die Ausgabe. Die Trennung erm\366glicht) Tj ET
+BT /F1 11 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 489 Tm (unabh\344ngige Tests.) Tj ET
+BT /F2 12.5 Tf 0.192 0.408 0.929 rg 1 0 0 1 40 462 Tm (03  Zwei zentrale Algorithmen) Tj ET
+BT /F1 11 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 443 Tm (Schwerkraft: nextFreeRow liest die freie Zeile aus nextRow_. drop setzt den Stein, reduziert) Tj ET
+BT /F1 11 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 428 Tm (den Zeilenindex und erh\366ht tokens_. Gewinn: hasWon z\344hlt den letzten Stein plus) Tj ET
+BT /F1 11 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 413 Tm (zusammenh\344ngende Nachbarn in beide Richtungen jeder der vier Achsen. Ab vier gewinnt der) Tj ET
+BT /F1 11 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 398 Tm (Spieler.) Tj ET
+BT /F2 12.5 Tf 0.192 0.408 0.929 rg 1 0 0 1 40 371 Tm (04  Live-Demo und Persistenz) Tj ET
+BT /F1 11 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 352 Tm (V 4 = Vorschau ohne Zustands\344nderung; 0 = ung\374ltige Eingabe; 4 = Einwurf; U = Undo; M = Men\374.) Tj ET
+BT /F1 11 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 337 Tm (GYM1 speichert Partien; Daten werden beim Laden gepr\374ft und erst anschlie\337end) Tj ET
+BT /F1 11 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 322 Tm (\374bernommen.) Tj ET
+BT /F2 12.5 Tf 0.192 0.408 0.929 rg 1 0 0 1 40 295 Tm (05  Qualit\344t und offene Nachweise) Tj ET
+BT /F1 11 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 276 Tm (Unit-, Property- und Integrationstests pr\374fen Regeln und Fehlerf\344lle. CI ersetzt keine) Tj ET
+BT /F1 11 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 261 Tm (pers\366nliche Schul-PC-Abnahme. KI unterst\374tzte Entwicklung, Review, Tests und) Tj ET
+BT /F1 11 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 246 Tm (Dokumentation; das pers\366nliche Codeverst\344ndnis wird separat nachgewiesen.) Tj ET
+BT /F2 11 Tf 0.192 0.408 0.929 rg 1 0 0 1 40 219 Tm (Quellcode und Dokumentation) Tj ET
+BT /F1 10 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 202 Tm (github.com/Julik527/vier-gewinnt-gym-edition-cpp) Tj ET
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000212 00000 n 
+0000000314 00000 n 
+0000000409 00000 n 
+0000000555 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+4783
+%%EOF

@@ -38,7 +38,7 @@ Die **Schulabgabe enthält ausschließlich das Konsolenprogramm**. Die über das
 
 ## 4. Wichtige Algorithmen
 
-**Schwerkraft:** `Board::nextFreeRow()` sucht in der gewählten Spalte von unten nach oben das erste freie Feld. `Board::drop()` setzt dort das Symbol. Eine volle oder ungültige Spalte verändert das Feld nicht.
+**Schwerkraft:** `Board::nextFreeRow()` prüft die Spalte und liest die gespeicherte nächste freie Zeile aus `nextRow_`. `Board::drop()` setzt dort das Symbol und verringert den Zeilenindex für den nächsten Zug. Eine volle oder ungültige Spalte verändert das Feld nicht.
 
 **Gewinnerkennung:** `Board::hasWon()` prüft vom zuletzt gesetzten Stein aus vier Achsen: waagerecht, senkrecht und beide Diagonalen. In jede Achse wird in **beide Richtungen** gezählt. Ab vier zusammenhängenden Steinen liegt ein Gewinn vor.
 

@@ -1,0 +1,229 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 4 /Kids [6 0 R 8 0 R 10 0 R 12 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 3477 >>
+stream
+0.063 0.118 0.196 rg 0 774 595 68 re f
+0.192 0.408 0.929 rg 0 771 595 3 re f
+BT /F2 21 Tf 1 1 1 rg 1 0 0 1 40 813 Tm (JK AXIS) Tj ET
+BT /F1 9 Tf 1 1 1 rg 1 0 0 1 40 793 Tm (VIER GEWINNT | GYM EDITION) Tj ET
+BT /F2 9 Tf 1 1 1 rg 1 0 0 1 342 814 Tm (BERND-BLINDOW-SCHULEN) Tj ET
+BT /F1 9 Tf 1 1 1 rg 1 0 0 1 342 797 Tm (Ravensburg | ITA 09/25 | C++17) Tj ET
+BT /F2 10 Tf 0.192 0.408 0.929 rg 1 0 0 1 40 744 Tm (CODE-COACH / VORBEREITUNG) Tj ET
+BT /F2 23 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 714 Tm (01 | Architektur und Einwurf) Tj ET
+BT /F1 9.5 Tf 0.28 0.34 0.43 rg 1 0 0 1 40 694 Tm (Originalausschnitte, gek\374rzt; nicht als vollst\344ndiges Programm ausf\374hren.) Tj ET
+0.94 0.96 0.99 rg 40 41 515 1 re f
+BT /F1 9 Tf 0.28 0.34 0.43 rg 1 0 0 1 40 24 Tm (02.12.2026  |  Meilenstein 2  |  V7.2  |  Julian Krau\337) Tj ET
+BT /F2 9 Tf 0.28 0.34 0.43 rg 1 0 0 1 505 24 Tm (1 / 4) Tj ET
+BT /F2 13 Tf 0.192 0.408 0.929 rg 1 0 0 1 40 669 Tm (Folie 4 | src/main.cpp \(Ausschnitt\)) Tj ET
+BT /F1 11 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 650 Tm (Game ist die Klasse, game das konkrete Objekt. run\(\) startet den Ablauf. try/catch behandelt) Tj ET
+BT /F1 11 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 635 Tm (unerwartete Exceptions; return 0 steht f\374r regul\344res Ende.) Tj ET
+0.063 0.118 0.196 rg 40 568 515 40 re f
+BT /F3 9.2 Tf 1 1 1 rg 1 0 0 1 51 594 Tm (Game game;) Tj ET
+BT /F3 9.2 Tf 1 1 1 rg 1 0 0 1 51 582 Tm (game.run\(\);) Tj ET
+BT /F2 13 Tf 0.192 0.408 0.929 rg 1 0 0 1 40 556 Tm (Folie 5 | Board::nextFreeRow \(Original\)) Tj ET
+BT /F1 11 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 537 Tm (Die Spaltenpr\374fung verhindert einen ung\374ltigen Zugriff. nextRow_ enth\344lt f\374r jede Spalte die) Tj ET
+BT /F1 11 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 522 Tm (n\344chste freie Zeile. -1 bedeutet ung\374ltig oder voll. Kein Durchsuchen der Zeilen bei jedem) Tj ET
+BT /F1 11 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 507 Tm (Aufruf.) Tj ET
+0.063 0.118 0.196 rg 40 416 515 64 re f
+BT /F3 9.2 Tf 1 1 1 rg 1 0 0 1 51 466 Tm (int Board::nextFreeRow\(int column\) const {) Tj ET
+BT /F3 9.2 Tf 1 1 1 rg 1 0 0 1 51 454 Tm (    if \(column < 0 || column >= columns_\) return -1;) Tj ET
+BT /F3 9.2 Tf 1 1 1 rg 1 0 0 1 51 442 Tm (    return nextRow_[column];) Tj ET
+BT /F3 9.2 Tf 1 1 1 rg 1 0 0 1 51 430 Tm (}) Tj ET
+BT /F2 13 Tf 0.192 0.408 0.929 rg 1 0 0 1 40 404 Tm (Board::drop \(Ausschnitt nach Symbolpr\374fung\)) Tj ET
+BT /F1 11 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 385 Tm (Referenz rowPlaced erh\344lt den Zeilenindex. Auf einem leeren 7 \327 6 Feld ist nextRow_[3] gleich) Tj ET
+BT /F1 11 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 370 Tm (5. Nach dem Einwurf wird der n\344chste Index 4. Bei -1 erfolgt kein Einwurf.) Tj ET
+0.063 0.118 0.196 rg 40 255 515 88 re f
+BT /F3 9.2 Tf 1 1 1 rg 1 0 0 1 51 329 Tm (rowPlaced = nextFreeRow\(column\);) Tj ET
+BT /F3 9.2 Tf 1 1 1 rg 1 0 0 1 51 317 Tm (if \(rowPlaced == -1\) return false;) Tj ET
+BT /F3 9.2 Tf 1 1 1 rg 1 0 0 1 51 305 Tm (grid_[rowPlaced][column] = symbol;) Tj ET
+BT /F3 9.2 Tf 1 1 1 rg 1 0 0 1 51 293 Tm (--nextRow_[column];) Tj ET
+BT /F3 9.2 Tf 1 1 1 rg 1 0 0 1 51 281 Tm (++tokens_;) Tj ET
+BT /F3 9.2 Tf 1 1 1 rg 1 0 0 1 51 269 Tm (return true;) Tj ET
+BT /F2 13 Tf 0.192 0.408 0.929 rg 1 0 0 1 40 243 Tm (Selbsttest) Tj ET
+BT /F1 11 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 224 Tm (Erkl\344re ohne Vorlage: Was passiert bei Eingabe 4, wenn die Spalte voll ist? Warum ist ein int&) Tj ET
+BT /F1 11 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 209 Tm (hier sinnvoll?) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 3632 >>
+stream
+0.063 0.118 0.196 rg 0 774 595 68 re f
+0.192 0.408 0.929 rg 0 771 595 3 re f
+BT /F2 21 Tf 1 1 1 rg 1 0 0 1 40 813 Tm (JK AXIS) Tj ET
+BT /F1 9 Tf 1 1 1 rg 1 0 0 1 40 793 Tm (VIER GEWINNT | GYM EDITION) Tj ET
+BT /F2 9 Tf 1 1 1 rg 1 0 0 1 342 814 Tm (BERND-BLINDOW-SCHULEN) Tj ET
+BT /F1 9 Tf 1 1 1 rg 1 0 0 1 342 797 Tm (Ravensburg | ITA 09/25 | C++17) Tj ET
+BT /F2 10 Tf 0.192 0.408 0.929 rg 1 0 0 1 40 744 Tm (CODE-COACH / VORBEREITUNG) Tj ET
+BT /F2 23 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 714 Tm (02 | Gewinn und Spielzug) Tj ET
+BT /F1 9.5 Tf 0.28 0.34 0.43 rg 1 0 0 1 40 694 Tm (Originalausschnitte aus Board.cpp und GameState.h.) Tj ET
+0.94 0.96 0.99 rg 40 41 515 1 re f
+BT /F1 9 Tf 0.28 0.34 0.43 rg 1 0 0 1 40 24 Tm (02.12.2026  |  Meilenstein 2  |  V7.2  |  Julian Krau\337) Tj ET
+BT /F2 9 Tf 0.28 0.34 0.43 rg 1 0 0 1 505 24 Tm (2 / 4) Tj ET
+BT /F2 13 Tf 0.192 0.408 0.929 rg 1 0 0 1 40 669 Tm (Folie 6 | Board::hasWon \(Ausschnitt\)) Tj ET
+BT /F1 11 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 650 Tm (dr und dc beschreiben die vier Achsen. countDirection startet am Nachbarfeld und z\344hlt nur) Tj ET
+BT /F1 11 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 635 Tm (gleiche, zusammenh\344ngende Symbole, solange es innerhalb des Felds bleibt.) Tj ET
+0.063 0.118 0.196 rg 40 508 515 100 re f
+BT /F3 9.2 Tf 1 1 1 rg 1 0 0 1 51 594 Tm (for \(int i = 0; i < 4; ++i\) {) Tj ET
+BT /F3 9.2 Tf 1 1 1 rg 1 0 0 1 51 582 Tm (    int length = 1) Tj ET
+BT /F3 9.2 Tf 1 1 1 rg 1 0 0 1 51 570 Tm (        + countDirection\(row, column, dr[i], dc[i], symbol\)) Tj ET
+BT /F3 9.2 Tf 1 1 1 rg 1 0 0 1 51 558 Tm (        + countDirection\(row, column, -dr[i], -dc[i], symbol\);) Tj ET
+BT /F3 9.2 Tf 1 1 1 rg 1 0 0 1 51 546 Tm (    if \(length >= 4\) return true;) Tj ET
+BT /F3 9.2 Tf 1 1 1 rg 1 0 0 1 51 534 Tm (}) Tj ET
+BT /F3 9.2 Tf 1 1 1 rg 1 0 0 1 51 522 Tm (return false;) Tj ET
+BT /F2 13 Tf 0.192 0.408 0.929 rg 1 0 0 1 40 496 Tm (Beispiel | Gewinn in der Mitte) Tj ET
+BT /F1 11 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 477 Tm (Zwei gleiche Steine links und einer rechts plus letzter Stein = vier. Bei drei oder durch L\374cken) Tj ET
+BT /F1 11 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 462 Tm (getrennten Steinen gibt es keinen Gewinn.) Tj ET
+BT /F2 13 Tf 0.192 0.408 0.929 rg 1 0 0 1 40 435 Tm (gym::playMove \(Ausschnitt\)) Tj ET
+BT /F1 11 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 416 Tm (Ein ung\374ltiger Zug beendet die Methode sofort. Nur nach einem g\374ltigen Zug werden Historie) Tj ET
+BT /F1 11 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 401 Tm (und Spielstatus aktualisiert. Der n\344chste Spieler folgt nur, wenn weder Sieg noch Remis) Tj ET
+BT /F1 11 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 386 Tm (vorliegen.) Tj ET
+0.063 0.118 0.196 rg 40 271 515 88 re f
+BT /F3 9.2 Tf 1 1 1 rg 1 0 0 1 51 345 Tm (if \(!board.drop\(column, symbol, row\)\) return TurnResult::Invalid;) Tj ET
+BT /F3 9.2 Tf 1 1 1 rg 1 0 0 1 51 333 Tm (history.push_back\({row, column, current}\);) Tj ET
+BT /F3 9.2 Tf 1 1 1 rg 1 0 0 1 51 321 Tm (if \(board.hasWon\(row, column, symbol\)\) return TurnResult::Win;) Tj ET
+BT /F3 9.2 Tf 1 1 1 rg 1 0 0 1 51 309 Tm (if \(board.isFull\(\)\) return TurnResult::Draw;) Tj ET
+BT /F3 9.2 Tf 1 1 1 rg 1 0 0 1 51 297 Tm (current = \(current + 1\) % static_cast<int>\(players.size\(\)\);) Tj ET
+BT /F3 9.2 Tf 1 1 1 rg 1 0 0 1 51 285 Tm (return TurnResult::Continue;) Tj ET
+BT /F2 13 Tf 0.192 0.408 0.929 rg 1 0 0 1 40 259 Tm (Selbsttest) Tj ET
+BT /F1 11 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 240 Tm (Warum darf der Spieler nach einem ung\374ltigen Zug nicht wechseln? Erkl\344re das Modulo f\374r drei) Tj ET
+BT /F1 11 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 225 Tm (Spieler.) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 11 0 R >>
+endobj
+11 0 obj
+<< /Length 3410 >>
+stream
+0.063 0.118 0.196 rg 0 774 595 68 re f
+0.192 0.408 0.929 rg 0 771 595 3 re f
+BT /F2 21 Tf 1 1 1 rg 1 0 0 1 40 813 Tm (JK AXIS) Tj ET
+BT /F1 9 Tf 1 1 1 rg 1 0 0 1 40 793 Tm (VIER GEWINNT | GYM EDITION) Tj ET
+BT /F2 9 Tf 1 1 1 rg 1 0 0 1 342 814 Tm (BERND-BLINDOW-SCHULEN) Tj ET
+BT /F1 9 Tf 1 1 1 rg 1 0 0 1 342 797 Tm (Ravensburg | ITA 09/25 | C++17) Tj ET
+BT /F2 10 Tf 0.192 0.408 0.929 rg 1 0 0 1 40 744 Tm (CODE-COACH / VORBEREITUNG) Tj ET
+BT /F2 23 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 714 Tm (03 | Persistenz und Undo) Tj ET
+BT /F1 9.5 Tf 0.28 0.34 0.43 rg 1 0 0 1 40 694 Tm (Originalausschnitte aus Game.cpp und GameState.h.) Tj ET
+0.94 0.96 0.99 rg 40 41 515 1 re f
+BT /F1 9 Tf 0.28 0.34 0.43 rg 1 0 0 1 40 24 Tm (02.12.2026  |  Meilenstein 2  |  V7.2  |  Julian Krau\337) Tj ET
+BT /F2 9 Tf 0.28 0.34 0.43 rg 1 0 0 1 505 24 Tm (3 / 4) Tj ET
+BT /F2 13 Tf 0.192 0.408 0.929 rg 1 0 0 1 40 669 Tm (Folie 7 | Game::loadGame \(Ausschnitt\)) Tj ET
+BT /F1 11 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 650 Tm (readGame pr\374ft GYM1, Spielerzahl, Zugfolge und Raster. Die Z\374ge werden auf einem) Tj ET
+BT /F1 11 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 635 Tm (Kandidaten-Board nachgespielt. Bei false wird nichts in die aktive Partie \374bernommen.) Tj ET
+0.063 0.118 0.196 rg 40 508 515 100 re f
+BT /F3 9.2 Tf 1 1 1 rg 1 0 0 1 51 594 Tm (gym::SavedGame saved;) Tj ET
+BT /F3 9.2 Tf 1 1 1 rg 1 0 0 1 51 582 Tm (if \(!gym::readGame\(path, saved\)\) return false;) Tj ET
+BT /F3 9.2 Tf 1 1 1 rg 1 0 0 1 51 570 Tm () Tj ET
+BT /F3 9.2 Tf 1 1 1 rg 1 0 0 1 51 558 Tm (board_ = std::move\(saved.board\);) Tj ET
+BT /F3 9.2 Tf 1 1 1 rg 1 0 0 1 51 546 Tm (players_ = std::move\(saved.players\);) Tj ET
+BT /F3 9.2 Tf 1 1 1 rg 1 0 0 1 51 534 Tm (history_ = std::move\(saved.history\);) Tj ET
+BT /F3 9.2 Tf 1 1 1 rg 1 0 0 1 51 522 Tm (current_ = saved.current;) Tj ET
+BT /F2 13 Tf 0.192 0.408 0.929 rg 1 0 0 1 40 496 Tm (gym::undoMove \(Original\)) Tj ET
+BT /F1 11 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 477 Tm (Der letzte Move enth\344lt Zeile, Spalte und Spielerindex. Board entfernt nur den obersten Stein) Tj ET
+BT /F1 11 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 462 Tm (der Spalte. Die Historie wird erst nach Erfolg verk\374rzt; current erh\344lt den urspr\374nglichen) Tj ET
+BT /F1 11 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 447 Tm (Spieler.) Tj ET
+0.063 0.118 0.196 rg 40 296 515 124 re f
+BT /F3 9.2 Tf 1 1 1 rg 1 0 0 1 51 406 Tm (inline bool undoMove\(Board& board, std::vector<Move>& history,) Tj ET
+BT /F3 9.2 Tf 1 1 1 rg 1 0 0 1 51 394 Tm (                     int& current\) {) Tj ET
+BT /F3 9.2 Tf 1 1 1 rg 1 0 0 1 51 382 Tm (    if \(history.empty\(\)\) return false;) Tj ET
+BT /F3 9.2 Tf 1 1 1 rg 1 0 0 1 51 370 Tm (    const Move last = history.back\(\);) Tj ET
+BT /F3 9.2 Tf 1 1 1 rg 1 0 0 1 51 358 Tm (    if \(!board.undo\(last.row, last.column\)\) return false;) Tj ET
+BT /F3 9.2 Tf 1 1 1 rg 1 0 0 1 51 346 Tm (    history.pop_back\(\);) Tj ET
+BT /F3 9.2 Tf 1 1 1 rg 1 0 0 1 51 334 Tm (    current = last.player;) Tj ET
+BT /F3 9.2 Tf 1 1 1 rg 1 0 0 1 51 322 Tm (    return true;) Tj ET
+BT /F3 9.2 Tf 1 1 1 rg 1 0 0 1 51 310 Tm (}) Tj ET
+BT /F2 13 Tf 0.192 0.408 0.929 rg 1 0 0 1 40 284 Tm (Selbsttest) Tj ET
+BT /F1 11 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 265 Tm (Warum sollte der Spielstand nicht sofort \374berschrieben werden? Was passiert, wenn die) Tj ET
+BT /F1 11 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 250 Tm (Historie leer ist?) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 13 0 R >>
+endobj
+13 0 obj
+<< /Length 4040 >>
+stream
+0.063 0.118 0.196 rg 0 774 595 68 re f
+0.192 0.408 0.929 rg 0 771 595 3 re f
+BT /F2 21 Tf 1 1 1 rg 1 0 0 1 40 813 Tm (JK AXIS) Tj ET
+BT /F1 9 Tf 1 1 1 rg 1 0 0 1 40 793 Tm (VIER GEWINNT | GYM EDITION) Tj ET
+BT /F2 9 Tf 1 1 1 rg 1 0 0 1 342 814 Tm (BERND-BLINDOW-SCHULEN) Tj ET
+BT /F1 9 Tf 1 1 1 rg 1 0 0 1 342 797 Tm (Ravensburg | ITA 09/25 | C++17) Tj ET
+BT /F2 10 Tf 0.192 0.408 0.929 rg 1 0 0 1 40 744 Tm (CODE-COACH / FACHGESPR\304CH) Tj ET
+BT /F2 23 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 714 Tm (04 | Kurzantworten) Tj ET
+BT /F1 9.5 Tf 0.28 0.34 0.43 rg 1 0 0 1 40 694 Tm (Nur zur Vorbereitung und f\374r R\374ckfragen, nicht Teil des 10-Minuten-Vortrags.) Tj ET
+0.94 0.96 0.99 rg 40 41 515 1 re f
+BT /F1 9 Tf 0.28 0.34 0.43 rg 1 0 0 1 40 24 Tm (02.12.2026  |  Meilenstein 2  |  V7.2  |  Julian Krau\337) Tj ET
+BT /F2 9 Tf 0.28 0.34 0.43 rg 1 0 0 1 505 24 Tm (4 / 4) Tj ET
+BT /F2 11 Tf 0.192 0.408 0.929 rg 1 0 0 1 40 672 Tm (Warum class statt struct?) Tj ET
+BT /F1 10.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 657 Tm (Beide k\366nnen Methoden enthalten. class ist standardm\344\337ig private, struct public. Board kapselt) Tj ET
+BT /F1 10.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 644 Tm (seinen Zustand.) Tj ET
+BT /F2 11 Tf 0.192 0.408 0.929 rg 1 0 0 1 40 623 Tm (Was bedeutet int& rowPlaced?) Tj ET
+BT /F1 10.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 608 Tm (Eine Referenz auf eine Variable des Aufrufers; die Methode schreibt die erreichte Zeile hinein.) Tj ET
+BT /F2 11 Tf 0.192 0.408 0.929 rg 1 0 0 1 40 587 Tm (Warum const bei nextFreeRow?) Tj ET
+BT /F1 10.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 572 Tm (Die Methode liest den Zustand, ver\344ndert normale Member nicht.) Tj ET
+BT /F2 11 Tf 0.192 0.408 0.929 rg 1 0 0 1 40 551 Tm (Warum beginnt der Index bei null?) Tj ET
+BT /F1 10.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 536 Tm (C++-Container sind nullbasiert. Die sichtbare Spalte 4 wird zu Index 3.) Tj ET
+BT /F2 11 Tf 0.192 0.408 0.929 rg 1 0 0 1 40 515 Tm (Was macht --nextRow_[column]?) Tj ET
+BT /F1 10.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 500 Tm (Nach einem Einwurf liegt das n\344chste freie Feld eine Zeile h\366her. Bei voller Spalte steht dort -1.) Tj ET
+BT /F2 11 Tf 0.192 0.408 0.929 rg 1 0 0 1 40 479 Tm (Warum nicht nur nach rechts z\344hlen?) Tj ET
+BT /F1 10.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 464 Tm (Der letzte Stein kann in der Mitte der Gewinnlinie liegen; deshalb beide Richtungen.) Tj ET
+BT /F2 11 Tf 0.192 0.408 0.929 rg 1 0 0 1 40 443 Tm (Wann wechselt der Spieler?) Tj ET
+BT /F1 10.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 428 Tm (In playMove erst nach einem g\374ltigen Zug, der weder Sieg noch Remis ist; Modulo stellt die Rotation) Tj ET
+BT /F1 10.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 415 Tm (her.) Tj ET
+BT /F2 11 Tf 0.192 0.408 0.929 rg 1 0 0 1 40 394 Tm (Warum kein delete im Board?) Tj ET
+BT /F1 10.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 379 Tm (std::vector und std::array verwalten ihre Ressourcen automatisch; kein eigenes new erforderlich.) Tj ET
+BT /F2 11 Tf 0.192 0.408 0.929 rg 1 0 0 1 40 358 Tm (Was ist GYM1?) Tj ET
+BT /F1 10.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 343 Tm (Kennung eines textbasierten Spielstandformats; beim Laden wird der Inhalt vor der \334bernahme) Tj ET
+BT /F1 10.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 330 Tm (validiert.) Tj ET
+BT /F2 11 Tf 0.192 0.408 0.929 rg 1 0 0 1 40 309 Tm (Sind GUI und KI Pflicht?) Tj ET
+BT /F1 10.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 294 Tm (Nein. Die Pflichtabgabe ist die C++17-Konsole.) Tj ET
+BT /F2 11 Tf 0.192 0.408 0.929 rg 1 0 0 1 40 273 Tm (Was beweist CI?) Tj ET
+BT /F1 10.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 258 Tm (Automatisierte Builds und Tests f\374r einen bestimmten Commit, keine pers\366nliche Abnahme.) Tj ET
+BT /F2 11 Tf 0.192 0.408 0.929 rg 1 0 0 1 40 237 Tm (Wie wurde KI eingesetzt?) Tj ET
+BT /F1 10.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 222 Tm (Unterst\374tzung bei Entwurf, Implementierung, Review, Tests und Dokumentation; eigene Beitr\344ge) Tj ET
+BT /F1 10.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 209 Tm (und Verst\344ndnis getrennt belegen.) Tj ET
+endstream
+endobj
+xref
+0 14
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000135 00000 n 
+0000000232 00000 n 
+0000000334 00000 n 
+0000000429 00000 n 
+0000000575 00000 n 
+0000004104 00000 n 
+0000004250 00000 n 
+0000007934 00000 n 
+0000008082 00000 n 
+0000011545 00000 n 
+0000011693 00000 n 
+trailer
+<< /Size 14 /Root 1 0 R >>
+startxref
+15786
+%%EOF

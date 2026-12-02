@@ -468,3 +468,7 @@ Weitere spätere Eingaben fortlaufend mit P-44 usw. ergänzen. Dafür Original o
 **Aufträge (sinngemäß):** Projektinfo nach Lehrervorlage in den Repository-Stammordner legen; anschließend Abgabereife und technische Qualität weiter verbessern. Der Schüler setzt sich ausdrücklich das Ziel, den vorhandenen Code täglich selbst zu verstehen und C++, Python, CMake und Grafik zu lernen.
 
 **KI-Beitrag:** Projektinfo, ZIP-Integration, Metadaten-/Integritätstests, Abnahmecheckliste, Lernpfad und README-Orientierung. Persönliche Testdurchführung und eigenständig erstellter Code sind getrennt nachzuweisen. Keine Bestnote, vollständige Eigenleistung oder Lehrkraftfreigabe wird aus diesem Auftrag abgeleitet.
+
+## Vortragsunterlagen vom 02.12.2026
+
+**Auftrag (sinngemäß):** Kurze Sprechkarten, Klassenhandout, Codeerklärungen und Vorführregie für langsameres Sprechtempo in zehn Minuten. KI verglich die vorhandene V7.2 mit dem aktuellen Board-Code, korrigierte die veraltete Schwerkraftdarstellung und erstellte die vier PDF-Unterlagen. Eine laute Generalprobe, eigene Codeerklärung und Schul-PC-Vorführung sind weiterhin persönlich nachzuweisen.

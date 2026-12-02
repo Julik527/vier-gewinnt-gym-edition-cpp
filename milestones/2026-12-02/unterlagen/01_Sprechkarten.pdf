@@ -1,0 +1,182 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 3 /Kids [6 0 R 8 0 R 10 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 3649 >>
+stream
+0.063 0.118 0.196 rg 0 774 595 68 re f
+0.192 0.408 0.929 rg 0 771 595 3 re f
+BT /F2 21 Tf 1 1 1 rg 1 0 0 1 40 813 Tm (JK AXIS) Tj ET
+BT /F1 9 Tf 1 1 1 rg 1 0 0 1 40 793 Tm (VIER GEWINNT | GYM EDITION) Tj ET
+BT /F2 9 Tf 1 1 1 rg 1 0 0 1 342 814 Tm (BERND-BLINDOW-SCHULEN) Tj ET
+BT /F1 9 Tf 1 1 1 rg 1 0 0 1 342 797 Tm (Ravensburg | ITA 09/25 | C++17) Tj ET
+BT /F2 10 Tf 0.192 0.408 0.929 rg 1 0 0 1 40 744 Tm (SPRECHKARTEN / NUR F\334R DEN VORTRAGENDEN) Tj ET
+BT /F2 23 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 714 Tm (Vortragskarten 1/3) Tj ET
+BT /F1 9.5 Tf 0.28 0.34 0.43 rg 1 0 0 1 40 694 Tm (Ziel: 08:50 inklusive Demo | 01:10 Reserve | Karten bei Bedarf ausschneiden) Tj ET
+0.94 0.96 0.99 rg 40 41 515 1 re f
+BT /F1 9 Tf 0.28 0.34 0.43 rg 1 0 0 1 40 24 Tm (02.12.2026  |  Meilenstein 2  |  V7.2  |  Julian Krau\337) Tj ET
+BT /F2 9 Tf 0.28 0.34 0.43 rg 1 0 0 1 505 24 Tm (1 / 3) Tj ET
+0.94 0.96 0.99 rg 40 479 515 196 re f
+0.192 0.408 0.929 rg 40 479 5 196 re f
+BT /F2 11 Tf 0.192 0.408 0.929 rg 1 0 0 1 53 653 Tm (01  |  00:00\22600:35) Tj ET
+BT /F2 16 Tf 0.063 0.118 0.196 rg 1 0 0 1 53 632 Tm (Einstieg und Leitfrage) Tj ET
+BT /F1 11.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 53 611 Tm (Guten Tag zusammen. Mein Projekt hei\337t Vier Gewinnt \226 Gym Edition. Es ist ein) Tj ET
+BT /F1 11.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 53 595.8 Tm (objektorientiertes Konsolenspiel in C++17. Heute zeige ich den zweiten Meilenstein) Tj ET
+BT /F1 11.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 53 580.6 Tm (und erkl\344re, wie die Klassen g\374ltige Spielz\374ge und eine zuverl\344ssige Gewinnerkennung) Tj ET
+BT /F1 11.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 53 565.4000000000001 Tm (erm\366glichen.) Tj ET
+BT /F2 9.7 Tf 0.28 0.34 0.43 rg 1 0 0 1 53 541.2 Tm (REGIE: Titelfolie: Leitfrage zeigen. Ruhig beginnen.) Tj ET
+0.94 0.96 0.99 rg 40 272 515 196 re f
+0.192 0.408 0.929 rg 40 272 5 196 re f
+BT /F2 11 Tf 0.192 0.408 0.929 rg 1 0 0 1 53 446 Tm (02  |  00:35\22600:55) Tj ET
+BT /F2 16 Tf 0.063 0.118 0.196 rg 1 0 0 1 53 425 Tm (Agenda) Tj ET
+BT /F1 11.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 53 404 Tm (Zuerst stelle ich die Anforderungen vor. Danach erkl\344re ich die Klassenstruktur, den) Tj ET
+BT /F1 11.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 53 388.8 Tm (Einwurf und die Gewinnerkennung. Anschlie\337end zeige ich die Speicherung, eine kurze) Tj ET
+BT /F1 11.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 53 373.6 Tm (Live-Demo und mein Fazit.) Tj ET
+BT /F2 9.7 Tf 0.28 0.34 0.43 rg 1 0 0 1 53 349.40000000000003 Tm (REGIE: Nicht jeden Agendapunkt einzeln wiederholen.) Tj ET
+0.94 0.96 0.99 rg 40 65 515 196 re f
+0.192 0.408 0.929 rg 40 65 5 196 re f
+BT /F2 11 Tf 0.192 0.408 0.929 rg 1 0 0 1 53 239 Tm (03  |  00:55\22601:45) Tj ET
+BT /F2 16 Tf 0.063 0.118 0.196 rg 1 0 0 1 53 218 Tm (Meilenstein 2) Tj ET
+BT /F1 11.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 53 197 Tm (Das Vorf\374hrziel ist die Grundversion f\374r zwei Spieler auf sieben Spalten und sechs) Tj ET
+BT /F1 11.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 53 181.79999999999995 Tm (Reihen. Sie m\374ssen abwechselnd g\374ltige Z\374ge machen k\366nnen. Das Spiel pr\374ft, ob) Tj ET
+BT /F1 11.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 53 166.5999999999999 Tm (jemand gewonnen hat. Das Gesamtprojekt unterst\374tzt zus\344tzlich drei und vier) Tj ET
+BT /F1 11.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 53 151.39999999999986 Tm (Spieler, Undo, Spielst\344nde und Highscores. Die Grafikvarianten sind freiwillige) Tj ET
+BT /F1 11.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 53 136.19999999999982 Tm (Erweiterungen, nicht Teil der Pflichtkonsole.) Tj ET
+BT /F2 9.7 Tf 0.28 0.34 0.43 rg 1 0 0 1 53 111.99999999999977 Tm (REGIE: Unterschied Vorf\374hrziel / Gesamtprojekt zeigen.) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 4316 >>
+stream
+0.063 0.118 0.196 rg 0 774 595 68 re f
+0.192 0.408 0.929 rg 0 771 595 3 re f
+BT /F2 21 Tf 1 1 1 rg 1 0 0 1 40 813 Tm (JK AXIS) Tj ET
+BT /F1 9 Tf 1 1 1 rg 1 0 0 1 40 793 Tm (VIER GEWINNT | GYM EDITION) Tj ET
+BT /F2 9 Tf 1 1 1 rg 1 0 0 1 342 814 Tm (BERND-BLINDOW-SCHULEN) Tj ET
+BT /F1 9 Tf 1 1 1 rg 1 0 0 1 342 797 Tm (Ravensburg | ITA 09/25 | C++17) Tj ET
+BT /F2 10 Tf 0.192 0.408 0.929 rg 1 0 0 1 40 744 Tm (SPRECHKARTEN / NUR F\334R DEN VORTRAGENDEN) Tj ET
+BT /F2 23 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 714 Tm (Vortragskarten 2/3) Tj ET
+BT /F1 9.5 Tf 0.28 0.34 0.43 rg 1 0 0 1 40 694 Tm (Ziel: 08:50 inklusive Demo | 01:10 Reserve | Karten bei Bedarf ausschneiden) Tj ET
+0.94 0.96 0.99 rg 40 41 515 1 re f
+BT /F1 9 Tf 0.28 0.34 0.43 rg 1 0 0 1 40 24 Tm (02.12.2026  |  Meilenstein 2  |  V7.2  |  Julian Krau\337) Tj ET
+BT /F2 9 Tf 0.28 0.34 0.43 rg 1 0 0 1 505 24 Tm (2 / 3) Tj ET
+0.94 0.96 0.99 rg 40 479 515 196 re f
+0.192 0.408 0.929 rg 40 479 5 196 re f
+BT /F2 11 Tf 0.192 0.408 0.929 rg 1 0 0 1 53 653 Tm (04  |  01:45\22602:45) Tj ET
+BT /F2 16 Tf 0.063 0.118 0.196 rg 1 0 0 1 53 632 Tm (Objektorientierte Architektur) Tj ET
+BT /F1 11.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 53 611 Tm (In main wird ein Game-Objekt erzeugt. Game steuert das Men\374 und den Spielablauf.) Tj ET
+BT /F1 11.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 53 595.8 Tm (Board speichert das Spielfeld und enth\344lt die Regeln. Player enth\344lt Name und Symbol.) Tj ET
+BT /F1 11.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 53 580.6 Tm (ConsoleUI \374bernimmt die Textausgabe. Auf die privaten Attribute greift man \374ber) Tj ET
+BT /F1 11.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 53 565.4000000000001 Tm (\366ffentliche Methoden zu. Dadurch kann ich die Spielfeldregeln unabh\344ngig von der) Tj ET
+BT /F1 11.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 53 550.2 Tm (Oberfl\344che testen.) Tj ET
+BT /F2 9.7 Tf 0.28 0.34 0.43 rg 1 0 0 1 53 526 Tm (REGIE: Code: main.cpp, Game game; game.run\(\);) Tj ET
+0.94 0.96 0.99 rg 40 272 515 196 re f
+0.192 0.408 0.929 rg 40 272 5 196 re f
+BT /F2 11 Tf 0.192 0.408 0.929 rg 1 0 0 1 53 446 Tm (05  |  02:45\22604:00) Tj ET
+BT /F2 16 Tf 0.063 0.118 0.196 rg 1 0 0 1 53 425 Tm (Schwerkraft und Einwurf) Tj ET
+BT /F1 11.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 53 404 Tm (Wenn der Spieler Spalte vier eingibt, wird daraus intern Index drei. nextFreeRow) Tj ET
+BT /F1 11.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 53 388.8 Tm (pr\374ft die Grenzen und liest die n\344chste freie Zeile aus nextRow_. Beim leeren) Tj ET
+BT /F1 11.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 53 373.6 Tm (Spielfeld ist das Zeile f\374nf. Minus eins bedeutet ung\374ltig oder voll. drop setzt den) Tj ET
+BT /F1 11.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 53 358.40000000000003 Tm (Stein in das freie Feld, verringert nextRow_ und erh\366ht die Steinanzahl. rowPlaced) Tj ET
+BT /F1 11.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 53 343.20000000000005 Tm (ist eine Referenz; damit erh\344lt der Aufrufer die erreichte Zeile.) Tj ET
+BT /F2 9.7 Tf 0.28 0.34 0.43 rg 1 0 0 1 53 319 Tm (REGIE: Zeige return nextRow_[column]; dann drop. Keine Suchschleife behaupten.) Tj ET
+0.94 0.96 0.99 rg 40 65 515 196 re f
+0.192 0.408 0.929 rg 40 65 5 196 re f
+BT /F2 11 Tf 0.192 0.408 0.929 rg 1 0 0 1 53 239 Tm (06  |  04:00\22605:10) Tj ET
+BT /F2 16 Tf 0.063 0.118 0.196 rg 1 0 0 1 53 218 Tm (Gewinnerkennung) Tj ET
+BT /F1 11.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 53 197 Tm (Nach einem g\374ltigen Zug pr\374ft Board vier Achsen: horizontal, vertikal und beide) Tj ET
+BT /F1 11.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 53 181.79999999999995 Tm (Diagonalen. Die Methode countDirection z\344hlt gleiche, zusammenh\344ngende) Tj ET
+BT /F1 11.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 53 166.5999999999999 Tm (Nachbarsteine. Sie wird f\374r jede Achse in beide Richtungen aufgerufen. Der zuletzt) Tj ET
+BT /F1 11.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 53 151.39999999999986 Tm (gesetzte Stein z\344hlt einmal dazu. Ist die Summe mindestens vier, gibt hasWon true) Tj ET
+BT /F1 11.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 53 136.19999999999982 Tm (zur\374ck. Damit wird auch ein Gewinn erkannt, wenn der neue Stein mitten in der Reihe) Tj ET
+BT /F1 11.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 53 120.99999999999977 Tm (liegt.) Tj ET
+BT /F2 9.7 Tf 0.28 0.34 0.43 rg 1 0 0 1 53 96.79999999999973 Tm (REGIE: Beispiel: links zwei + neuer Stein + rechts einer = vier.) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 11 0 R >>
+endobj
+11 0 obj
+<< /Length 4153 >>
+stream
+0.063 0.118 0.196 rg 0 774 595 68 re f
+0.192 0.408 0.929 rg 0 771 595 3 re f
+BT /F2 21 Tf 1 1 1 rg 1 0 0 1 40 813 Tm (JK AXIS) Tj ET
+BT /F1 9 Tf 1 1 1 rg 1 0 0 1 40 793 Tm (VIER GEWINNT | GYM EDITION) Tj ET
+BT /F2 9 Tf 1 1 1 rg 1 0 0 1 342 814 Tm (BERND-BLINDOW-SCHULEN) Tj ET
+BT /F1 9 Tf 1 1 1 rg 1 0 0 1 342 797 Tm (Ravensburg | ITA 09/25 | C++17) Tj ET
+BT /F2 10 Tf 0.192 0.408 0.929 rg 1 0 0 1 40 744 Tm (SPRECHKARTEN / NUR F\334R DEN VORTRAGENDEN) Tj ET
+BT /F2 23 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 714 Tm (Vortragskarten 3/3) Tj ET
+BT /F1 9.5 Tf 0.28 0.34 0.43 rg 1 0 0 1 40 694 Tm (Ziel: 08:50 inklusive Demo | 01:10 Reserve | Karten bei Bedarf ausschneiden) Tj ET
+0.94 0.96 0.99 rg 40 41 515 1 re f
+BT /F1 9 Tf 0.28 0.34 0.43 rg 1 0 0 1 40 24 Tm (02.12.2026  |  Meilenstein 2  |  V7.2  |  Julian Krau\337) Tj ET
+BT /F2 9 Tf 0.28 0.34 0.43 rg 1 0 0 1 505 24 Tm (3 / 3) Tj ET
+0.94 0.96 0.99 rg 40 479 515 196 re f
+0.192 0.408 0.929 rg 40 479 5 196 re f
+BT /F2 11 Tf 0.192 0.408 0.929 rg 1 0 0 1 53 653 Tm (07  |  05:10\22606:05) Tj ET
+BT /F2 16 Tf 0.063 0.118 0.196 rg 1 0 0 1 53 632 Tm (GYM1: Speichern und Laden) Tj ET
+BT /F1 11.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 53 611 Tm (Eine Partie wird im Textformat GYM1 gespeichert. Beim Laden wird der Inhalt) Tj ET
+BT /F1 11.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 53 595.8 Tm (zun\344chst gepr\374ft und auf einem separaten Kandidaten-Spielfeld nachgespielt. Erst) Tj ET
+BT /F1 11.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 53 580.6 Tm (wenn die Daten und das Raster zusammenpassen, wird der Spielzustand \374bernommen.) Tj ET
+BT /F1 11.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 53 565.4000000000001 Tm (Eine ung\374ltige Datei soll die laufende Partie nicht ver\344ndern. Beim Speichern) Tj ET
+BT /F1 11.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 53 550.2 Tm (reduziert eine tempor\344re Datei das Risiko besch\344digter Spielst\344nde.) Tj ET
+BT /F2 9.7 Tf 0.28 0.34 0.43 rg 1 0 0 1 53 526 Tm (REGIE: Code: Game::loadGame; R\374ckgabe false vor \334bernahme.) Tj ET
+0.94 0.96 0.99 rg 40 272 515 196 re f
+0.192 0.408 0.929 rg 40 272 5 196 re f
+BT /F2 11 Tf 0.192 0.408 0.929 rg 1 0 0 1 53 446 Tm (08  |  06:05\22607:45) Tj ET
+BT /F2 16 Tf 0.063 0.118 0.196 rg 1 0 0 1 53 425 Tm (Live-Demo) Tj ET
+BT /F1 11.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 53 404 Tm (Ich starte ein neues Spiel mit zwei Personen. Mit V 4 zeige ich nur eine Vorschau. Die) Tj ET
+BT /F1 11.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 53 388.8 Tm (Eingabe null ist ung\374ltig; der Spieler bleibt am Zug. Jetzt setze ich mit vier einen) Tj ET
+BT /F1 11.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 53 373.6 Tm (Stein. Mit U nehme ich den Zug zur\374ck und mit M gehe ich ins Hauptmen\374. So sieht man) Tj ET
+BT /F1 11.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 53 358.40000000000003 Tm (den Unterschied zwischen Vorschau, g\374ltigem Zug und R\374cknahme.) Tj ET
+BT /F2 9.7 Tf 0.28 0.34 0.43 rg 1 0 0 1 53 334.20000000000005 Tm (REGIE: Eingaben: 1 > 2 > Ada > Ben > V 4 > 0 > 4 > U > M. Bei Problem zur Folie zur\374ck.) Tj ET
+0.94 0.96 0.99 rg 40 65 515 196 re f
+0.192 0.408 0.929 rg 40 65 5 196 re f
+BT /F2 11 Tf 0.192 0.408 0.929 rg 1 0 0 1 53 239 Tm (09  |  07:45\22608:50) Tj ET
+BT /F2 16 Tf 0.063 0.118 0.196 rg 1 0 0 1 53 218 Tm (Fazit und Ausblick) Tj ET
+BT /F1 11.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 53 197 Tm (Zusammengefasst: Board kapselt die Regeln und Game steuert die Bedienung. Die klare) Tj ET
+BT /F1 11.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 53 181.79999999999995 Tm (Trennung erleichtert Tests. Die automatische Qualit\344tssicherung pr\374ft unter) Tj ET
+BT /F1 11.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 53 166.5999999999999 Tm (anderem Z\374ge, Gewinnrichtungen und Dateifehler. Sie ersetzt nicht die pers\366nliche) Tj ET
+BT /F1 11.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 53 151.39999999999986 Tm (Vorf\374hrung. Mein n\344chster Lernschritt ist, den Code selbstst\344ndig noch sicherer zu) Tj ET
+BT /F1 11.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 53 136.19999999999982 Tm (erkl\344ren und gezielt zu ver\344ndern. Vielen Dank f\374r eure Aufmerksamkeit.) Tj ET
+BT /F2 9.7 Tf 0.28 0.34 0.43 rg 1 0 0 1 53 111.99999999999977 Tm (REGIE: Bei 08:50 Schluss. Folie 10 nur f\374r Feedback, wenn Zeit.) Tj ET
+endstream
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000128 00000 n 
+0000000225 00000 n 
+0000000327 00000 n 
+0000000422 00000 n 
+0000000568 00000 n 
+0000004269 00000 n 
+0000004415 00000 n 
+0000008783 00000 n 
+0000008931 00000 n 
+trailer
+<< /Size 12 /Root 1 0 R >>
+startxref
+13137
+%%EOF

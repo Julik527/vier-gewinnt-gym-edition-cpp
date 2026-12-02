@@ -18,6 +18,7 @@ Dieser Wegweiser trennt **aktuelle Abgabe**, **Vortragsunterlagen** und **histor
 ## Verbindliche Präsentation für den 02.12.2026
 
 - [V7.2 bei Herrn Funke – Termin, PowerPoint und Vortragsregie](../../milestones/2026-12-02/README.md)
+- [Sprechkarten, Klassenhandout, Codeerklärung und Demo-Checkliste](../../milestones/2026-12-02/README.md)
 - [Prüfungslernzettel (Themen aus der Lehrermail; ursprünglicher Dateiname)](PT_PRUEFUNG_19_11_2026.md)
 
 ## Archiv: Präsentation für den ursprünglichen 19.11.2026

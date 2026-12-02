@@ -63,6 +63,11 @@ def validate_selected() -> None:
             raise AssertionError("V7.2: missing confirmed date or teacher")
         if i == 2 and ("Agenda" not in visible or "Live-Demo" not in visible or "Objektorientierter Aufbau" not in visible):
             raise AssertionError("V7.2: agenda must directly follow cover")
+        if i == 5 and ("return nextRow_[column];" not in visible or "for (int row = rows_ - 1" in visible):
+            raise AssertionError("V7.2: gravity slide must match current cached next-row algorithm")
+        expected_times = ["00:00–00:35","00:35–00:55","00:55–01:45","01:45–02:45","02:45–04:00","04:00–05:10","05:10–06:05","06:05–07:45","07:45–08:50"]
+        if i <= 9 and expected_times[i - 1] not in notes.text:
+            raise AssertionError(f"V7.2: incorrect speaker timing on {i}")
         if i <= 9 and f"{i:02d} / 09" not in visible:
             raise AssertionError(f"V7.2: invalid slide numbering on slide {i}")
         if i == 10 and ("Funke" not in visible or "OPTIONAL" not in visible):

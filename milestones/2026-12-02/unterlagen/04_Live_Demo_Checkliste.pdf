@@ -1,0 +1,86 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 1 /Kids [6 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 4188 >>
+stream
+0.063 0.118 0.196 rg 0 774 595 68 re f
+0.192 0.408 0.929 rg 0 771 595 3 re f
+BT /F2 21 Tf 1 1 1 rg 1 0 0 1 40 813 Tm (JK AXIS) Tj ET
+BT /F1 9 Tf 1 1 1 rg 1 0 0 1 40 793 Tm (VIER GEWINNT | GYM EDITION) Tj ET
+BT /F2 9 Tf 1 1 1 rg 1 0 0 1 342 814 Tm (BERND-BLINDOW-SCHULEN) Tj ET
+BT /F1 9 Tf 1 1 1 rg 1 0 0 1 342 797 Tm (Ravensburg | ITA 09/25 | C++17) Tj ET
+BT /F2 10 Tf 0.192 0.408 0.929 rg 1 0 0 1 40 744 Tm (REGIE / CHECKLISTE) Tj ET
+BT /F2 23 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 714 Tm (Live-Demo und Zeitkontrolle) Tj ET
+BT /F1 9.5 Tf 0.28 0.34 0.43 rg 1 0 0 1 40 694 Tm (Vorbereitung | Durchf\374hrung | Plan B) Tj ET
+0.94 0.96 0.99 rg 40 41 515 1 re f
+BT /F1 9 Tf 0.28 0.34 0.43 rg 1 0 0 1 40 24 Tm (02.12.2026  |  Meilenstein 2  |  V7.2  |  Julian Krau\337) Tj ET
+BT /F2 9 Tf 0.28 0.34 0.43 rg 1 0 0 1 505 24 Tm (1 / 1) Tj ET
+BT /F2 13 Tf 0.192 0.408 0.929 rg 1 0 0 1 40 669 Tm (Vor dem Vortrag) Tj ET
+BT /F1 11 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 650 Tm (Aktuelle Konsole einmal bauen und starten. In einem separaten leeren Demo-Arbeitsordner) Tj ET
+BT /F1 11 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 635 Tm (arbeiten, damit private Spielst\344nde unver\344ndert bleiben. PowerPoint V7.2, Board.cpp und) Tj ET
+BT /F1 11 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 620 Tm (GameState.h vorab \366ffnen. Schrift vergr\366\337ern. Beamer und Morph-\334berg\344nge testen.) Tj ET
+BT /F1 11 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 605 Tm (Handout vor dem Start verteilen.) Tj ET
+BT /F2 13 Tf 0.192 0.408 0.929 rg 1 0 0 1 40 578 Tm (Demo ab 06:05, Ende sp\344testens 07:45) Tj ET
+0.94 0.96 0.99 rg 40 533 515 32 re f
+BT /F2 11 Tf 0.063 0.118 0.196 rg 1 0 0 1 50 545 Tm (1 > 2 > Ada > Ben) Tj ET
+BT /F1 10.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 205 545 Tm (Neues Spiel; zwei Namen; 7 \327 6 Feld.) Tj ET
+0.98 0.99 1 rg 40 501 515 32 re f
+BT /F2 11 Tf 0.063 0.118 0.196 rg 1 0 0 1 50 513 Tm (V 4) Tj ET
+BT /F1 10.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 205 513 Tm (Vorschau erscheint; kein Stein wird gespeichert.) Tj ET
+0.94 0.96 0.99 rg 40 469 515 32 re f
+BT /F2 11 Tf 0.063 0.118 0.196 rg 1 0 0 1 50 481 Tm (0) Tj ET
+BT /F1 10.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 205 481 Tm (Ung\374ltige Eingabe; kein Spielerwechsel.) Tj ET
+0.98 0.99 1 rg 40 437 515 32 re f
+BT /F2 11 Tf 0.063 0.118 0.196 rg 1 0 0 1 50 449 Tm (4) Tj ET
+BT /F1 10.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 205 449 Tm (Stein f\344llt nach unten; n\344chster Spieler ist dran.) Tj ET
+0.94 0.96 0.99 rg 40 405 515 32 re f
+BT /F2 11 Tf 0.063 0.118 0.196 rg 1 0 0 1 50 417 Tm (U) Tj ET
+BT /F1 10.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 205 417 Tm (Stein entfernt; vorheriger Spieler ist wieder dran.) Tj ET
+0.98 0.99 1 rg 40 373 515 32 re f
+BT /F2 11 Tf 0.063 0.118 0.196 rg 1 0 0 1 50 385 Tm (M) Tj ET
+BT /F1 10.4 Tf 0.063 0.118 0.196 rg 1 0 0 1 205 385 Tm (Zur\374ck zum Hauptmen\374.) Tj ET
+BT /F2 13 Tf 0.192 0.408 0.929 rg 1 0 0 1 40 349 Tm (Plan B | nach h\366chstens 20 Sekunden St\366rung) Tj ET
+BT /F1 11 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 330 Tm (Nicht live kompilieren oder lange debuggen. Zur\374ck auf Folie 8: Soll-Verhalten erl\344utern und) Tj ET
+BT /F1 11 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 315 Tm (den bereits ge\366ffneten Code nextFreeRow/drop sowie playMove zeigen. Als Soll-Ablauf) Tj ET
+BT /F1 11 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 300 Tm (benennen, nicht als bestandene Vorf\374hrung.) Tj ET
+BT /F2 13 Tf 0.192 0.408 0.929 rg 1 0 0 1 40 273 Tm (Zeitgrenze und Schluss) Tj ET
+BT /F1 11 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 254 Tm (Bei 07:45 zu Folie 9 wechseln. Zielschluss 08:50; 70 Sekunden Reserve. Falls du \374ber 9:30 bist:) Tj ET
+BT /F1 11 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 239 Tm (Fazit in einem Satz, Danke, Schluss. Folie 10 nur bei R\374ckfragen.) Tj ET
+BT /F2 13 Tf 0.192 0.408 0.929 rg 1 0 0 1 40 212 Tm (Laut proben) Tj ET
+BT /F1 11 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 193 Tm (Einmal mit Stoppuhr sprechen und echte Demo bedienen. Ist-Zeit notieren: ______. Falls mehr) Tj ET
+BT /F1 11 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 178 Tm (als 09:30: Details der Dateioperationen k\374rzen; Hauptalgorithmen behalten. Vorf\374hrung und) Tj ET
+BT /F1 11 Tf 0.063 0.118 0.196 rg 1 0 0 1 40 163 Tm (Schul-PC-Abnahme erst nach echtem Test abhaken.) Tj ET
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000212 00000 n 
+0000000314 00000 n 
+0000000409 00000 n 
+0000000555 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+4795
+%%EOF
