@@ -1,6 +1,6 @@
 # Code-Demo | Vier Gewinnt – Gym Edition
 
-**Einziger Vorführordner für die Einzelpräsentation V7.2 (M2 + M3).** Vollständige eigenständig baubare Pflichtkonsole, keine SFML-/OpenGL-Abhängigkeiten. Die 21 übernommenen Quell-, Test- und Beispieldateien sind unveränderte Git-Blobs vom Commit `b5baad8aeb639a66f1b424440f5176999f643c28`. Dies ist ein eingefrorener Vortragsstand, keine zweite Entwicklungsfassung. Änderungen am Hauptprojekt erfolgen weiterhin außerhalb dieses Ordners.
+**Einziger Vorführordner für die Einzelpräsentation V7.2 (M1 + M2 + M3).** Vollständige eigenständig baubare Pflichtkonsole, keine SFML-/OpenGL-Abhängigkeiten. Die 21 übernommenen Quell-, Test- und Beispieldateien sind unveränderte Git-Blobs vom Commit `b5baad8aeb639a66f1b424440f5176999f643c28`. Dies ist ein eingefrorener Vortragsstand, keine zweite Entwicklungsfassung. Änderungen am Hauptprojekt erfolgen weiterhin außerhalb dieses Ordners.
 
 ## 1. Start auf dem eigenen Laptop (Windows / VS Code)
 
@@ -33,11 +33,13 @@ Die Demo startet in run; Spielstände und Highscores werden nur dort gespeichert
 
 ## 3. Vortrag (maximal zehn Minuten)
 
+- Folie 3: [Projektauftrag](../../../docs/planung/PROJECT_CHARTER.md), [Product Backlog](../../../docs/planung/PRODUCT_BACKLOG.md), [M1-Bericht](../../../docs/planung/MILESTONE_2026-10-29.md) – Planung und Nachweise. Das Hauptmenü ist der vorführbare M1-Baustein.
+
 - Folie 4: [src/main.cpp](src/main.cpp), anschließend [include/Board.h](include/Board.h) – Game-Objekt, run, Kapselung.
 - Folie 5: [src/Board.cpp](src/Board.cpp) – nextFreeRow, drop, Referenzparameter rowPlaced.
 - Folie 6: dieselbe Datei – hasWon und countDirection; vier Achsen, zwei Richtungen.
 - Folie 7: [include/GameState.h](include/GameState.h) und bei Bedarf [src/Game.cpp](src/Game.cpp) – playMove: ungültig, Sieg, Remis, Spielerwechsel; Kandidatenvalidierung nur auf Nachfrage (M4).
-- Folie 8 (05:55–07:50): Profil 01 vorab bis zum leeren Feld mit Ada und Ben starten. Eingaben V 4, 0, 4, U. Danach bereits gebaute M3-EXE im zweiten Terminal ausführen (aus code: `./build-demo/demo-m3.exe`) oder Task M3 ohne Debugger. Profil 02 zeigt horizontalen Sieg, 42-Zug-Remis und Fehlerbehandlung. Vier Gewinnachsen sind separat im Originaltest abgedeckt. Spätestens 07:50 zum Fazit; bei Störung nach 20 Sekunden Plan B.
+- Folie 8 (05:40–07:50): Profil 01 vorab im Hauptmenü starten. M1-Menü zeigen, dann 1, 2, Ada, Ben, 0, 4, U für M2 eingeben. Danach bereits gebaute M3-EXE im zweiten Terminal ausführen (aus code: `./build-demo/demo-m3.exe`) oder Task M3 ohne Debugger. Profil 02 zeigt horizontalen Sieg, 42-Zug-Remis und Fehlerbehandlung. Vier Gewinnachsen sind separat im Originaltest abgedeckt. Spätestens 07:50 zum Fazit; bei Störung nach 20 Sekunden Plan B.
 - Plan B: Codefenster offen lassen, Sollverhalten erklären und auf getestete Codeabschnitte zeigen. Keine vorgetäuschte Live-Vorführung.
 
 ## 4. Testnachweise und Quelle

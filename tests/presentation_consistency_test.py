@@ -65,12 +65,12 @@ def validate_selected() -> None:
             raise AssertionError("V7.2: agenda must directly follow cover")
         if i == 5 and ("return nextRow_[column];" not in visible or "for (int row = rows_ - 1" in visible):
             raise AssertionError("V7.2: gravity slide must match current cached next-row algorithm")
-        expected_times = ["00:00–00:30","00:30–00:50","00:50–01:35","01:35–02:30","02:30–03:40","03:40–04:50","04:50–05:55","05:55–07:50","07:50–08:50"]
+        expected_times = ["00:00–00:30","00:30–00:50","00:50–02:10","02:10–03:05","03:05–04:00","04:00–04:55","04:55–05:40","05:40–07:50","07:50–08:50"]
         if i <= 9 and expected_times[i - 1] not in notes.text:
             raise AssertionError(f"V7.2: incorrect speaker timing on {i}")
-        required = {1: ("M2 + M3",), 3: ("M2", "M3", "Remis"), 6: ("GEWINNERKENNUNG", "vollem Feld"), 7: ("REMIS", "isFull()", "42"), 8: ("M3-TEST", "42 legale Züge", "Originaltests"), 9: ("M2", "M3", "Remis")}
+        required = {1: ("M1 + M2 + M3",), 3: ("Meilenstein 1", "Product Backlog", "UML", "GitHub", "Menü-Prototyp"), 4: ("Klassenentwurf", "Grundversion"), 6: ("GEWINNERKENNUNG", "vollem Feld"), 7: ("REMIS", "isFull()", "42"), 8: ("MENÜ (M1)", "M3-TEST", "42 legale Züge", "Originaltests"), 9: ("M1", "M2", "M3", "Remis")}
         if any(term not in visible for term in required.get(i, ())):
-            raise AssertionError(f"V7.2 M2/M3: missing content on slide {i}")
+            raise AssertionError(f"V7.2 M1/M2/M3: missing content on slide {i}")
         if i <= 9 and f"{i:02d} / 09" not in visible:
             raise AssertionError(f"V7.2: invalid slide numbering on slide {i}")
         if i == 10 and ("Funke" not in visible or "OPTIONAL" not in visible):
@@ -159,10 +159,10 @@ def validate_navigation_and_support() -> None:
             assert [targets[node.attrib[f"{{{r}}}id"]] for node in jumps] == expected, num
     support = SELECTED.parent / "unterlagen"
     for name, count, keywords in (
-        ("01_Sprechkarten.pdf", 3, ("M2 und M3", "Remis", "05:55")),
-        ("02_Klassenhandout.pdf", 1, ("M2", "M3", "Remis", "42")),
-        ("03_Codeerklaerung_Fachgespraech.pdf", 4, ("TurnResult::Draw", "isFull()", "42")),
-        ("04_Live_Demo_Checkliste.pdf", 1, ("05:55", "07:50", "M3")),
+        ("01_Sprechkarten.pdf", 3, ("M1", "Product Backlog", "Remis", "05:40")),
+        ("02_Klassenhandout.pdf", 1, ("M1", "Product Backlog", "M2", "M3", "Remis", "42")),
+        ("03_Codeerklaerung_Fachgespraech.pdf", 4, ("M1", "Product Backlog", "TurnResult::Draw", "isFull()", "42")),
+        ("04_Live_Demo_Checkliste.pdf", 1, ("05:40", "07:50", "M1", "M3")),
     ):
         with fitz.open(support / name) as doc:
             assert len(doc) == count, name
@@ -174,7 +174,7 @@ def validate_navigation_and_support() -> None:
                     if block[6] == 0:
                         assert 0 <= block[0] <= block[2] <= page.rect.width + 1, (name, block)
                         assert 0 <= block[1] <= block[3] <= page.rect.height + 1, (name, block)
-    print("M2/M3: clickable agenda, return navigation, original media and four synchronized PDFs verified.")
+    print("M1/M2/M3: clickable agenda, return navigation, original media and four synchronized PDFs verified.")
 
 
 def validate() -> None:

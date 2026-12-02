@@ -480,3 +480,7 @@ KI-Unterstützung: Abgleich der Originalplanung mit der Kurzpräsentation, Einri
 ## Gemeinsame M2/M3-Kurzpräsentation vom 02.12.2026
 
 Auftrag: vorhandene V7.2 um M3 (Gewinn, Remis, Fehlerbehandlung und Funktionsdemo) ergänzen und alle Unterlagen synchronisieren. KI hat PowerPoint-Text, anklickbare Agenda und Rücksprungnavigation, Sprechernotizen, Sprechkarten, Klassenhandout, Code-Coach und Demo-Checkliste angepasst. Originale Bilddaten und Morph-Übergänge bleiben erhalten. Persönliche Probe und Abnahme sind offen; keine vorgezogene Lehrerfreigabe behauptet.
+
+## Ergänzung Meilenstein 1 zur Kurzpräsentation (02.12.2026)
+
+Auftrag: M1 als Grundlage integrieren, ohne neue Vortragsversion. KI hat vorhandene Planungsnachweise, Anforderungen, Backlog, UML, GitHub und Menü in die V7.2 aufgenommen; Sprechzeiten, Sprechkarten, Handout, Code-Coach, Demo-Regie und Dokumentenprüfungen synchronisiert. Die Originalnachweise, Spielcode und Folienübergänge bleiben unverändert. Persönliche Erklärung, Probe und Abnahme sind offen.

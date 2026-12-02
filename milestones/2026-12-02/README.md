@@ -1,6 +1,6 @@
 # Einzelpräsentation | 02.12.2026 | Herr Funke
 
-**Verbindlich ausgewählte Vortragsfassung:** V7.2 – gemeinsame M2/M3-Fassung (aktualisiert am 02.12.2026). Termin Mittwoch, 02.12.2026; Präsentationslehrkraft Herr Funke (Bestätigung durch Julian am 01.12.2026). Geplanter Kernvortrag 8:50 plus 1:10 Reserve bis zur Zehn-Minuten-Grenze.
+**Verbindlich ausgewählte Vortragsfassung:** V7.2 – gemeinsame M1/M2/M3-Fassung (aktualisiert am 02.12.2026). Termin Mittwoch, 02.12.2026; Präsentationslehrkraft Herr Funke (Bestätigung durch Julian am 01.12.2026). Geplanter Kernvortrag 8:50 plus 1:10 Reserve bis zur Zehn-Minuten-Grenze.
 
 - [PowerPoint V7.2 – 9 Kernfolien (mit Agenda) + optionale Feedbackfolie](Vier_Gewinnt_Einzelpraesentation_2026-12-02_V7.2.pptx)
 - [Fachgesprächsfragen](../../praesentation/FACHGESPRAECH_KURZANTWORTEN.md)
@@ -10,10 +10,20 @@
 
 Die Agenda steht direkt nach der Titelfolie; alle Folien-Fußzeilen tragen den Dokumentstand 02.12.2026. Sechs anklickbare Agenda-Punkte springen direkt zu den Themen; jede andere Folie hat eine Agenda-Schaltfläche. Die Publikumsfrage auf Folie 6 wird auf Folie 7 aufgelöst. Die Logos und die bisherigen Übergänge bleiben erhalten. Die Folienwahl wurde auf der Schlussfolie aus der Liste offener Aufgaben entfernt. Originale und Logos bleiben erhalten. Die Sprechernotizen enthalten die angepassten Zeitfenster und den Agenda-Übergang. Die ursprüngliche PDF-Datei gehört zur Archivfassung; eine PDF für V7.2 ist separat aus der neuen PPTX zu exportieren, nicht mit der alten PDF zu verwechseln.
 
+## M1 – originale Planungsnachweise
+
+- [Projektauftrag](../../docs/planung/PROJECT_CHARTER.md) und [Anforderungsanalyse](../../reference/Anforderungsanalyse_JK-CD-DE-2026-003.pdf)
+- [Product Backlog](../../docs/planung/PRODUCT_BACKLOG.md) – Prioritäten und Akzeptanzkriterien
+- [UML-Klassendiagramm](../../reference/UML_Klassendiagramm_JK-CD-DE-2026-003.pdf)
+- [Historischer M1-Bericht vom 29.10.2026](../../docs/planung/MILESTONE_2026-10-29.md)
+- [GitHub-Commitverlauf](https://github.com/Julik527/vier-gewinnt-gym-edition-cpp/commits/main/) und lauffähiges Hauptmenü im Code-Demo-Ordner
+
+Diese Nachweise vorab öffnen; im Kurzvortrag nur auf ausgewählte Punkte eingehen. Keine schulische Abnahme behaupten.
+
 ## Code-Demo und Meilensteinorientierung
 
 - **[Code-Demo – startfertiger VS-Code-Ordner](code/README.md)**: unveränderter C++17-Regelkern, vollständige Schulkonsole, CMake, VS-Code-JSON, separate M3-Testdemo.
-- [Meilensteinübersicht mit Pflichtterminen](MEILENSTEIN_STATUS.md): M2 und M3 als gemeinsamer Vortragsfokus, M3 als bereits implementierter technischer Vorsprung. M3 ist laut Aufgabenblatt für den 17.12.2026 geplant; die Mail zur Einzelpräsentation verlangt keine frühere M3-Abnahme.
+- [Meilensteinübersicht mit Pflichtterminen](MEILENSTEIN_STATUS.md): M1 als Grundlage, M2 als Umsetzung und M3 als bereits implementierter technischer Vorsprung. M3 ist laut Aufgabenblatt für den 17.12.2026 geplant; die Mail zur Einzelpräsentation verlangt keine frühere M3-Abnahme.
 
 ## Vortragsunterlagen – nur diese Fassung verwenden
 
@@ -23,7 +33,7 @@ Die Agenda steht direkt nach der Titelfolie; alle Folien-Fußzeilen tragen den D
 - [04 Live-Demo und Checkliste (PDF, 1 Seite)](unterlagen/04_Live_Demo_Checkliste.pdf): Eingaben, Soll-Ergebnisse und Plan B.
 - [Vortragstext und Quellen (Markdown)](unterlagen/VORTRAGSTEXT.md).
 
-**Zeitstrategie:** 8:50 Zielzeit einschließlich Demo, 1:10 Reserve bis 10:00. Für langsameres Sprechtempo; die Zeit ist nicht gemessen. Erst eine laute Generalprobe mit Stoppuhr bestätigt die individuelle Dauer. Folie 5 entspricht der aktuellen nextRow_-Implementierung. Folien 6–8 erläutern Gewinn, Remis, Fehlerbehandlung und zwei kurze Demos; M4 ist nur Ausblick. Die V7.2 bleibt die einzige Vortragsdatei.
+**Zeitstrategie:** 8:50 Zielzeit einschließlich Demo, 1:10 Reserve bis 10:00. Für langsameres Sprechtempo; die Zeit ist nicht gemessen. Erst eine laute Generalprobe mit Stoppuhr bestätigt die individuelle Dauer. Folie 3 erläutert M1 (Anforderungen, Product Backlog, UML, GitHub, Menü), Folie 4 den Übergang von M1 zu M2. Folie 5 entspricht der aktuellen nextRow_-Implementierung. Folien 6–8 erläutern Gewinn, Remis, Fehlerbehandlung und zwei kurze Demos; M4 ist nur Ausblick. Die V7.2 bleibt die einzige Vortragsdatei.
 
 ## Vortragsregie (Ziel 8:50, Grenze 10:00)
 
@@ -31,12 +41,12 @@ Die Agenda steht direkt nach der Titelfolie; alle Folien-Fußzeilen tragen den D
 |---|---|---|
 | 1 | 00:00–00:30 | Projekt und Leitfrage |
 | 2 | 00:30–00:50 | Agenda |
-| 3 | 00:50–01:35 | M2 und M3 |
-| 4 | 01:35–02:30 | Objektorientierte Architektur |
-| 5 | 02:30–03:40 | Schwerkraft und Einwurf |
-| 6 | 03:40–04:50 | Gewinnerkennung |
-| 7 | 04:50–05:55 | Remis und Fehlerbehandlung |
-| 8 | 05:55–07:50 | Live-Demo M2 und M3 |
+| 3 | 00:50–02:10 | M1 | Planung und Projektstart |
+| 4 | 02:10–03:05 | M1 → M2 | Klassenentwurf |
+| 5 | 03:05–04:00 | M2 | Schwerkraft |
+| 6 | 04:00–04:55 | M3 | Gewinnerkennung |
+| 7 | 04:55–05:40 | M3 | Remis und Fehler |
+| 8 | 05:40–07:50 | Live-Demo M1–M3 |
 | 9 | 07:50–08:50 | Fazit und Ausblick |
 
 Folie 10 ist ausschließlich für optionales Feedback nach dem Vortrag bestimmt. Die Zeiten sind Zielwerte, keine gemessenen Sprechzeiten. Vorrang hat die zuverlässige Pflicht-Konsole, nicht die freiwillige Grafik- oder KI-Arena.

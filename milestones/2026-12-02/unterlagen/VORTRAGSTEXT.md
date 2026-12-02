@@ -1,80 +1,89 @@
-# Vortragstext | V7.2 – M2 + M3
+# Vortragstext | V7.2 – M1 + M2 + M3
 
-Zielzeit 08:50; Reserve 01:10. Sprechtext mit KI-Unterstützung; persönliche Probe erforderlich. Code-Snapshot: b6005b3536486cbc14397b24a5279e3f60b12f0c.
+Zielzeit 08:50; Reserve 01:10. Sprechtext mit KI-Unterstützung; persönliche Probe erforderlich. Code-Snapshot unverändert.
 
 ## Folie 01 | 00:00–00:30 | Projekt und Leitfrage
 
-Guten Tag zusammen. Mein Projekt heißt Vier Gewinnt – Gym Edition. Heute zeige ich die Zwei-Spieler-Grundversion und den technischen Fortschritt beim dritten Meilenstein. Meine Leitfrage ist: Wie sorgen klare C++-Klassen für gültige Züge und ein korrektes Spielergebnis?
+Guten Tag zusammen. Mein Projekt heißt Vier Gewinnt – Gym Edition. Ich zeige heute die ersten drei Meilensteine: von der Projektplanung über die spielbare Grundversion bis zum vollständigen Regelwerk. Meine Leitfrage ist: Wie wird aus einer Idee ein getestetes C++-Programm?
 
-**Regie:** Ruhig beginnen. M2 und M3 benennen.
+**Regie:** M1 als Grundlage betonen.
 
 ## Folie 02 | 00:30–00:50 | Agenda
 
-Zuerst ordne ich die Meilensteine ein. Dann erkläre ich die Klassen, den Einwurf und die Gewinnprüfung. Anschließend zeige ich Remis, Fehlerbehandlung und die beiden kurzen Funktionsdemos.
+Zuerst erkläre ich die Planung und den Klassenentwurf. Danach zeige ich den Einwurf, die Gewinnprüfung und die Fehlerbehandlung. Zum Schluss folgt eine kurze Live-Demo.
 
-**Regie:** Agenda anklickbar; im Vortrag normal weiter.
+**Regie:** Agenda anklickbar; normal weiter.
 
-## Folie 03 | 00:50–01:35 | M2 und M3
+## Folie 03 | 00:50–02:10 | M1 | Planung und Projektstart
 
-Meilenstein zwei umfasst das spielbare Feld mit zwei Personen, gültige Eingaben und den Zugwechsel. Meilenstein drei erweitert das Regelwerk um Gewinn, Remis und Fehlerfälle. Diese Regeln sind bereits implementiert und automatisch getestet. Der reguläre M3-Termin ist der 17. Dezember. Die persönliche Abnahme steht noch aus.
+Im ersten Meilenstein habe ich das Projektziel und die Anforderungen festgelegt. Die Pflicht ist eine C++-Konsole. Im Product Backlog werden Aufgaben priorisiert, zum Beispiel Menü, Spielfeld und Siegprüfung. Der Klassenentwurf legt Verantwortlichkeiten fest. GitHub dokumentiert Code und Änderungen. Der Menü-Prototyp macht den ersten Stand vorführbar. M2 und M3 bauen auf dieser Grundlage auf.
 
-**Regie:** M2 links, M3 rechts. M4 nur als Ausblick.
+**Regie:** Projektauftrag, Backlog, UML und GitHub als vorhandene Nachweise nennen. M1-Termin: 29.10.
 
-## Folie 04 | 01:35–02:30 | Objektorientierte Architektur
+## Folie 04 | 02:10–03:05 | M1 → M2 | Klassenentwurf
 
-In main entsteht ein Game-Objekt. Game steuert das Menü und den Ablauf. Board speichert das Spielfeld und die Regeln. Player enthält Name und Symbol. ConsoleUI übernimmt die Ausgabe. So kann ich die Spielfeldlogik unabhängig von der Oberfläche testen.
+In main entsteht ein Game-Objekt. Game steuert Menü und Ablauf. Board speichert Spielfeld und Regeln. Player enthält Name und Symbol. ConsoleUI übernimmt die Ausgabe. So wird der Klassenentwurf aus M1 in M2 zu einer spielbaren Grundversion. Die Regeln lassen sich unabhängig von der Oberfläche testen.
 
-**Regie:** main.cpp zeigen: Game game; game.run();
+**Regie:** main.cpp und Klassendiagramm zeigen.
 
-## Folie 05 | 02:30–03:40 | Schwerkraft und Einwurf
+## Folie 05 | 03:05–04:00 | M2 | Schwerkraft
 
-Spalte vier entspricht intern Index drei. nextFreeRow prüft die Spaltengrenzen und liest nextRow_. Beim leeren Spielfeld ist die freie Zeile fünf. Minus eins bedeutet ungültig oder voll. drop setzt den Stein und verringert nextRow_. Über den Referenzparameter rowPlaced erhält der Aufrufer die erreichte Zeile.
+Spalte vier entspricht intern Index drei. nextFreeRow prüft die Grenzen und liest die nächste freie Zeile. Minus eins bedeutet ungültig oder voll. drop setzt den Stein und verringert nextRow_. Die Referenz rowPlaced liefert die erreichte Zeile zurück.
 
-**Regie:** Board.cpp: nextFreeRow, drop. Index 5 wird 4.
+**Regie:** Board.cpp: Index 5 wird 4.
 
-## Folie 06 | 03:40–04:50 | Gewinnerkennung
+## Folie 06 | 04:00–04:55 | M3 | Gewinnerkennung
 
-Nach jedem gültigen Zug prüft Board vier Achsen: horizontal, vertikal und beide Diagonalen. countDirection zählt gleiche Nachbarsteine in beiden Richtungen. Der letzte Stein zählt einmal dazu. Ab vier zusammenhängenden Steinen gibt hasWon true zurück. Was passiert aber, wenn das Spielfeld vollständig belegt ist und niemand gewonnen hat?
+Board prüft vier Achsen: horizontal, vertikal und beide Diagonalen. Der letzte Stein zählt einmal, dazu kommen gleiche Nachbarsteine in beiden Richtungen. Ab vier gewinnt der Spieler. Was passiert, wenn alle Felder belegt sind und niemand gewonnen hat?
 
-**Regie:** Kurz auf Antwort warten; dann Folie 7.
+**Regie:** Kurze Publikumsfrage, dann weiter.
 
-## Folie 07 | 04:50–05:55 | Remis und Fehlerbehandlung
+## Folie 07 | 04:55–05:40 | M3 | Remis und Fehler
 
-Bei einem ungültigen Zug endet playMove sofort. Nach einem gültigen Zug prüft das Programm zuerst den Sieg. Ist kein Sieg vorhanden und sind alle 42 Felder belegt, entsteht ein Remis. Nur wenn die Partie weiterläuft, wird zum nächsten Spieler gewechselt. Diese Reihenfolge verhindert falsche Ergebnisse.
+Ein ungültiger Zug wird abgelehnt. Nach einem gültigen Zug prüft das Programm zuerst den Sieg, dann ein volles Feld. Sind alle 42 Felder belegt und hat niemand gewonnen, entsteht Remis. Nur bei laufender Partie wechselt der Spieler.
 
-**Regie:** GameState.h: drop, hasWon, isFull, Modulo.
+**Regie:** GameState.h: drop, hasWon, isFull.
 
-## Folie 08 | 05:55–07:50 | Live-Demo M2 und M3
+## Folie 08 | 05:40–07:50 | Live-Demo M1–M3
 
-Im ersten Profil zeige ich die Vorschau, eine ungültige Spalte, einen gültigen Zug und Undo. Danach starte ich den vorbereiteten M3-Test. Er prüft einen horizontalen Sieg, ein Remis nach 42 gültigen Zügen und die Fehlerbehandlung. Die anderen Gewinnrichtungen werden durch die regulären Board-Tests abgedeckt.
+Das Hauptmenü zeigt den Ursprung aus M1. Ich starte zwei Spieler, zeige eine ungültige Spalte und setze einen Stein. Damit demonstriere ich M2. Danach prüft der vorbereitete M3-Test einen Sieg, ein Remis nach 42 gültigen Zügen und Fehlerfälle. Die übrigen Gewinnrichtungen decken die Board-Tests ab.
 
-**Regie:** M2 bereits offen: V 4 > 0 > 4 > U. Dann vorbereiteten M3-Test starten; kein Build live.
+**Regie:** Profil 01 am Menü: 1, 2, Ada, Ben, 0, 4, U; dann bereits gebaute M3-EXE.
 
 ## Folie 09 | 07:50–08:50 | Fazit und Ausblick
 
-M2 ist technisch umgesetzt. Auch das M3-Regelwerk ist vorhanden und die automatisierten Funktionsprüfungen sind erfolgreich. Die getrennten Klassen machen den Code nachvollziehbar und testbar. Mein nächster Schritt ist der persönliche Funktionsnachweis und die sichere Erklärung des Codes. Vielen Dank für eure Aufmerksamkeit.
+M1 liefert die Planung, M2 die Grundversion und M3 das vollständige Regelwerk. Alle drei Stände sind technisch umgesetzt. Die automatisierten Tests sind erfolgreich. Die persönliche Vorführung und Abnahme bleiben davon getrennt. M4 umfasst die Erweiterung auf vier Spieler und die Dateioperationen. Vielen Dank.
 
-**Regie:** Spätestens 08:50 Schluss. Folie 10 nur Feedback.
+**Regie:** Schluss bei 08:50; Feedback optional.
 
 ## Quellen am geprüften Commit
 
-- [src/main.cpp](https://github.com/Julik527/vier-gewinnt-gym-edition-cpp/blob/b6005b3536486cbc14397b24a5279e3f60b12f0c/src/main.cpp)
-- [include/Board.h](https://github.com/Julik527/vier-gewinnt-gym-edition-cpp/blob/b6005b3536486cbc14397b24a5279e3f60b12f0c/include/Board.h)
-- [src/Board.cpp](https://github.com/Julik527/vier-gewinnt-gym-edition-cpp/blob/b6005b3536486cbc14397b24a5279e3f60b12f0c/src/Board.cpp)
-- [include/Player.h](https://github.com/Julik527/vier-gewinnt-gym-edition-cpp/blob/b6005b3536486cbc14397b24a5279e3f60b12f0c/include/Player.h)
-- [src/Game.cpp](https://github.com/Julik527/vier-gewinnt-gym-edition-cpp/blob/b6005b3536486cbc14397b24a5279e3f60b12f0c/src/Game.cpp)
-- [include/GameState.h](https://github.com/Julik527/vier-gewinnt-gym-edition-cpp/blob/b6005b3536486cbc14397b24a5279e3f60b12f0c/include/GameState.h)
-- [milestones/2026-12-02/code/demo_m3.cpp](https://github.com/Julik527/vier-gewinnt-gym-edition-cpp/blob/b6005b3536486cbc14397b24a5279e3f60b12f0c/milestones/2026-12-02/code/demo_m3.cpp)
+- [docs/planung/PROJECT_CHARTER.md](https://github.com/Julik527/vier-gewinnt-gym-edition-cpp/blob/2834d465d37f23b997f1553c6ba5f388b91b1255/docs/planung/PROJECT_CHARTER.md)
+- [docs/planung/PRODUCT_BACKLOG.md](https://github.com/Julik527/vier-gewinnt-gym-edition-cpp/blob/2834d465d37f23b997f1553c6ba5f388b91b1255/docs/planung/PRODUCT_BACKLOG.md)
+- [docs/planung/MILESTONE_2026-10-29.md](https://github.com/Julik527/vier-gewinnt-gym-edition-cpp/blob/2834d465d37f23b997f1553c6ba5f388b91b1255/docs/planung/MILESTONE_2026-10-29.md)
+- [reference/UML_Klassendiagramm_JK-CD-DE-2026-003.pdf](https://github.com/Julik527/vier-gewinnt-gym-edition-cpp/blob/2834d465d37f23b997f1553c6ba5f388b91b1255/reference/UML_Klassendiagramm_JK-CD-DE-2026-003.pdf)
+- [reference/Anforderungsanalyse_JK-CD-DE-2026-003.pdf](https://github.com/Julik527/vier-gewinnt-gym-edition-cpp/blob/2834d465d37f23b997f1553c6ba5f388b91b1255/reference/Anforderungsanalyse_JK-CD-DE-2026-003.pdf)
+- [src/main.cpp](https://github.com/Julik527/vier-gewinnt-gym-edition-cpp/blob/2834d465d37f23b997f1553c6ba5f388b91b1255/src/main.cpp)
+- [include/Board.h](https://github.com/Julik527/vier-gewinnt-gym-edition-cpp/blob/2834d465d37f23b997f1553c6ba5f388b91b1255/include/Board.h)
+- [src/Board.cpp](https://github.com/Julik527/vier-gewinnt-gym-edition-cpp/blob/2834d465d37f23b997f1553c6ba5f388b91b1255/src/Board.cpp)
+- [include/Player.h](https://github.com/Julik527/vier-gewinnt-gym-edition-cpp/blob/2834d465d37f23b997f1553c6ba5f388b91b1255/include/Player.h)
+- [src/Game.cpp](https://github.com/Julik527/vier-gewinnt-gym-edition-cpp/blob/2834d465d37f23b997f1553c6ba5f388b91b1255/src/Game.cpp)
+- [include/GameState.h](https://github.com/Julik527/vier-gewinnt-gym-edition-cpp/blob/2834d465d37f23b997f1553c6ba5f388b91b1255/include/GameState.h)
+- [milestones/2026-12-02/code/demo_m3.cpp](https://github.com/Julik527/vier-gewinnt-gym-edition-cpp/blob/2834d465d37f23b997f1553c6ba5f388b91b1255/milestones/2026-12-02/code/demo_m3.cpp)
 
 ## Fachgespräch
 
-**Warum class statt struct?** class ist standardmäßig private, struct public. Beide können Methoden haben. Board kapselt seinen Zustand.
+**Was ist das Product Backlog?** Priorisierte Liste der noch zu bearbeitenden Anforderungen und Aufgaben.
+
+**Was gehört zu M1?** Projektziel, Anforderungen, Backlog, GitHub, Klassenentwurf und Menü-Prototyp.
+
+**Wozu GitHub und UML?** GitHub dokumentiert Änderungen; UML visualisiert Klassen und ihre Beziehungen.
+
+**Warum class statt struct?** class ist standardmäßig private, struct public. Board kapselt seinen Zustand.
 
 **Was bedeutet int& rowPlaced?** Referenz: Die Methode schreibt die Zeile in die Variable des Aufrufers.
 
 **Warum const bei nextFreeRow?** Die Methode liest den Zustand und verändert normale Member nicht.
-
-**Was macht --nextRow_[column]?** Nach dem Einwurf liegt das nächste freie Feld eine Zeile höher.
 
 **Warum beide Richtungen zählen?** Der letzte Stein kann in der Mitte der Gewinnlinie liegen.
 
@@ -83,10 +92,6 @@ M2 ist technisch umgesetzt. Auch das M3-Regelwerk ist vorhanden und die automati
 **Warum zuerst Sieg, dann Remis?** Auch der letzte freie Platz kann einen Sieg erzeugen.
 
 **Wann wechselt der Spieler?** Erst nach gültigem Zug ohne Sieg oder Remis. Modulo sorgt für Rotation.
-
-**Warum kein delete im Board?** std::vector und std::array verwalten ihre Ressourcen automatisch.
-
-**Was ist GYM1 (M4)?** Textformat für Spielstände; Laden prüft den Kandidaten vor der Übernahme.
 
 **Was beweist CI?** Automatisierte Builds und Tests, keine persönliche Abnahme.
 
