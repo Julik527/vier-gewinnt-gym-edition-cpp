@@ -169,8 +169,9 @@ def validate_navigation_and_support() -> None:
     ):
         with fitz.open(support / name) as doc:
             assert len(doc) == count, name
-            combined = " ".join(page.get_text() for page in doc)
-            assert all(keyword in combined for keyword in keywords), name
+            combined = compact(" ".join(page.get_text() for page in doc))
+            missing = [keyword for keyword in keywords if compact(keyword) not in combined]
+            assert not missing, f"{name}: missing {missing}"
             for page in doc:
                 assert page.get_images(), f"School logo missing: {name}"
                 for block in page.get_text("blocks"):
