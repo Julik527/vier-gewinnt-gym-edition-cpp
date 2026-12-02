@@ -1,0 +1,21 @@
+# ninja log v7
+3	127	8177490843244703	sfml-populate-prefix/src/sfml-populate-stamp/sfml-populate-mkdir	9713db4b80e5eac0
+3	127	8177490843244703	C:/Users/Alexander Krauﬂ/Documents/GitHub/vier-gewinnt-gym-edition-cpp/build-preset-gui2d/_deps/sfml-subbuild/sfml-populate-prefix/src/sfml-populate-stamp/sfml-populate-mkdir	9713db4b80e5eac0
+128	57061	8177491412609082	sfml-populate-prefix/src/sfml-populate-stamp/sfml-populate-download	94d855fafc54a212
+128	57061	8177491412609082	C:/Users/Alexander Krauﬂ/Documents/GitHub/vier-gewinnt-gym-edition-cpp/build-preset-gui2d/_deps/sfml-subbuild/sfml-populate-prefix/src/sfml-populate-stamp/sfml-populate-download	94d855fafc54a212
+57062	57298	8177491412725466	sfml-populate-prefix/src/sfml-populate-stamp/sfml-populate-update	8e5b67226342d059
+57062	57298	8177491412725466	C:/Users/Alexander Krauﬂ/Documents/GitHub/vier-gewinnt-gym-edition-cpp/build-preset-gui2d/_deps/sfml-subbuild/sfml-populate-prefix/src/sfml-populate-stamp/sfml-populate-update	8e5b67226342d059
+57298	57409	8177491416061644	sfml-populate-prefix/src/sfml-populate-stamp/sfml-populate-patch	2d3f398d1b0f5058
+57298	57409	8177491416061644	C:/Users/Alexander Krauﬂ/Documents/GitHub/vier-gewinnt-gym-edition-cpp/build-preset-gui2d/_deps/sfml-subbuild/sfml-populate-prefix/src/sfml-populate-stamp/sfml-populate-patch	2d3f398d1b0f5058
+57410	57529	8177491417251764	sfml-populate-prefix/src/sfml-populate-stamp/sfml-populate-configure	868781b6563a44c4
+57410	57529	8177491417251764	C:/Users/Alexander Krauﬂ/Documents/GitHub/vier-gewinnt-gym-edition-cpp/build-preset-gui2d/_deps/sfml-subbuild/sfml-populate-prefix/src/sfml-populate-stamp/sfml-populate-configure	868781b6563a44c4
+57529	57649	8177491418407533	sfml-populate-prefix/src/sfml-populate-stamp/sfml-populate-build	cb570bf15b9f0a31
+57529	57649	8177491418407533	C:/Users/Alexander Krauﬂ/Documents/GitHub/vier-gewinnt-gym-edition-cpp/build-preset-gui2d/_deps/sfml-subbuild/sfml-populate-prefix/src/sfml-populate-stamp/sfml-populate-build	cb570bf15b9f0a31
+57650	57765	8177491419491652	sfml-populate-prefix/src/sfml-populate-stamp/sfml-populate-install	adb6eac5551f10f8
+57650	57765	8177491419491652	C:/Users/Alexander Krauﬂ/Documents/GitHub/vier-gewinnt-gym-edition-cpp/build-preset-gui2d/_deps/sfml-subbuild/sfml-populate-prefix/src/sfml-populate-stamp/sfml-populate-install	adb6eac5551f10f8
+57765	57876	8177491420750172	sfml-populate-prefix/src/sfml-populate-stamp/sfml-populate-test	91e4dc9cfcc14071
+57765	57876	8177491420750172	C:/Users/Alexander Krauﬂ/Documents/GitHub/vier-gewinnt-gym-edition-cpp/build-preset-gui2d/_deps/sfml-subbuild/sfml-populate-prefix/src/sfml-populate-stamp/sfml-populate-test	91e4dc9cfcc14071
+57877	58035	8177491422342723	CMakeFiles/sfml-populate-complete	c5b402db9ace7014
+57877	58035	8177491422342723	sfml-populate-prefix/src/sfml-populate-stamp/sfml-populate-done	c5b402db9ace7014
+57877	58035	8177491422342723	C:/Users/Alexander Krauﬂ/Documents/GitHub/vier-gewinnt-gym-edition-cpp/build-preset-gui2d/_deps/sfml-subbuild/CMakeFiles/sfml-populate-complete	c5b402db9ace7014
+57877	58035	8177491422342723	C:/Users/Alexander Krauﬂ/Documents/GitHub/vier-gewinnt-gym-edition-cpp/build-preset-gui2d/_deps/sfml-subbuild/sfml-populate-prefix/src/sfml-populate-stamp/sfml-populate-done	c5b402db9ace7014

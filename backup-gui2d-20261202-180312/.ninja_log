@@ -1,0 +1,12 @@
+# ninja log v7
+53	459	8177492522003124	_deps/sfml-build/src/SFML/System/CMakeFiles/sfml-system.dir/Clock.cpp.obj	18b4a39a0ec2f91
+462	1505	8177492526102287	_deps/sfml-build/src/SFML/System/CMakeFiles/sfml-system.dir/Err.cpp.obj	fe8c20e9fd769c67
+45	1791	8177492521926842	CMakeFiles/gym_board.dir/src/Board.cpp.obj	29864302c9ed101b
+1507	1848	8177492536551002	_deps/sfml-build/src/SFML/System/CMakeFiles/sfml-system.dir/Sleep.cpp.obj	f64c8773888508d0
+1849	2465	8177492539975195	_deps/sfml-build/src/SFML/System/CMakeFiles/sfml-system.dir/TimeoutWithPredicate.cpp.obj	ed2dc63dbbe8535f
+2465	3519	8177492546124925	_deps/sfml-build/src/SFML/System/CMakeFiles/sfml-system.dir/Utils.cpp.obj	60916454513f0122
+3520	3832	8177492556679842	_deps/sfml-build/src/SFML/System/CMakeFiles/sfml-system.dir/Version.cpp.obj	8f42f7f334db9f9f
+3832	4827	8177492559805119	_deps/sfml-build/src/SFML/System/CMakeFiles/sfml-system.dir/FileInputStream.cpp.obj	73a81e77850f8dfb
+4828	5172	8177492569721880	_deps/sfml-build/src/SFML/System/CMakeFiles/sfml-system.dir/MemoryInputStream.cpp.obj	41d8bde2f08e7b92
+5173	6478	8177492573182564	_deps/sfml-build/src/SFML/System/CMakeFiles/sfml-system.dir/Win32/SleepImpl.cpp.obj	ce65c01e3d31be00
+1792	7692	8177492539366108	_deps/sfml-build/src/SFML/System/CMakeFiles/sfml-system.dir/String.cpp.obj	d0c9b075257c3a58
