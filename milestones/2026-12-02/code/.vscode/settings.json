@@ -1,0 +1,13 @@
+{
+  "C_Cpp.default.compilerPath": "D:/ucrt64/bin/g++.exe",
+  "C_Cpp.default.cppStandard": "c++17",
+  "C_Cpp.default.includePath": [
+    "${workspaceFolder}/include"
+  ],
+  "C_Cpp.default.compileCommands": "${workspaceFolder}/build-demo/compile_commands.json",
+  "cmake.useCMakePresets": "always",
+  "editor.fontSize": 17,
+  "terminal.integrated.fontSize": 17,
+  "editor.minimap.enabled": false,
+  "files.encoding": "utf8"
+}

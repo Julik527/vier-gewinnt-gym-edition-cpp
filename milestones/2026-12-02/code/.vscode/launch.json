@@ -1,0 +1,57 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "01 | Pflichtkonsole (M2)",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build-demo/vier-gewinnt.exe",
+      "args": [],
+      "stopAtEntry": false,
+      "cwd": "${workspaceFolder}/run",
+      "environment": [
+        {
+          "name": "PATH",
+          "value": "D:/ucrt64/bin;${env:PATH}"
+        }
+      ],
+      "externalConsole": false,
+      "MIMode": "gdb",
+      "miDebuggerPath": "D:/ucrt64/bin/gdb.exe",
+      "preLaunchTask": "Demo: Bauen",
+      "setupCommands": [
+        {
+          "description": "GDB Pretty Printing",
+          "text": "-enable-pretty-printing",
+          "ignoreFailures": true
+        }
+      ]
+    },
+    {
+      "name": "02 | Sieg, Remis und Fehler (M3)",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build-demo/demo-m3.exe",
+      "args": [],
+      "stopAtEntry": false,
+      "cwd": "${workspaceFolder}/run",
+      "environment": [
+        {
+          "name": "PATH",
+          "value": "D:/ucrt64/bin;${env:PATH}"
+        }
+      ],
+      "externalConsole": false,
+      "MIMode": "gdb",
+      "miDebuggerPath": "D:/ucrt64/bin/gdb.exe",
+      "preLaunchTask": "Demo: Bauen",
+      "setupCommands": [
+        {
+          "description": "GDB Pretty Printing",
+          "text": "-enable-pretty-printing",
+          "ignoreFailures": true
+        }
+      ]
+    }
+  ]
+}

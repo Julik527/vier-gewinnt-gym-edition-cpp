@@ -472,3 +472,7 @@ Weitere spätere Eingaben fortlaufend mit P-44 usw. ergänzen. Dafür Original o
 ## Vortragsunterlagen vom 02.12.2026
 
 **Auftrag (sinngemäß):** Kurze Sprechkarten, Klassenhandout, Codeerklärungen und Vorführregie für langsameres Sprechtempo in zehn Minuten. KI verglich die vorhandene V7.2 mit dem aktuellen Board-Code, korrigierte die veraltete Schwerkraftdarstellung und erstellte die vier PDF-Unterlagen. Eine laute Generalprobe, eigene Codeerklärung und Schul-PC-Vorführung sind weiterhin persönlich nachzuweisen.
+
+## Code-Demo und Meilensteinorientierung vom 02.12.2026
+
+KI-Unterstützung: Abgleich der Originalplanung mit der Kurzpräsentation, Einrichtung eines eingefrorenen Konsolen-Snapshots mit VS-Code-JSON und zusätzlichem M3-Testtreiber. Der ursprüngliche Spielcode bleibt unverändert. Die vorzeitige technische Implementierung ersetzt nicht die persönliche Meilensteinabnahme.

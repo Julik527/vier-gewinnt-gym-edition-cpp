@@ -19,6 +19,7 @@ on:
       - "PROJEKTINFO.txt"
       - "tests/school_package_test.py"
     paths:
+      - "milestones/2026-12-02/code/**"
       - "school/**"
       - "PROJEKTINFO.txt"
       - "tests/school_package_test.py"
@@ -37,6 +38,7 @@ on:
       - ".github/workflows/school-console.yml"
   pull_request:
     paths:
+      - "milestones/2026-12-02/code/**"
       - "school/**"
       - "PROJEKTINFO.txt"
       - "tests/school_package_test.py"
@@ -94,6 +96,27 @@ jobs:
       - name: Execute packaged board, UI, score and console integration tests
         shell: bash
         run: ctest --test-dir dist/submission-build -C ${{ matrix.build_type }} --output-on-failure
+      - name: Verify frozen milestone source identity and JSON
+        run: python milestones/2026-12-02/code/verify_snapshot.py
+      - name: Configure milestone code demo
+        shell: bash
+        run: cmake -S milestones/2026-12-02/code -B dist/milestone-demo-build -DCMAKE_BUILD_TYPE=${{ matrix.build_type }}
+      - name: Compile milestone code demo
+        shell: bash
+        run: cmake --build dist/milestone-demo-build --config ${{ matrix.build_type }} --parallel 2
+      - name: Run milestone tests including real 42-move draw
+        shell: bash
+        run: ctest --test-dir dist/milestone-demo-build -C ${{ matrix.build_type }} --output-on-failure
+      - name: Package source-only milestone demo
+        if: matrix.os == 'windows-latest' && matrix.build_type == 'Release'
+        run: python -c "import shutil; shutil.make_archive('dist/Meilenstein-Code-Demo','zip','milestones/2026-12-02','code')"
+      - name: Upload milestone demo ZIP
+        if: matrix.os == 'windows-latest' && matrix.build_type == 'Release'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: Meilenstein-Code-Demo
+          path: dist/Meilenstein-Code-Demo.zip
+          if-no-files-found: error
       - name: Upload verified school submission ZIP and SHA256
         if: matrix.os == 'windows-latest' && matrix.build_type == 'Release'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

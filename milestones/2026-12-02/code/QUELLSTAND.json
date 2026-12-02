@@ -1,0 +1,27 @@
+{
+  "source_commit": "b5baad8aeb639a66f1b424440f5176999f643c28",
+  "description": "Unveraenderte Git-Blobs der Pflichtkonsole und Originaltests; eingefrorener Vortragsstand",
+  "files": {
+    "src/main.cpp": "a270f8ee4bbf6964606015bfbb6a0224a9d2b916",
+    "src/Board.cpp": "71b2537b493070b978cfb6220ccca6004caef851",
+    "src/Game.cpp": "45d7f6f7824cfc2f8cdbb53ed0f6578ad8e6272c",
+    "src/ConsoleUI.cpp": "2250a03c5131a6171c20c51285aa9dd5cc39c4ba",
+    "include/Board.h": "3eecf12249fcb5d3d6c3e9551076fa8c012018ad",
+    "include/Game.h": "00b38efbf3ca925a6eb0267a0d8eaf8d281c7120",
+    "include/GameState.h": "49659cda9289ebcbc4d9e05fc7812b728db42610",
+    "include/Player.h": "8916b884be78c1e3c77bdf12af1de09450c3fd43",
+    "include/ConsoleUI.h": "198ac7a6db37549d0060f410029460c3acff6c54",
+    "include/AtomicFile.h": "e3285ae61051fcd80f00f9863cdf7083fc02d0d6",
+    "include/GameFileLimits.h": "9fe11c269557011c6c920cb971b9e26aa0f7b336",
+    "include/ScoreFile.h": "2ff1d6976ffcac86e24c98cc0722acb24c2adfc7",
+    "tests/board_tests.cpp": "dea420e96ea4e6efb6bbcf60caf4f679ba931889",
+    "tests/board_property_tests.cpp": "04cf80a2886b2f5b60bcecc9742d2403eed1275c",
+    "tests/console_ui_tests.cpp": "4c7f2e8038b2e81d864d8282e7499b655843dd0b",
+    "tests/score_file_tests.cpp": "68c0fb89fee80c0e56cfcd836b53f31d6e7f786d",
+    "tests/integration_smoke.py": "21e22cc9034e00f791439eef2303dae686fa63e8",
+    "tests/integration_adversarial.py": "9f29a6a900d20066d733b6ff7fb1b356dc82489d",
+    "tests/fixtures/school-near-win-2p.txt": "53ed2befbf0c0c0e378d4b6636ea291939eee184",
+    "tests/fixtures/school-four-players.txt": "c3bec34f116d95a485d5ab5e1aa5000156e68c45",
+    "tests/fixtures/school-highscore-demo.txt": "86ca9db1ec8a088ff329b2ded4d7fdc209f8610d"
+  }
+}

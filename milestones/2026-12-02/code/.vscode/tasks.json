@@ -1,0 +1,105 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Demo: Konfigurieren",
+      "type": "process",
+      "command": "D:/ucrt64/bin/cmake.exe",
+      "args": [
+        "--preset",
+        "demo",
+        "-DCMAKE_MAKE_PROGRAM=D:/ucrt64/bin/ninja.exe"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PATH": "D:/ucrt64/bin;${env:PATH}",
+          "CXX": "D:/ucrt64/bin/g++.exe"
+        }
+      },
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "Demo: Bauen",
+      "type": "process",
+      "command": "D:/ucrt64/bin/cmake.exe",
+      "args": [
+        "--build",
+        "--preset",
+        "demo"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PATH": "D:/ucrt64/bin;${env:PATH}",
+          "CXX": "D:/ucrt64/bin/g++.exe"
+        }
+      },
+      "problemMatcher": "$gcc",
+      "dependsOn": "Demo: Konfigurieren",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "Demo: Alle Tests",
+      "type": "process",
+      "command": "D:/ucrt64/bin/ctest.exe",
+      "args": [
+        "--preset",
+        "demo"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PATH": "D:/ucrt64/bin;${env:PATH}",
+          "CXX": "D:/ucrt64/bin/g++.exe"
+        }
+      },
+      "problemMatcher": [],
+      "dependsOn": "Demo: Bauen",
+      "group": "test"
+    },
+    {
+      "label": "Demo: Konsole ohne Debugger",
+      "type": "process",
+      "command": "${workspaceFolder}/build-demo/vier-gewinnt.exe",
+      "options": {
+        "cwd": "${workspaceFolder}/run",
+        "env": {
+          "PATH": "D:/ucrt64/bin;${env:PATH}",
+          "CXX": "D:/ucrt64/bin/g++.exe"
+        }
+      },
+      "dependsOn": "Demo: Bauen",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": true
+      }
+    },
+    {
+      "label": "Demo: M3 ohne Debugger",
+      "type": "process",
+      "command": "${workspaceFolder}/build-demo/demo-m3.exe",
+      "options": {
+        "cwd": "${workspaceFolder}/run",
+        "env": {
+          "PATH": "D:/ucrt64/bin;${env:PATH}",
+          "CXX": "D:/ucrt64/bin/g++.exe"
+        }
+      },
+      "dependsOn": "Demo: Bauen",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "dedicated",
+        "clear": true
+      }
+    }
+  ]
+}

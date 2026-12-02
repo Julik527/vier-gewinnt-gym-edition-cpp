@@ -10,6 +10,11 @@
 
 Die Agenda steht direkt nach der Titelfolie; alle Folien-Fußzeilen wurden auf den Dokumentstand 01.12.2026 aktualisiert. Die Folienwahl wurde auf der Schlussfolie aus der Liste offener Aufgaben entfernt. Originale und Logos bleiben erhalten. Die Sprechernotizen enthalten die angepassten Zeitfenster und den Agenda-Übergang. Die ursprüngliche PDF-Datei gehört zur Archivfassung; eine PDF für V7.2 ist separat aus der neuen PPTX zu exportieren, nicht mit der alten PDF zu verwechseln.
 
+## Code-Demo und Meilensteinorientierung
+
+- **[Code-Demo – startfertiger VS-Code-Ordner](code/README.md)**: unveränderter C++17-Regelkern, vollständige Schulkonsole, CMake, VS-Code-JSON, separate M3-Testdemo.
+- [Meilensteinübersicht mit Pflichtterminen](MEILENSTEIN_STATUS.md): M2 als Vortragsfokus, M3 als technischer Vorsprung. M3 ist laut Aufgabenblatt für den 17.12.2026 geplant; die Mail zur Einzelpräsentation verlangt keine frühere M3-Abnahme.
+
 ## Vortragsunterlagen – nur diese Fassung verwenden
 
 - [01 Sprechkarten (PDF, 3 Seiten)](unterlagen/01_Sprechkarten.pdf): neun Karten, drei je A4-Seite, kurze ausformulierte Texte.
