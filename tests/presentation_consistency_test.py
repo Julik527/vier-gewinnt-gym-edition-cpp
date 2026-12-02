@@ -50,8 +50,8 @@ def validate_selected() -> None:
         if archive.testzip() is not None:
             raise AssertionError("V7.2: invalid ZIP member")
     deck = Presentation(SELECTED)
-    if len(deck.slides) != 10:
-        raise AssertionError("V7.2: expected 9 core slides including agenda and 1 feedback slide")
+    if len(deck.slides) != 11:
+        raise AssertionError("V7.2: expected 10 core slides including agenda and KI prompts plus 1 feedback slide")
     for i, slide in enumerate(deck.slides, 1):
         visible = " ".join(shape.text for shape in slide.shapes if shape.has_text_frame)
         if "19.11.2026" in visible or "17.11.2026" in visible:
@@ -65,17 +65,17 @@ def validate_selected() -> None:
             raise AssertionError("V7.2: agenda must directly follow cover")
         if i == 5 and ("return nextRow_[column];" not in visible or "for (int row = rows_ - 1" in visible):
             raise AssertionError("V7.2: gravity slide must match current cached next-row algorithm")
-        expected_times = ["00:00–00:30","00:30–00:50","00:50–02:10","02:10–03:05","03:05–04:00","04:00–04:55","04:55–05:40","05:40–07:50","07:50–08:50"]
-        if i <= 9 and expected_times[i - 1] not in notes.text:
+        expected_times = ["00:00–00:30","00:30–00:50","00:50–02:10","02:10–03:05","03:05–04:00","04:00–04:55","04:55–05:40","05:40–07:50","07:50–08:25","08:25–08:50"]
+        if i <= 10 and expected_times[i - 1] not in notes.text:
             raise AssertionError(f"V7.2: incorrect speaker timing on {i}")
-        required = {1: ("M1 + M2 + M3",), 3: ("Meilenstein 1", "Product Backlog", "UML", "GitHub", "Menü-Prototyp"), 4: ("Klassenentwurf", "Grundversion"), 6: ("GEWINNERKENNUNG", "vollem Feld"), 7: ("REMIS", "isFull()", "42"), 8: ("MENÜ (M1)", "M3-TEST", "42 legale Züge", "Originaltests"), 9: ("M1", "M2", "M3", "Remis")}
+        required = {1: ("M1 + M2 + M3",), 3: ("Meilenstein 1", "Product Backlog", "UML", "GitHub", "Menü-Prototyp"), 4: ("Klassenentwurf", "Grundversion"), 6: ("GEWINNERKENNUNG", "vollem Feld"), 7: ("REMIS", "isFull()", "42"), 8: ("MENÜ (M1)", "M3-TEST", "42 legale Züge", "Originaltests"), 9: ("KI-PROMPTS", "FR-16", "P-06", "P-04", "Originalauszug", "rekonstruiert"), 10: ("M1", "M2", "M3", "Remis")}
         if any(term not in visible for term in required.get(i, ())):
             raise AssertionError(f"V7.2 M1/M2/M3: missing content on slide {i}")
-        if i <= 9 and f"{i:02d} / 09" not in visible:
+        if i <= 10 and f"{i:02d} / 10" not in visible:
             raise AssertionError(f"V7.2: invalid slide numbering on slide {i}")
-        if i == 10 and ("Funke" not in visible or "OPTIONAL" not in visible):
+        if i == 11 and ("Funke" not in visible or "OPTIONAL" not in visible):
             raise AssertionError("V7.2: missing optional feedback attribution")
-    print("Selected V7.2: ZIP integrity, date, teacher, agenda, 10 slides and notes verified.")
+    print("Selected V7.2: ZIP integrity, date, teacher, agenda, 11 slides and notes verified.")
 
 
 def validate_motion() -> None:
@@ -91,7 +91,7 @@ def validate_motion() -> None:
     expected = [
         ("fade", 700), ("morph", 1100), ("morph", 850), ("morph", 950),
         ("wipe", 650), ("morph", 900), ("morph", 850), ("push", 700),
-        ("morph", 1100), ("fade", 650),
+        ("morph", 850), ("morph", 1100), ("fade", 650),
     ]
     with zipfile.ZipFile(SELECTED) as archive:
         presentation = ET.fromstring(archive.read("ppt/presentation.xml"))
@@ -136,7 +136,7 @@ def validate_motion() -> None:
             logo_names = [el.get("name") for el in root.iter(f"{{{p}}}cNvPr")]
             if logo_names.count("!!Bernd-Blindow-Schullogo ORIGINAL") != 1:
                 raise AssertionError(f"V7.2 motion: morph logo match missing on {i}")
-    print("Selected V7.2: 10 transitions, six native Morph effects with fade fallback, manual advance, logo match verified.")
+    print("Selected V7.2: 11 transitions, seven native Morph effects with fade fallback, manual advance, logo match verified.")
 
 
 def validate_navigation_and_support() -> None:
@@ -150,19 +150,22 @@ def validate_navigation_and_support() -> None:
         media = {"ppt/media/image1.png":1343250844,"ppt/media/image3.png":3712876746,"ppt/media/image2.png":575745818}
         for path, crc in media.items():
             assert archive.getinfo(path).CRC == crc, path
-        for num in range(1, 11):
+        for num in range(1, 12):
             root = ET.fromstring(archive.read(f"ppt/slides/slide{num}.xml"))
             relationships = ET.fromstring(archive.read(f"ppt/slides/_rels/slide{num}.xml.rels"))
             targets = {node.attrib["Id"]: node.attrib["Target"] for node in relationships}
             jumps = [node for node in root.iter(f"{{{a}}}hlinkClick") if node.get("action") == "ppaction://hlinksldjump"]
-            expected = ["slide2.xml", "slide3.xml", "slide4.xml", "slide5.xml", "slide7.xml", "slide8.xml"] if num == 10 else ["slide10.xml"]
+            expected = ["slide2.xml", "slide3.xml", "slide4.xml", "slide5.xml", "slide7.xml", "slide11.xml"] if num == 10 else ["slide10.xml"]
             assert [targets[node.attrib[f"{{{r}}}id"]] for node in jumps] == expected, num
+            if num == 11:
+                prompt_links = [node for node in root.iter(f"{{{a}}}hlinkClick") if node.get(f"{{{r}}}id") == "rId98"]
+                assert len(prompt_links) == 1 and targets["rId98"].endswith("/docs/schule/KI_PROMPT_DOKUMENTATION.md"), "KI register link missing"
     support = SELECTED.parent / "unterlagen"
     for name, count, keywords in (
-        ("01_Sprechkarten.pdf", 3, ("M1", "Product Backlog", "Remis", "05:40")),
-        ("02_Klassenhandout.pdf", 1, ("M1", "Product Backlog", "M2", "M3", "Remis", "42")),
-        ("03_Codeerklaerung_Fachgespraech.pdf", 4, ("M1", "Product Backlog", "TurnResult::Draw", "isFull()", "42")),
-        ("04_Live_Demo_Checkliste.pdf", 1, ("05:40", "07:50", "M1", "M3")),
+        ("01_Sprechkarten.pdf", 4, ("M1", "Product Backlog", "Remis", "05:40", "P-06", "08:25")),
+        ("02_Klassenhandout.pdf", 1, ("M1", "Product Backlog", "M2", "M3", "Remis", "42", "FR-16", "P-06")),
+        ("03_Codeerklaerung_Fachgespraech.pdf", 4, ("M1", "Product Backlog", "TurnResult::Draw", "isFull()", "42", "P-06")),
+        ("04_Live_Demo_Checkliste.pdf", 1, ("05:40", "07:50", "08:25", "M1", "M3", "KI-Folie")),
     ):
         with fitz.open(support / name) as doc:
             assert len(doc) == count, name

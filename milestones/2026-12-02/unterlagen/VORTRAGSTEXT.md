@@ -1,4 +1,4 @@
-# Vortragstext | V7.2 – M1 + M2 + M3
+# Vortragstext | V7.2 – M1 + M2 + M3 + KI-Prompts
 
 Zielzeit 08:50; Reserve 01:10. Sprechtext mit KI-Unterstützung; persönliche Probe erforderlich. Code-Snapshot unverändert.
 
@@ -10,7 +10,7 @@ Guten Tag zusammen. Mein Projekt heißt Vier Gewinnt – Gym Edition. Ich zeige 
 
 ## Folie 02 | 00:30–00:50 | Agenda
 
-Zuerst erkläre ich die Planung und den Klassenentwurf. Danach zeige ich den Einwurf, die Gewinnprüfung und die Fehlerbehandlung. Zum Schluss folgt eine kurze Live-Demo.
+Zuerst erkläre ich Planung und Klassenentwurf. Dann zeige ich Einwurf, Gewinnprüfung und die Live-Demo. Zum Schluss erkläre ich meine KI-Nutzung und ziehe ein Fazit.
 
 **Regie:** Agenda anklickbar; normal weiter.
 
@@ -50,11 +50,21 @@ Das Hauptmenü zeigt den Ursprung aus M1. Ich starte zwei Spieler, zeige eine un
 
 **Regie:** Profil 01 am Menü: 1, 2, Ada, Ben, 0, 4, U; dann bereits gebaute M3-EXE.
 
-## Folie 09 | 07:50–08:50 | Fazit und Ausblick
+## Folie 09 | 07:50–08:25 | KI-Nutzung und Prompt-Dokumentation
 
-M1 liefert die Planung, M2 die Grundversion und M3 das vollständige Regelwerk. Alle drei Stände sind technisch umgesetzt. Die automatisierten Tests sind erfolgreich. Die persönliche Vorführung und Abnahme bleiben davon getrennt. M4 umfasst die Erweiterung auf vier Spieler und die Dateioperationen. Vielen Dank.
+ChatGPT unterstützte Planung, Code und Tests. Ein Beispiel ist mein Prompt zur Erklärung von main.cpp. Die Prompts, Ergebnisse und Kontrollen sind dokumentiert. Automatische Tests ersetzen nicht mein eigenes Verständnis.
 
-**Regie:** Schluss bei 08:50; Feedback optional.
+**Regie:** P-06 als Originalauszug zeigen; P-04 ist eine Rekonstruktion. FR-16 und Promptregister nennen.
+
+## Folie 10 | 08:25–08:50 | Fazit und Ausblick
+
+M1 liefert die Planung, M2 die Grundversion und M3 das Regelwerk. Die Tests sind erfolgreich. Die persönliche Abnahme steht noch aus. Vielen Dank.
+
+**Regie:** Schluss bei 08:50; Folie 11 nur bei Feedback.
+
+## KI-Prompt-Beleg (FR-16)
+
+P-06, 23.10.2026, Originalauszug aus dokumentierter Verlaufsnotiz: „… erkläre mir anschließend den nächsten Abschnitt von main.cpp auf Schülerniveau.“ Ergebnis: Erklärung des Programmstarts und der Game-Instanz. P-04: rekonstruierter Auftrag zum UML-Entwurf und Header-Abgleich. Belegquelle: [Promptregister](https://github.com/Julik527/vier-gewinnt-gym-edition-cpp/blob/main/docs/schule/KI_PROMPT_DOKUMENTATION.md). Eigene Prüfung und Kenntnisnachweis offen.
 
 ## Quellen am geprüften Commit
 
@@ -95,4 +105,4 @@ M1 liefert die Planung, M2 die Grundversion und M3 das vollständige Regelwerk. 
 
 **Was beweist CI?** Automatisierte Builds und Tests, keine persönliche Abnahme.
 
-**Wie wurde KI eingesetzt?** Unterstützung bei Entwurf, Code, Prüfung und Dokumentation; Eigenbeiträge belegen.
+**Was zeigt das KI-Promptregister?** P-06 als Originalauszug und P-04 als Rekonstruktion. Anfrage, Ergebnis, Kontrolle und Eigenbeitrag werden getrennt dokumentiert.

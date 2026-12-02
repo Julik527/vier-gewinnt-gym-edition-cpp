@@ -484,3 +484,7 @@ Auftrag: vorhandene V7.2 um M3 (Gewinn, Remis, Fehlerbehandlung und Funktionsdem
 ## Ergänzung Meilenstein 1 zur Kurzpräsentation (02.12.2026)
 
 Auftrag: M1 als Grundlage integrieren, ohne neue Vortragsversion. KI hat vorhandene Planungsnachweise, Anforderungen, Backlog, UML, GitHub und Menü in die V7.2 aufgenommen; Sprechzeiten, Sprechkarten, Handout, Code-Coach, Demo-Regie und Dokumentenprüfungen synchronisiert. Die Originalnachweise, Spielcode und Folienübergänge bleiben unverändert. Persönliche Erklärung, Probe und Abnahme sind offen.
+
+## Ergänzung KI-Folie zur Kurzpräsentation (02.12.2026)
+
+Auftrag: KI-Prompt-Dokumentation ausdrücklich in die Präsentation integrieren, maximal zwölf Folien. Die V7.2 umfasst nun zehn Vortragsfolien und eine optionale Feedbackfolie. Folie 9 enthält den gekennzeichneten Originalauszug P-06 und den rekonstruierten P-04, verlinkt auf dieses Register. Ergebnis, Kontrolle und persönliche Leistung werden getrennt benannt. Die Begleitunterlagen sind auf denselben Zeitplan abgestimmt. Keine Behauptung einer persönlichen Abnahme.

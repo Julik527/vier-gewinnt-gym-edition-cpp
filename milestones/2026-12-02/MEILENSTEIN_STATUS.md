@@ -13,7 +13,7 @@
 
 ## Empfehlung für den aktuellen Kurzvortrag
 
-M1 bildet die Grundlage der aktualisierten V7.2: Anforderungen, Backlog, UML, GitHub und Menü. M2 zeigt die Umsetzung, M3 das vollständige Regelwerk. M3-Regeln als bereits implementierten technischen Vorsprung mit dem getrennten Testtreiber zeigen. M4-Funktionen knapp als Ausblick benennen; keine zusätzliche GUI-, KI- oder vollständige Abschlussdemo. Der reguläre M3-Termin bleibt unverändert. Kein Anspruch auf eine Note oder vorgezogene Lehrerabnahme.
+M1 bildet die Grundlage der aktualisierten V7.2: Anforderungen, Backlog, UML, GitHub und Menü. M2 zeigt die Umsetzung, M3 das vollständige Regelwerk. M3-Regeln als bereits implementierten technischen Vorsprung mit dem getrennten Testtreiber zeigen. M4-Funktionen knapp als Ausblick benennen; keine zusätzliche GUI-, KI- oder vollständige Abschlussdemo. KI-Prompt-Dokumentation (FR-16) ist auf einer eigenen Folie mit Quellenlink enthalten. Der reguläre M3-Termin bleibt unverändert. Kein Anspruch auf eine Note oder vorgezogene Lehrerabnahme.
 
 **Nächster Pflichttermin nach der Planung: 17.12.2026 (M3).** Falls Herr Funke eine abweichende aktuelle Vorgabe nennt, hat sie Vorrang.
 

@@ -39,7 +39,8 @@ Die Demo startet in run; Spielstände und Highscores werden nur dort gespeichert
 - Folie 5: [src/Board.cpp](src/Board.cpp) – nextFreeRow, drop, Referenzparameter rowPlaced.
 - Folie 6: dieselbe Datei – hasWon und countDirection; vier Achsen, zwei Richtungen.
 - Folie 7: [include/GameState.h](include/GameState.h) und bei Bedarf [src/Game.cpp](src/Game.cpp) – playMove: ungültig, Sieg, Remis, Spielerwechsel; Kandidatenvalidierung nur auf Nachfrage (M4).
-- Folie 8 (05:40–07:50): Profil 01 vorab im Hauptmenü starten. M1-Menü zeigen, dann 1, 2, Ada, Ben, 0, 4, U für M2 eingeben. Danach bereits gebaute M3-EXE im zweiten Terminal ausführen (aus code: `./build-demo/demo-m3.exe`) oder Task M3 ohne Debugger. Profil 02 zeigt horizontalen Sieg, 42-Zug-Remis und Fehlerbehandlung. Vier Gewinnachsen sind separat im Originaltest abgedeckt. Spätestens 07:50 zum Fazit; bei Störung nach 20 Sekunden Plan B.
+- Folie 8 (05:40–07:50): Profil 01 vorab im Hauptmenü starten. M1-Menü zeigen, dann 1, 2, Ada, Ben, 0, 4, U für M2 eingeben. Danach bereits gebaute M3-EXE im zweiten Terminal ausführen (aus code: `./build-demo/demo-m3.exe`) oder Task M3 ohne Debugger. Profil 02 zeigt horizontalen Sieg, 42-Zug-Remis und Fehlerbehandlung. Vier Gewinnachsen sind separat im Originaltest abgedeckt. Spätestens 07:50 zur KI-Folie; bei Störung nach 20 Sekunden Plan B.
+- Folie 9: KI-Promptregister (FR-16), P-06 zur Erklärung von main.cpp und P-04 als rekonstruierter UML-Auftrag. Folie 10: Fazit ab 08:25.
 - Plan B: Codefenster offen lassen, Sollverhalten erklären und auf getestete Codeabschnitte zeigen. Keine vorgetäuschte Live-Vorführung.
 
 ## 4. Testnachweise und Quelle

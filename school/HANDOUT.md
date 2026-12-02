@@ -8,9 +8,9 @@ Entwickelt wurde ein objektorientiertes C++-Konsolenspiel für zwei bis vier Per
 
 Die **Schulabgabe enthält ausschließlich das Konsolenprogramm**. Die über das Entwicklungsrepository möglichen grafischen Experimente gehören nicht zum Abgabeumfang.
 
-## Aktueller Kurzvortrag M1 + M2 + M3
+## Aktueller Kurzvortrag M1 + M2 + M3 und KI-Prompts
 
-M1 (Projektziel, Anforderungen, Product Backlog, UML, GitHub und Menü-Prototyp), die Grundversion (M2) und das vollständige Regelwerk (M3) werden gemeinsam erläutert. Nach gültigem Einwurf wird zuerst Sieg, dann Remis geprüft; nur bei fortlaufender Partie wechselt der Spieler. Der eigenständige M3-Testtreiber demonstriert einen horizontalen Sieg, ein Remis nach 42 gültigen Zügen und Fehlerfälle. Die persönliche Abnahme bleibt offen. Der M3-Pflichttermin ist der 17.12.2026.
+M1 (Projektziel, Anforderungen, Product Backlog, UML, GitHub und Menü-Prototyp), die Grundversion (M2) und das vollständige Regelwerk (M3) werden gemeinsam erläutert. Nach gültigem Einwurf wird zuerst Sieg, dann Remis geprüft; nur bei fortlaufender Partie wechselt der Spieler. Der eigenständige M3-Testtreiber demonstriert einen horizontalen Sieg, ein Remis nach 42 gültigen Zügen und Fehlerfälle. Die persönliche Abnahme bleibt offen. Der M3-Pflichttermin ist der 17.12.2026. Folie 9 erläutert die KI-Prompt-Dokumentation FR-16 anhand von P-06 (Originalauszug) und P-04 (Rekonstruktion); persönliche Eigenbeiträge separat belegen.
 
 ## 2. Spielablauf
 

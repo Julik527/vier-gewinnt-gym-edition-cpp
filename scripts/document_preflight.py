@@ -25,7 +25,7 @@ import xml.etree.ElementTree as ET
 
 # Diese Seitenzahlen erwarten wir bei den veröffentlichten PDFs.
 EXPECTED_PDFS = {
-    "milestones/2026-12-02/unterlagen/01_Sprechkarten.pdf": 3,
+    "milestones/2026-12-02/unterlagen/01_Sprechkarten.pdf": 4,
     "milestones/2026-12-02/unterlagen/02_Klassenhandout.pdf": 1,
     "milestones/2026-12-02/unterlagen/03_Codeerklaerung_Fachgespraech.pdf": 4,
     "milestones/2026-12-02/unterlagen/04_Live_Demo_Checkliste.pdf": 1,
