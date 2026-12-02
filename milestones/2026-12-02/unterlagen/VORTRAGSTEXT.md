@@ -60,7 +60,7 @@ ChatGPT unterstützte Planung, Code und Tests. Ein Beispiel ist mein Prompt zur 
 
 M1 liefert die Planung, M2 die Grundversion und M3 das Regelwerk. Die Tests sind erfolgreich. Die persönliche Abnahme steht noch aus. Vielen Dank.
 
-**Regie:** Schluss bei 08:50; Folie 11 nur bei Feedback.
+**Regie:** Schluss bei 08:50.
 
 ## KI-Prompt-Beleg (FR-16)
 

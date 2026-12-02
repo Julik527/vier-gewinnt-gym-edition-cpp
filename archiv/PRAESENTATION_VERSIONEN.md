@@ -2,7 +2,7 @@
 
 [Meilensteine](../milestones/README.md) · [Präsentationen](../praesentation/README.md) · [V6-Dateiindex](meilenstein-1-und-2/v6/README.md) · [Abgaben](../docs/schule/ABGABEDATEIEN.md)
 
-**Stand: 01.12.2026. Verbindlich ausgewählt:** [V7.2 – Einzelpräsentation 02.12.2026 bei Herrn Funke](../milestones/2026-12-02/README.md). neun Kernfolien inklusive Agenda und optionale Feedbackfolie. Dies ist die Auswahl des Schülers, keine Lehrkraftfreigabe. Generalprobe und Schul-PC-Test sind offen.
+**Stand: 02.12.2026. Verbindlich ausgewählt:** [V7.2 – Einzelpräsentation M1–M3 und KI-Prompts bei Herrn Funke](../milestones/2026-12-02/README.md). Zehn Folien inklusive Agenda, KI-Nachweis und Fazit; ohne optionale Feedbackfolie. Dies ist die Auswahl des Schülers, keine Lehrkraftfreigabe. Generalprobe und Schul-PC-Test sind offen.
 
 [PowerPoint V7.2 öffnen](../milestones/2026-12-02/Vier_Gewinnt_Einzelpraesentation_2026-12-02_V7.2.pptx). Die folgenden Fassungen sind historische Originale, nicht weitere aktive Vortragsfassungen.
 

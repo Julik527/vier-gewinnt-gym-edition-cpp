@@ -51,6 +51,6 @@ python verify_snapshot.py
 
 Die Originaltests sind über CTest verfügbar. demo_m3.cpp ist ein zusätzlicher, klar abgegrenzter Testtreiber; keine Neuimplementierung der Regeln. Der Quellstand wird in QUELLSTAND.json dokumentiert. Persönlicher Start, tatsächliche Sprechzeit und die schulische Abnahme müssen am Zielgerät geprüft werden.
 
-Beispieldaten in tests/fixtures sind Originaldaten, keine privaten Spielstände. Für eine optionale vorbereitete Sieg-Demo zuerst run/data/savegame.txt sichern, falls vorhanden, dann school-near-win-2p.txt nur bei leerem Demo-Ziel als savegame.txt kopieren, Menüpunkt 3 laden und Spalte 4 wählen. Alternativ Profil 02 nutzen, das keinen Dateikopiervorgang benötigt.
+Die Original-Testdaten liegen unter `tests/fixtures`; für die Siegvorführung genügt Profil 02.
 
 [Vortragsunterlagen](../README.md) · [Codeerklärung (PDF)](../unterlagen/03_Codeerklaerung_Fachgespraech.pdf) · [Meilensteinübersicht](../MEILENSTEIN_STATUS.md)

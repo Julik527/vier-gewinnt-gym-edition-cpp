@@ -47,11 +47,11 @@ cmake --build build --config Debug
 ctest --test-dir build -C Debug --output-on-failure
 ```
 
-Die drei VS-Code-Startprofile decken Konsole, 2D und 3D ab. Die grafischen Ziele benötigen eine geeignete CMake-/SFML-Toolchain und Grafiktreiber. Anleitung und Fehleranalyse: [Windows-Schnellstart](WINDOWS_QUICKSTART.md), [VS-Code-Debugging](VS_CODE_DEBUG.md).
+Die vier VS-Code-Startprofile decken Konsole, 2D, 3D und KI ab. Die grafischen Ziele benötigen eine geeignete CMake-/SFML-Toolchain und Grafiktreiber. Anleitung und Fehleranalyse: [Windows-Schnellstart](WINDOWS_QUICKSTART.md), [VS-Code-Debugging](VS_CODE_DEBUG.md).
 
 ## Präsentation und Nachweise
 
-- [Aktuelle Einzelpräsentation: acht Folien, ca. zehn Minuten](../praesentation/README.md)
+- [Aktuelle Einzelpräsentation V7.2: zehn Folien](../milestones/2026-12-02/README.md)
 - [Prüfungslernzettel Programmiertechnik](schule/PT_PRUEFUNG_19_11_2026.md)
 - [Architektur mit den drei Frontends](ARCHITECTURE.md)
 - [Testnachweise](QUALITY_AND_TESTS.md)

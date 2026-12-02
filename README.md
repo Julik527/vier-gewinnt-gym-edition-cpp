@@ -26,6 +26,7 @@ Die Konsole ist die Schulabgabe. SFML-2D, OpenGL-3D und ein optionaler KI-Gegner
 | Ziel | Einstieg |
 |---|---|
 | Lehrkraft / Pflichtabgabe | [Projektinfo](PROJEKTINFO.txt), [Schulkonsole](school/README.md) |
+| Aktueller Vortrag | [V7.2 – M1 bis M3 und KI-Prompts](milestones/2026-12-02/README.md) |
 | Entwicklung und Lernen | [Code-Lernpfad](docs/entwicklung/PROJEKT_LERNPFAD.md), [Architektur](docs/ARCHITECTURE.md) |
 | Technische Prüfung | [GitHub Actions](https://github.com/Julik527/vier-gewinnt-gym-edition-cpp/actions), [Abnahmekriterien](docs/RELEASE_ABNAHME.md) |
 
@@ -74,10 +75,10 @@ python scripts/package-school-console.py --verify
 
 - [PROJEKTINFO.txt – Pflichtangaben für die Lehrkraft](PROJEKTINFO.txt)
 - [Schulabgabe: Anleitung und Checkliste](school/README.md)
-- **[Verbindliche Einzelpräsentation V7.2 – 02.12.2026, Herr Funke](milestones/2026-12-02/README.md)**
+- **[Einzelpräsentation V7.2 – M1 bis M3, Herr Funke](milestones/2026-12-02/README.md)**
 - [Archiv der früheren Meilensteine](archiv/README.md)
 
-Die Vortragsfassung V7.2 ist vom Schüler ausgewählt; tatsächliche Vorführung und Lehrkraftabnahme bleiben separat zu bestätigen.
+Die aktive V7.2 umfasst zehn Folien; persönliche Vorführung und Lehrkraftabnahme bleiben offen.
 
 ## Quellcode
 

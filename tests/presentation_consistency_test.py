@@ -50,8 +50,8 @@ def validate_selected() -> None:
         if archive.testzip() is not None:
             raise AssertionError("V7.2: invalid ZIP member")
     deck = Presentation(SELECTED)
-    if len(deck.slides) != 11:
-        raise AssertionError("V7.2: expected 10 core slides including agenda and KI prompts plus 1 feedback slide")
+    if len(deck.slides) != 10:
+        raise AssertionError("V7.2: expected 10 core slides including agenda and KI prompts")
     for i, slide in enumerate(deck.slides, 1):
         visible = " ".join(shape.text for shape in slide.shapes if shape.has_text_frame)
         if "19.11.2026" in visible or "17.11.2026" in visible:
@@ -73,9 +73,9 @@ def validate_selected() -> None:
             raise AssertionError(f"V7.2 M1/M2/M3: missing content on slide {i}")
         if i <= 10 and f"{i:02d} / 10" not in visible:
             raise AssertionError(f"V7.2: invalid slide numbering on slide {i}")
-        if i == 11 and ("Funke" not in visible or "OPTIONAL" not in visible):
-            raise AssertionError("V7.2: missing optional feedback attribution")
-    print("Selected V7.2: ZIP integrity, date, teacher, agenda, 11 slides and notes verified.")
+        if "FEEDBACK · OPTIONAL" in visible:
+            raise AssertionError("Optional feedback must not appear in the active deck")
+    print("Selected V7.2: ZIP integrity, date, teacher, agenda, 10 slides and notes verified.")
 
 
 def validate_motion() -> None:
@@ -91,7 +91,7 @@ def validate_motion() -> None:
     expected = [
         ("fade", 700), ("morph", 1100), ("morph", 850), ("morph", 950),
         ("wipe", 650), ("morph", 900), ("morph", 850), ("push", 700),
-        ("morph", 850), ("morph", 1100), ("fade", 650),
+        ("morph", 850), ("morph", 1100),
     ]
     with zipfile.ZipFile(SELECTED) as archive:
         presentation = ET.fromstring(archive.read("ppt/presentation.xml"))
@@ -136,7 +136,7 @@ def validate_motion() -> None:
             logo_names = [el.get("name") for el in root.iter(f"{{{p}}}cNvPr")]
             if logo_names.count("!!Bernd-Blindow-Schullogo ORIGINAL") != 1:
                 raise AssertionError(f"V7.2 motion: morph logo match missing on {i}")
-    print("Selected V7.2: 11 transitions, seven native Morph effects with fade fallback, manual advance, logo match verified.")
+    print("Selected V7.2: 10 transitions, seven native Morph effects with fade fallback, manual advance, logo match verified.")
 
 
 def validate_navigation_and_support() -> None:
@@ -150,7 +150,8 @@ def validate_navigation_and_support() -> None:
         media = {"ppt/media/image1.png":1343250844,"ppt/media/image3.png":3712876746,"ppt/media/image2.png":575745818}
         for path, crc in media.items():
             assert archive.getinfo(path).CRC == crc, path
-        for num in range(1, 12):
+        assert "ppt/slides/slide9.xml" not in archive.namelist(), "Obsolete feedback slide still packaged"
+        for num in (1, 2, 3, 4, 5, 6, 7, 8, 10, 11):
             root = ET.fromstring(archive.read(f"ppt/slides/slide{num}.xml"))
             relationships = ET.fromstring(archive.read(f"ppt/slides/_rels/slide{num}.xml.rels"))
             targets = {node.attrib["Id"]: node.attrib["Target"] for node in relationships}

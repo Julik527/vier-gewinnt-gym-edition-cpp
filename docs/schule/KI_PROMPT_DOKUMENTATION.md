@@ -488,3 +488,7 @@ Auftrag: M1 als Grundlage integrieren, ohne neue Vortragsversion. KI hat vorhand
 ## Ergänzung KI-Folie zur Kurzpräsentation (02.12.2026)
 
 Auftrag: KI-Prompt-Dokumentation ausdrücklich in die Präsentation integrieren, maximal zwölf Folien. Die V7.2 umfasst nun zehn Vortragsfolien und eine optionale Feedbackfolie. Folie 9 enthält den gekennzeichneten Originalauszug P-06 und den rekonstruierten P-04, verlinkt auf dieses Register. Ergebnis, Kontrolle und persönliche Leistung werden getrennt benannt. Die Begleitunterlagen sind auf denselben Zeitplan abgestimmt. Keine Behauptung einer persönlichen Abnahme.
+
+## Straffung des Kurzvortrags (02.12.2026)
+
+Auftrag: Überflüssige Inhalte entfernen, Design und Pflichtnachweise beibehalten. Die optionale Feedbackfolie entfällt; die zehn Kernfolien, Agenda, M1–M3 und FR-16 bleiben. Begleitunterlagen und Einstiegsseiten wurden abgeglichen. Historische Nachweise, Quellcode und Original-Prompts bleiben erhalten.
