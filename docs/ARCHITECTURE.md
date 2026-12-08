@@ -95,3 +95,7 @@ Der Board-Kern hält Raster, freie Spaltenzeilen und Steinzahl als Invariante. D
 - Interaktive Zielgeräteprüfung und Unterrichtserklärung stehen noch aus.
 
 Weitere Belege: [Entwicklungsprotokoll](https://github.com/Julik527/vier-gewinnt-gym-edition-cpp/blob/6680d98ff3cf0371d8b013800a234e9fdb5e579b/docs/DEVELOPMENT_LOG_2026-10-28.md), [Qualität](QUALITY_AND_TESTS.md), [GUI-Testplan](pruefung/GUI_TESTPLAN.md).
+
+## Verständlichkeits-Refactoring (V9.1-Kandidat)
+
+Die drei grafischen Einstiegspunkte enthalten nur noch Startparameter und Fehlerbehandlung. Die jeweiligen Klassen deklarieren ihren Zustand in `App2D.h`, `Arena3D.h` und `ArenaApp.h`; Steuerung und Darstellung liegen in benannten C++-Modulen. Die Konsole trennt lesende Ansichten (`GameViews.cpp`) und Dateioperationen (`GameStorage.cpp`) von `Game.cpp`. Der Regelkern, die Schul-Menüstruktur und die Dateiformate sollen unverändert bleiben. [Code-Kompass](entwicklung/CODE_KOMPASS.md).

@@ -13,7 +13,7 @@
  * @par Fachlehrer
  * Dr. Litera
  * @brief Implementiert das Menü und den Spielablauf der Schulkonsole.
- * @details Verarbeitet Eingaben, Spielerwechsel, Undo, Revanche, GYM1-Speicherung und Highscores.
+ * @details Verarbeitet Eingaben, Spielerwechsel, Undo und Revanche; Ansichten und Speicherung sind getrennt.
  * @par Abhängigkeiten
  * Game.h, Board, ConsoleUI, AtomicFile, ScoreFile und GameFileLimits; C++17 ohne SFML.
  * @par Wichtige Randbedingungen
@@ -71,11 +71,6 @@ string ask(const string& message) {
     return trim(line);
 }
 
-// Namen dürfen nicht leer oder zu lang sein.
-bool validName(const string& name) {
-    return gym::validPlayerName(name);
-}
-
 // Fuer Sicherheitsabfragen zaehlen nur J oder JA als Zustimmung.
 bool confirmed(const string& answer) {
     string lower = trim(answer);
@@ -128,7 +123,7 @@ bool Game::configureNames(int playerCount, vector<string>& names) {
             const string name = ask("  Spieler " + to_string(i + 1)
                 + " [" + playerSymbols[i] + "]: ");
             if (name == "0") return false;
-            if (!validName(name)) {
+            if (!gym::validPlayerName(name)) {
                 cout << "  Bitte einen Namen mit 1 bis 24 Zeichen eingeben.\n";
                 continue;
             }
@@ -189,43 +184,6 @@ void Game::newGame() {
     play();
 }
 
-// Die Hilfe funktioniert im Hauptmenue und waehrend einer Spielrunde.
-void Game::showHelp() const {
-    cout << "\n  +-----------------------------------------------------+\n"
-              << "  | JK AXIS  /  GYM EDITION  /  ANLEITUNG            |\n"
-              << "  +-----------------------------------------------------+\n"
-              << "  ZIEL: Vier eigene Hanteln in einer Reihe platzieren.\n"
-              << "  Das geht waagerecht, senkrecht oder diagonal.\n\n"
-              << "  1-7 / 1-9 / 1-11   Hantel in die gewaehlte Spalte setzen\n"
-              << "  V 4                Vorschau fuer die vierte Spalte\n"
-              << "  U                  Letzten Zug rueckgaengig machen\n"
-              << "  S                  Spielstand speichern\n"
-              << "  I                  Infos zur laufenden Runde\n"
-              << "  A                  Kleine Animation ein/aus\n"
-              << "  H                  Diese Anleitung anzeigen\n"
-              << "  M                  Zum Hauptmenue (Runde bleibt erhalten)\n\n"
-              << "  [R] [B] [G] [Y] = Hanteln deiner Spieler\n"
-              << "  (R) = Vorschau  |  {R} = Hantel der Gewinnreihe\n"
-              << "  +-----------------------------------------------------+\n";
-}
-
-// Hier sieht man auf einen Blick, wer spielt und wie weit die Runde ist.
-void Game::showInfo() const {
-    cout << "\n  JK AXIS  /  TRAININGS-INFORMATIONEN\n"
-              << "  Runde " << round_ << "  |  "
-              << board_.columns() << " Spalten x " << board_.rows()
-              << " Reihen  |  " << board_.tokenCount()
-              << " von " << board_.rows() * board_.columns() << " Feldern belegt\n";
-    for (size_t i = 0; i < players_.size(); ++i) {
-        const auto& player = players_[i];
-        const auto found = highscores_.find(player.getName());
-        const int wins = found == highscores_.end() ? 0 : found->second;
-        cout << (static_cast<int>(i) == current_ ? "  >> " : "     ")
-                  << "[" << player.getSymbol() << "] " << player.getName()
-                  << "  |  " << wins << (wins == 1 ? " Sieg" : " Siege")
-                  << (static_cast<int>(i) == current_ ? " (am Zug)" : "") << '\n';
-    }
-}
 
 // Nach jeder abgeschlossenen Runde stehen Revanche, Neues Spiel und Hauptmenue bereit.
 // Die Auswahl wird im Hauptprogramm behandelt, damit kein Spiel ins naechste verschachtelt wird.
@@ -350,80 +308,6 @@ void Game::play() {
     }
 }
 
-// Speichert den Spielstand als Textdatei, damit man später weiterspielen kann.
-bool Game::saveGame(const string& path) const {
-    return active_ && gym::writeGame(path, board_, players_, history_, current_);
-}
-
-bool Game::loadGame(const string& path) {
-    gym::SavedGame saved;
-    if (!gym::readGame(path, saved)) return false;
-
-    board_ = std::move(saved.board);
-    players_ = std::move(saved.players);
-    history_ = std::move(saved.history);
-    current_ = saved.current;
-    chosenPlayers_ = static_cast<int>(players_.size());
-    chosenNames_.clear();
-    for (const auto& player : players_) chosenNames_.push_back(player.getName());
-    active_ = true;
-    resultPending_ = false;
-    lastWinner_.clear();
-    lastWinningCells_.clear();
-    round_ = 1; // GYM1 speichert keine Rundennummer.
-    return true;
-}
-
-// Liest nur einen vollständig geprüften Snapshot.
-void Game::loadHighscores() {
-    if (gym::readScoreSnapshot("data/highscore.txt", highscores_, validName)) return;
-    error_code error;
-    if (std::filesystem::exists("data/highscore.txt", error) || error)
-        cerr << "Warnung: Beschaedigte oder nicht lesbare Bestenliste wird ignoriert.\n";
-}
-
-// Nur noch nicht gesicherte Siege hinzufügen; kein veralteter Gesamtstand.
-bool Game::saveHighscores() {
-    if (pendingWins_.empty()) return true;
-    if (!gym::recordScoreWins("data/highscore.txt", pendingWins_, highscores_, validName))
-        return false;
-    pendingWins_.clear();
-    return true;
-}
-
-void Game::addWin(const string& name) {
-    auto& victories = highscores_[name];
-    if (victories < numeric_limits<int>::max()) ++victories;
-    auto& pending = pendingWins_[name];
-    if (pending < numeric_limits<int>::max()) ++pending;
-    if (!saveHighscores())
-        cerr << "Warnung: Highscore konnte nicht gespeichert werden. Erneuter Versuch beim naechsten Sieg, Bestenliste oder Beenden.\n";
-}
-
-// Die meisten Siege sollen in der Liste ganz oben stehen.
-void Game::showHighscores() const {
-    vector<pair<string, int>> order(highscores_.begin(), highscores_.end());
-    std::sort(order.begin(), order.end(), [](const auto& a, const auto& b) {
-        if (a.second != b.second) return a.second > b.second;
-        return a.first < b.first;
-    });
-
-    ostringstream screen;
-    screen << "\n  +-----------------------------------------------------+\n"
-           << "  | JK AXIS  /  GYM EDITION  /  BESTENLISTE          |\n"
-           << "  +-----------------------------------------------------+\n";
-    if (order.empty()) {
-        screen << "  Noch keine Siege gespeichert.\n"
-               << "  Spiele eine Runde und hol dir Platz 1!\n";
-    }
-    int rank = 1;
-    for (const auto& item : order) {
-        screen << "  " << rank++ << ". " << item.first << ": " << item.second
-               << (item.second == 1 ? " Sieg\n" : " Siege\n");
-    }
-    screen << "  -----------------------------------------------------\n";
-    console_ui::present(screen.str());
-}
 
 // Das Hauptmenue bleibt bewusst einfach: ein Spiel starten, fortsetzen,
 // laden oder die Ergebnisse ansehen. Die Vorbereitung passiert bei Neues Spiel.

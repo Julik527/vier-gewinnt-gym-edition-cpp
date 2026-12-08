@@ -80,7 +80,7 @@ Für eine Gewinnvorführung die Datei `tests/fixtures/school-near-win-2p.txt` in
 In einem bereits eingerichteten C++17/MSYS2-UCRT64-Terminal im Repository kann die reine Konsole manuell gebaut werden:
 
 ```powershell
-g++ -std=c++17 -Wall -Wextra -Wpedantic -Iinclude src/main.cpp src/Board.cpp src/Game.cpp src/ConsoleUI.cpp -o vier-gewinnt.exe
+g++ -std=c++17 -Wall -Wextra -Wpedantic -Iinclude src/main.cpp src/Board.cpp src/Game.cpp src/GameViews.cpp src/GameStorage.cpp src/ConsoleUI.cpp -o vier-gewinnt.exe
 .\vier-gewinnt.exe
 ```
 

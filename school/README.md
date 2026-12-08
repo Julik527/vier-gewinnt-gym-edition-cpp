@@ -27,7 +27,7 @@ Start nach erfolgreichem Build: Unter MSYS2/Ninja `./build/vier-gewinnt.exe`, un
 **Einfacher Windows-UCRT64-Compileraufruf** aus dem Archiv-Stammordner:
 
 ```powershell
-g++ -std=c++17 -Wall -Wextra -Wpedantic -Iinclude src/main.cpp src/Board.cpp src/Game.cpp src/ConsoleUI.cpp -o vier-gewinnt.exe
+g++ -std=c++17 -Wall -Wextra -Wpedantic -Iinclude src/main.cpp src/Board.cpp src/Game.cpp src/GameViews.cpp src/GameStorage.cpp src/ConsoleUI.cpp -o vier-gewinnt.exe
 .\vier-gewinnt.exe
 ```
 
@@ -38,7 +38,9 @@ Für die Python-basierten Konsolen-Integrationstests muss Python 3 installiert s
 ```text
 src/main.cpp       Startpunkt und Ausnahmebehandlung
 src/Board.cpp      Spielfeld, Schwerkraft, Gewinnerkennung
-src/Game.cpp       Menü, Runden, Spielstand und Highscores
+src/Game.cpp       Menü und Rundensteuerung
+src/GameViews.cpp  Hilfe, Rundeninformationen und Bestenliste
+src/GameStorage.cpp Spielstand und Highscore-Speicherung
 src/ConsoleUI.cpp  Textausgabe und Konsolenanimation
 include/           Klassen und wiederverwendbare Datei-Funktionen
 tests/             Unit-, Property- und Konsolen-Integrationstests

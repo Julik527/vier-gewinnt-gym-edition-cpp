@@ -2,6 +2,8 @@
 
 **Ziel:** Die vorhandene Software eigenständig erklären, gezielt ändern und testen können. 28 Einheiten, als Vorschlag 25–40 Minuten pro Tag. Schulische Pflicht-Konsole vor optionaler Grafik. Kein bestätigter Lernabschluss.
 
+Als Einstieg: [Code-Kompass](CODE_KOMPASS.md) mit Aufrufketten und kurzen Selbsttests.
+
 ## Lernmethode
 
 1. 5–8 Minuten: einen kleinen Codeabschnitt lesen und Begriffe klären.
@@ -52,7 +54,7 @@ Wiederholung nach einem, drei, sieben und vierzehn Tagen. Rot = Erklärung nöti
 | Tag | Quellcode | Eigene Aufgabe / messbarer Nachweis |
 |---|---|---|
 | 22 | [MatchSession.cpp](../../src/MatchSession.cpp) | Gemeinsamen Regelkern und GUI-Sitzung unterscheiden |
-| 23 | [Main.cpp](../../src/gui/Main.cpp), [GymHud.h](../../src/gui/GymHud.h) | Ereignisschleife, Koordinaten und Rendering erklären |
+| 23 | [App2D.cpp](../../src/gui/App2D.cpp), [App2DRender.cpp](../../src/gui/App2DRender.cpp), [GymHud.h](../../src/gui/GymHud.h) | Ereignisschleife, Koordinaten und Rendering erklären |
 | 24 | [Gym3DMath.h](../../src/gui/Gym3DMath.h) | Vektor, Kamera und Projektion skizzieren |
 | 25 | [Gym3DPicking.h](../../src/gui/Gym3DPicking.h), [Gym3DRender.h](../../src/gui/Gym3DRender.h) | Mausposition zur Spielfeldspalte nachvollziehen; [3D-Vertiefung](3D_LERNPFAD.md) |
 | 26 | [GymAi.cpp](../../src/GymAi.cpp), [GymAiSearch.h](../../src/GymAiSearch.h) | Suchbaum, Bewertung und Suchgrenze mit kleinem Beispiel erklären |

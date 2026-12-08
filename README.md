@@ -82,10 +82,14 @@ Die aktive V7.2 umfasst zehn Folien; persönliche Vorführung und Lehrkraftabnah
 
 ## Quellcode
 
+[Kurzer Code-Kompass für das Fachgespräch](docs/entwicklung/CODE_KOMPASS.md).
+
 | Datei | Aufgabe |
 |---|---|
 | [Board.cpp](src/Board.cpp) | Spielfeld, Schwerkraft und Gewinnprüfung |
 | [Game.cpp](src/Game.cpp) | Eingaben, Menüs und Konsolenspiel |
+| [GameViews.cpp](src/GameViews.cpp) | Lesende Konsolenansichten |
+| [GameStorage.cpp](src/GameStorage.cpp) | Spielstände und Highscores |
 | [GameState.h](include/GameState.h) | Gemeinsame Zugverwaltung und GYM1-Spielstände |
 | [MatchSession.cpp](src/MatchSession.cpp) | Match-Zustand für die Grafikversionen |
 | [Player.h](include/Player.h) | Spielername und Symbol |
