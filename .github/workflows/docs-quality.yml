@@ -21,6 +21,7 @@ on:
       - "scripts/package-school-console.py"
       - "tests/school_package_test.py"
       - "scripts/check-ab51-evidence.py"
+      - "scripts/export-ab51.py"
       - "tests/ab51_evidence_test.py"
       - "reference/**"
       - "praesentation/**"
@@ -48,6 +49,7 @@ on:
       - "scripts/package-school-console.py"
       - "tests/school_package_test.py"
       - "scripts/check-ab51-evidence.py"
+      - "scripts/export-ab51.py"
       - "tests/ab51_evidence_test.py"
       - "reference/**"
       - "praesentation/**"
@@ -85,7 +87,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install format validators
-        run: python -m pip install python-pptx PyMuPDF
+        run: python -m pip install python-pptx PyMuPDF reportlab
       # So merken wir, wenn eine Folie, PDF-Seite oder ein Dateilink kaputt ist.
       - name: Validate Doxygen file headers in C++ sources
         run: python tests/source_prologues_test.py
@@ -105,5 +107,13 @@ jobs:
         run: python scripts/artifact_language_audit.py
       - name: Check slide content, time windows and PDF consistency
         run: python tests/presentation_consistency_test.py
+      - name: Export AB51 review copies and verify structure
+        run: python scripts/export-ab51.py
+      - name: Upload AB51 review copies
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: AB51-Abschlussunterlagen-Prueffassung
+          path: dist/ab51/
+          if-no-files-found: error
       - name: Technical preflight for all published documents
         run: python scripts/document_preflight.py

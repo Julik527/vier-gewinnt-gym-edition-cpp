@@ -16,3 +16,5 @@ Die Pflichtkonsole bleibt getrennt von V9.0. Es wird keine Endfreigabe vorgetäu
 Version / Commit / Datum / CI-Links / ZIP-SHA256 / persönlich getestete Umgebung / durchgeführte Prüffälle / bekannte Einschränkungen / Handout- und Präsentationsversion / Freigabestatus.
 
 Der Release-Entwurf wird erst nach realer Kontrolle veröffentlicht. Diese Anleitung ist kein veröffentlichter GitHub Release.
+
+Die Abschlussunterlagen werden mit `python scripts/export-ab51.py` aus den aktuellen Quellen als PPTX/PDF erzeugt und im Dokumentenworkflow als Prüffassung hochgeladen. Die strukturelle Kontrolle ersetzt nicht die Prüfung am Beamer und im Ausdruck.

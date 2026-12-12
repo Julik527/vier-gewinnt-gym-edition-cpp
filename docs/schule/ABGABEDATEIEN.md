@@ -8,6 +8,8 @@
 
 ## Abschlussprüfung 18.02.2027
 
+PowerPoint und PDF werden aus den aktuellen Quellen mit `python scripts/export-ab51.py` erzeugt (Python-Pakete: python-pptx, PyMuPDF, reportlab). Der Dokumentenworkflow lädt sie als `AB51-Abschlussunterlagen-Prueffassung` mit SHA-256 hoch. Die Exporte bleiben bis zur visuellen Prüfung Prüffassungen.
+
 - [AB51-Nachweismatrix](SCHULANFORDERUNGEN_51_STATUS.md) · [12 Abschlussfolien (HTML)](../../praesentation/ABSCHLUSS_AB51.html) · [Generalprobe](GENERALPROBE_2027.md)
 - [Aktualisierte Handout-Quelle](HANDOUT_AUFGABENBLATT_51.md) – die bisherigen PDF/DOCX-Dateien sind ältere Fassungen und müssen vor finaler Verwendung abgeglichen werden.
 - [Sprint- und Kanban-Nachweise](../planung/SPRINT_NACHWEISE_AB51.md) · [Release-Plan](AB51_RELEASE.md)
