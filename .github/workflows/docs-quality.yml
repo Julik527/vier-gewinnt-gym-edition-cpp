@@ -20,6 +20,8 @@ on:
       - "school/**"
       - "scripts/package-school-console.py"
       - "tests/school_package_test.py"
+      - "scripts/check-ab51-evidence.py"
+      - "tests/ab51_evidence_test.py"
       - "reference/**"
       - "praesentation/**"
       - "milestones/**"
@@ -45,6 +47,8 @@ on:
       - "school/**"
       - "scripts/package-school-console.py"
       - "tests/school_package_test.py"
+      - "scripts/check-ab51-evidence.py"
+      - "tests/ab51_evidence_test.py"
       - "reference/**"
       - "praesentation/**"
       - "milestones/**"
@@ -89,6 +93,10 @@ jobs:
         run: python tests/document_language_lint.py
       - name: Validate school metadata and package
         run: python tests/school_package_test.py
+      - name: Check AB51 requirement mapping and regression tests
+        run: |
+          python scripts/check-ab51-evidence.py
+          python tests/ab51_evidence_test.py
       - name: Validate Markdown test tables
         run: python tests/testplan_lint.py
       - name: Check repository documentation against active source

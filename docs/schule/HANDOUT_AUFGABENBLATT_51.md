@@ -2,7 +2,7 @@
 ## Handout zum Aufgabenblatt 51 - Programmiertechnik 2026/2027
 
 **Lehrkraft:** Dr. Michael Litera · **Technologie:** C++17  
-**Projekt:** Vier Gewinnt | Gym Edition · **Stand:** 31.10.2026  
+**Projekt:** Vier Gewinnt | Gym Edition · **Stand:** 12.12.2026  
 **GitHub:** https://github.com/Julik527/vier-gewinnt-gym-edition-cpp
 
 **Abgabestatus:** Die Konsolenpflichtfunktionen sind implementiert und automatisiert getestet. Die praktische Vorführung, ein persönlicher Code-Nachweis und die schulische Endabnahme stehen noch aus. Die SFML-2D-Version ist eine freiwillige Erweiterung.
@@ -36,7 +36,7 @@ Ungültige Zahlen, volle Spalten und unzulässige Namen werden abgewiesen. Nur e
 | `MatchSession` | Partieverwaltung der freiwilligen 2D-Oberfläche |
 | `AtomicFile` / `ScoreFile` | Datei sicherer ersetzen beziehungsweise Highscores prüfen |
 
-**Zusammenspiel:** `Game` erhält die Eingabe und ruft die Funktionen von `Board` auf. `Board` setzt den Stein. Danach prüft `Game` Sieg oder Remis und wechselt gegebenenfalls den aktuellen Spieler. So sind Regeln, Ablauf und Darstellung getrennt.
+**Zusammenspiel:** `Game` erhält die Eingabe und ruft die Funktionen von `Board` auf. `Board` setzt den Stein. Die gemeinsame Funktion `gym::playMove` prüft Sieg oder Remis und wechselt gegebenenfalls den aktuellen Spieler; `Game` verarbeitet das Ergebnis. So sind Regeln, Ablauf und Darstellung getrennt.
 
 ### 4. Gewinnprüfung
 
@@ -46,19 +46,19 @@ Ungültige Zahlen, volle Spalten und unzulässige Namen werden abgewiesen. Nur e
 
 Das Format `GYM1` speichert in `data/savegame.txt` die Formatkennung, Spielerzahl, Namen, Symbole, aktuellen Spieler, Feldgröße, Zughistorie und Zellinhalt. Beim Laden werden die Daten geprüft; beschädigte Daten dürfen die laufende Runde nicht ersetzen.
 
-In `data/highscore.txt` stehen die dauerhaft gespeicherten Siege pro Spielername. Die Liste wird nach Siegen **absteigend**, bei Gleichstand alphabetisch ausgegeben. Der Schreibhelfer speichert zuerst temporär und ersetzt dann die Zieldatei. Gleichzeitig schreibende Spielprozesse werden dadurch nicht automatisch koordiniert.
+In `data/highscore.txt` stehen die dauerhaft gespeicherten Siege pro Spielername. Die Liste wird nach Siegen **absteigend**, bei Gleichstand alphabetisch ausgegeben. Der Schreibhelfer speichert zuerst temporär und ersetzt dann die Zieldatei. Die aktuelle Highscore-Verwaltung nutzt zusätzlich eine Dateisperre und Delta-Updates für kooperierende Prozesse; das ist kein vollständiger Schutz vor Stromausfall oder externen Änderungen. Spielstände haben keine entsprechende Mehrprozess-Koordination.
 
 ### 6. GitHub, Tests und agiles Vorgehen
 
-Die Repository-Ordner heißen `src/` (Quellcode), `include/` (Klassen-Schnittstellen), `tests/` (automatisierte Tests), `docs/` (Projektunterlagen), `praesentation/` (Vortragsdateien). Wichtige Änderungen sind über Commits und einen Entwicklungsbranch nachvollziehbar.
+Die Repository-Ordner heißen `src/` (Quellcode), `include/` (Klassen-Schnittstellen), `tests/` (automatisierte Tests), `docs/` (Projektunterlagen), `praesentation/` (Vortragsdateien). Wichtige Änderungen sind über Commits und Branches nachvollziehbar. Beispiel: [34db1587 – Kurzpräsentation und Dokumentnavigation](https://github.com/Julik527/vier-gewinnt-gym-edition-cpp/commit/34db1587808c44275e1ea73c338d91d6aab07c1d). [Release-Plan](AB51_RELEASE.md): Veröffentlichung erst nach Prüfung.
 
 Geprüft werden unter anderem Feldgrößen, gültige/ungültige Züge, alle Gewinnrichtungen, Remis, Speichern/Laden, beschädigte Dateien, Highscores und Menüs. [Automatisierte C++-Prüfung am Commit 466f5530: 9 von 9 Jobs erfolgreich](https://github.com/Julik527/vier-gewinnt-gym-edition-cpp/actions/runs/41202025895). Echte Windows- und Schulvorführungen sind getrennte Aufgaben.
 
-Das Product Backlog wird in kleinen Iterationen umgesetzt. Zu den schulischen Donnerstags-Terminen gehören die tatsächliche Funktionsdemo, der Kanban-Status, ein Review und eine Retrospektive. Offene Termine dürfen nicht vorab als abgeschlossen angegeben werden.
+Das [Product Backlog](../planung/PRODUCT_BACKLOG.md) wird in kleinen Iterationen umgesetzt. [Sprint- und Kanban-Nachweise](../planung/SPRINT_NACHWEISE_AB51.md) mit den Meilensteinen 29.10., 26.11., 17.12.2026 und 28.01.2027 sowie Generalprobe und Abschluss ergänzen. Zu den schulischen Donnerstags-Terminen gehören die tatsächliche Funktionsdemo, der Kanban-Status, ein Review und eine Retrospektive. Offene Termine dürfen nicht vorab als abgeschlossen angegeben werden.
 
 ### 7. Ergebnis, Erweiterungen und Grenzen
 
-Die verpflichtende **Konsolenfassung** ist der Kern des Projekts. Die JK-AXIS-Gym-Edition erweitert sie freiwillig um Hantelspielsteine, Vorschau, Undo, Revanche, eine **SFML-2D-Oberfläche** und eigene elektronische Stereomusik. Es gibt keinen KI-Gegner und keinen Online-Modus; Konsolen- und GUI-Steuerung sind noch separate Module.
+Die verpflichtende **Konsolenfassung** ist der Kern des Projekts. Die JK-AXIS-Gym-Edition erweitert sie freiwillig um Hantelspielsteine, Vorschau, Undo, Revanche, eine **SFML-2D-Oberfläche** und eigene elektronische Stereomusik. Weitere getrennte freiwillige Programme umfassen OpenGL-3D, KI-Gegner und die Intelligent Arena V9.0 als Entwicklungskandidat. Kein Netzwerkmodus. Diese Erweiterungen sind nicht Bestandteil der Schulabgabe.
 
 ### 8. KI-Unterstützung und Abschluss
 

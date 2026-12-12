@@ -4,7 +4,7 @@
 
 ## Aktualisierte Vorgabe für den Prüfungstag 02.12.2026
 
-Die E-Mail von Dr. Litera vom 11.11.2026 nennt eine **Einzelpräsentation von ungefähr 10 Minuten**; die Aktualisierung vom 18.11.2026 nennt im Betreff den 02.12.2026. Julian bestätigt Herrn Funke als Präsentationslehrkraft. Die früheren 15+15-Minuten-Materialien sind für diesen speziellen Prüfungstag zu lang. Die [verbindlich ausgewählte V7.2](../milestones/2026-12-02/README.md) enthält neun Kernfolien inklusive Agenda plus eine optionale Feedbackfolie; vor der Abgabe reale Redezeit messen.
+Die E-Mail von Dr. Litera vom 11.11.2026 nennt eine **Einzelpräsentation von ungefähr 10 Minuten**; die Aktualisierung vom 18.11.2026 nennt im Betreff den 02.12.2026. Julian bestätigt Herrn Funke als Präsentationslehrkraft. Die früheren 15+15-Minuten-Materialien sind für diesen speziellen Prüfungstag zu lang. Die [verbindlich ausgewählte V7.2](../milestones/2026-12-02/README.md) enthält zehn Kernfolien inklusive Agenda und KI-Prompts; vor der Abgabe reale Redezeit messen.
 
 - [ ] Einen einzigen zehnminütigen Vortrag (nicht 15+15) mit Stoppuhr geprobt.
 - [ ] Exakter präsentierter Git-Commit und CI-Status dokumentiert.
@@ -43,3 +43,11 @@ Die E-Mail von Dr. Litera vom 11.11.2026 nennt eine **Einzelpräsentation von un
 - [ ] Lehrerfeedback und finale Annahme dokumentiert.
 
 **Verbindliche Abgabe:** Erst nach den persönlichen Prüfschritten und Abgleich mit den tatsächlichen Lehrervorgaben als abgeschlossen kennzeichnen. Die Konsole hat Vorrang vor jeder freiwilligen Erweiterung.
+
+## Abschlussprüfung (Aufgabenblatt 51)
+
+- [ ] Alternative Menüführung (0–5, Speichern im Spiel) mit der Lehrkraft abgeglichen.
+- [ ] Aktualisierte AB51-Handout-Quelle als finale Druckfassung exportiert und visuell geprüft.
+- [ ] Abschlussfolien (12, HTML) und 27-Minuten-Ablauf plus 3 Minuten Reserve auf dem Zielrechner erprobt.
+- [ ] Donnerstagsreviews, Retrospektiven und eigene Beiträge anhand realer Belege ergänzt.
+- [ ] Geprüften Commit, CI, Release/Tag und ZIP-SHA256 zusammen dokumentiert.

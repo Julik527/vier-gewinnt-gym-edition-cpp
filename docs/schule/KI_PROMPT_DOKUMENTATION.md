@@ -492,3 +492,7 @@ Auftrag: KI-Prompt-Dokumentation ausdrücklich in die Präsentation integrieren,
 ## Straffung des Kurzvortrags (02.12.2026)
 
 Auftrag: Überflüssige Inhalte entfernen, Design und Pflichtnachweise beibehalten. Die optionale Feedbackfolie entfällt; die zehn Kernfolien, Agenda, M1–M3 und FR-16 bleiben. Begleitunterlagen und Einstiegsseiten wurden abgeglichen. Historische Nachweise, Quellcode und Original-Prompts bleiben erhalten.
+
+## Ergänzung 12.12.2026 – AB51-Abgleich
+
+Auftrag (sinngemäß): Original-Aufgabenblatt vollständig mit dem GitHub-Projekt abgleichen, verbleibende Anforderungen umsetzen und nachvollziehbare Belege ergänzen. KI-Beitrag: Anforderungsmatrix, Pfadprüfung, Testfälle der Matrix, Sprintvorlage, Release-Plan, aktualisierte Handout-Quelle und Abschlussfolien. Der bestehende Spielcode wird nicht als eigene Schülerleistung ausgegeben. Persönliches Fachgespräch, Testdurchführung, Druckkontrolle, Release und Lehrkraftabnahme bleiben separat. Die heutige Übungsantwort zu den Klassen zeigte weiteren Lernbedarf bei deren Zuständigkeiten; sie ist kein bestandener Prüfungsnachweis.
