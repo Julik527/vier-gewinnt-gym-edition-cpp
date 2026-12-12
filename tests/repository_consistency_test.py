@@ -24,6 +24,13 @@ class RepositoryConsistencyTests(unittest.TestCase):
     def read(self, name: str) -> str:
         return (ROOT / name).read_text(encoding="utf-8")
 
+    def frontend(self, name: str) -> str:
+        modules = {
+            "src/gui/Main.cpp": ("App2D.h", "App2D.cpp", "App2DWidgets.cpp", "App2DRender.cpp"),
+            "src/gui/Main3D.cpp": ("Arena3D.h", "Arena3D.cpp", "Arena3DWorld.cpp", "Arena3DHud.cpp"),
+        }
+        return "\n".join([self.read(name)] + [self.read("src/gui/" + item) for item in modules[name]])
+
     def test_all_three_frontends_exist(self):
         for name in ("src/main.cpp", "src/gui/Main.cpp", "src/gui/Main3D.cpp"):
             with self.subTest(name=name):
@@ -46,8 +53,8 @@ class RepositoryConsistencyTests(unittest.TestCase):
 
     def test_shared_platform_services(self):
         shared = self.read("src/gui/GymPlatform.h")
-        gui2d = self.read("src/gui/Main.cpp")
-        gui3d = self.read("src/gui/Main3D.cpp")
+        gui2d = self.frontend("src/gui/Main.cpp")
+        gui3d = self.frontend("src/gui/Main3D.cpp")
         self.assertIn("GetModuleFileNameW", shared)
         self.assertIn("gymui::systemFont()", gui2d)
         self.assertIn("gymui::systemFont()", gui3d)
@@ -56,7 +63,7 @@ class RepositoryConsistencyTests(unittest.TestCase):
     def test_shared_hud(self):
         header = self.read("src/gui/GymHud.h")
         for name in ("src/gui/Main.cpp", "src/gui/Main3D.cpp"):
-            source = self.read(name)
+            source = self.frontend(name)
             self.assertIn('#include "GymHud.h"', source)
             for function in ("fitViewport", "rectangle", "text", "brandSymbol"):
                 self.assertIn("gymui::" + function + "(", source)
@@ -66,7 +73,7 @@ class RepositoryConsistencyTests(unittest.TestCase):
             self.assertNotIn("const array<sf::Vector2f,12> j", source)
 
     def test_audio_panel_has_separate_rows(self):
-        arena = self.read("src/gui/Main3D.cpp")
+        arena = self.frontend("src/gui/Main3D.cpp")
         self.assertIn("backButtonY + buttonHeight < audioDividerY", arena)
         self.assertIn("audioVolumeY + 20.f < audioStatusY", arena)
         self.assertIn("audioStatusY + 18.f < audioButtonY", arena)
@@ -76,7 +83,7 @@ class RepositoryConsistencyTests(unittest.TestCase):
         self.assertIn('"/8 vorhanden"', self.read("src/gui/GymAudio.h"))
 
     def test_2d_audio_panel_has_reserved_space(self):
-        gui = self.read("src/gui/Main.cpp")
+        gui = self.frontend("src/gui/Main.cpp")
         for condition in (
             "audioVolumeY + 19.f < audioStatusY",
             "audioPanelY + audioPanelHeight < arenaPanelY",
@@ -90,7 +97,7 @@ class RepositoryConsistencyTests(unittest.TestCase):
 
     def test_open_gl_primitives_are_separated(self):
         header = self.read("src/gui/Gym3DRender.h")
-        arena = self.read("src/gui/Main3D.cpp")
+        arena = self.frontend("src/gui/Main3D.cpp")
         for method in ("cube", "disc", "dumbbellRelief", "ring", "cameraGL"):
             with self.subTest(method=method):
                 self.assertIn("inline void " + method + "(", header)

@@ -30,3 +30,7 @@ Die persönliche Programmierleistung muss anhand eigener Änderungen und tatsäc
 Datum / Commit / Datei und Methode / eigene Änderung / eingesetzte KI-Hilfe / selbst ausgeführter Test / beobachtetes Ergebnis / Erklärung ohne Vorlage.
 
 Nur tatsächlich geleistete Arbeit eintragen. Automatische CI-Ergebnisse ersetzen weder den persönlichen Kenntnisnachweis noch die schulische Abnahme.
+
+## Ergänzung 08.12.2026 – Verständlichkeits-Refactoring
+
+ChatGPT wurde mit der Analyse und Aufteilung großer Quelldateien sowie einem kürzeren Code-Kompass beauftragt. Der vorgeschlagene Stand ist ein Entwicklungskandidat; eine eigene Codeprüfung, ein persönlicher Test und die Erklärung der Änderungen bleiben Aufgabe des Schülers. Historische Meilenstein-Snapshots bleiben unverändert.

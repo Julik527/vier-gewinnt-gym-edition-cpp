@@ -1,5 +1,13 @@
 # Änderungsprotokoll
 
+## V9.1 – Readable Code (Entwicklungskandidat, 08.12.2026)
+
+- Große GUI-Dateien nach Einstieg, Steuerung und Rendering aufgeteilt; keine neue Spielvariante.
+- Konsolenansichten und Dateioperationen von der Rundensteuerung getrennt.
+- Gemeinsamer Audiocheck für 2D und 3D.
+- CMake, Schul-ZIP-Allowlist, Konsistenztests und Code-Kompass angepasst.
+- Keine Release-Freigabe; CI und reale Windows-Abnahme erforderlich.
+
 ## In Entwicklung
 
 - V9.0-Kandidat: eigenständige SFML-Intelligent-Arena mit drei KI-Stufen, asynchroner Suche, Paar-Undo, Ergebnisanzeige und interaktivem Replay mit Autoplay.

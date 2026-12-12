@@ -36,6 +36,8 @@ PACKAGE_FILES = {
     "src/main.cpp": "src/main.cpp",
     "src/Board.cpp": "src/Board.cpp",
     "src/Game.cpp": "src/Game.cpp",
+    "src/GameViews.cpp": "src/GameViews.cpp",
+    "src/GameStorage.cpp": "src/GameStorage.cpp",
     "src/ConsoleUI.cpp": "src/ConsoleUI.cpp",
     "include/Board.h": "include/Board.h",
     "include/Game.h": "include/Game.h",

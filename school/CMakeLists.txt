@@ -22,7 +22,7 @@ add_library(gym_board STATIC src/Board.cpp)
 target_include_directories(gym_board PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
 target_link_libraries(gym_board PUBLIC Threads::Threads)
 
-add_executable(vier-gewinnt src/main.cpp src/Game.cpp src/ConsoleUI.cpp)
+add_executable(vier-gewinnt src/main.cpp src/Game.cpp src/GameViews.cpp src/GameStorage.cpp src/ConsoleUI.cpp)
 target_link_libraries(vier-gewinnt PRIVATE gym_board)
 
 include(CTest)

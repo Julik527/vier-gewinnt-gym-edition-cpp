@@ -26,7 +26,7 @@ target_include_directories(gym_board PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include
 target_link_libraries(gym_board PUBLIC Threads::Threads)
 
 # Hier entsteht das eigentliche Konsolenspiel.
-add_executable(vier-gewinnt src/main.cpp src/Game.cpp src/ConsoleUI.cpp)
+add_executable(vier-gewinnt src/main.cpp src/Game.cpp src/GameViews.cpp src/GameStorage.cpp src/ConsoleUI.cpp)
 target_link_libraries(vier-gewinnt PRIVATE gym_board)
 
 # Dieses zweite Programm testet nur die Regeln des Spielfelds.
@@ -138,9 +138,9 @@ if(GYM_BUILD_GUI)
             SYSTEM)
         FetchContent_MakeAvailable(SFML)
     endif()
-    add_executable(vier-gewinnt-gui src/gui/Main.cpp)
+    add_executable(vier-gewinnt-gui src/gui/Main.cpp src/gui/App2D.cpp src/gui/App2DWidgets.cpp src/gui/App2DRender.cpp)
     target_link_libraries(vier-gewinnt-gui PRIVATE gym_match SFML::Graphics SFML::Audio)
-    add_executable(vier-gewinnt-arena src/gui/ArenaMain.cpp)
+    add_executable(vier-gewinnt-arena src/gui/ArenaMain.cpp src/gui/ArenaApp.cpp src/gui/ArenaRender.cpp)
     target_link_libraries(vier-gewinnt-arena PRIVATE gym_arena SFML::Graphics)
     if(MSVC)
         target_compile_options(vier-gewinnt-arena PRIVATE /W4 /utf-8)
@@ -157,7 +157,7 @@ if(GYM_BUILD_GUI)
     if(GYM_BUILD_3D)
         # OpenGL is only requested when the separate 3D executable is enabled.
         find_package(OpenGL REQUIRED)
-        add_executable(vier-gewinnt-3d src/gui/Main3D.cpp)
+        add_executable(vier-gewinnt-3d src/gui/Main3D.cpp src/gui/Arena3D.cpp src/gui/Arena3DWorld.cpp src/gui/Arena3DHud.cpp)
         target_include_directories(vier-gewinnt-3d PRIVATE
             "${CMAKE_CURRENT_SOURCE_DIR}/src/gui")
         target_link_libraries(vier-gewinnt-3d PRIVATE
