@@ -1,34 +1,35 @@
-# Aufgabenblatt 51 - Anforderungs- und Nachweismatrix
+# Aufgabenblatt 51 – zentrale Anforderungs- und Nachweismatrix
 
-**Stand der ursprünglichen Matrix:** 31.10.2026 · **Ergänzt:** 11.11.2026 · **Referenz:** Projektaufgabe von Dr. Michael Litera, 13 Seiten.  
-**Automatisierter Basisnachweis:** Commit `466f5530`, [C++ QA 9/9 erfolgreich](https://github.com/Julik527/vier-gewinnt-gym-edition-cpp/actions/runs/41202025895), [Dokument-QA erfolgreich](https://github.com/Julik527/vier-gewinnt-gym-edition-cpp/actions/runs/41202025887).
+Stand: 12.12.2026 · Original: Aufgabenblatt 51, 13 Seiten, Dr. Michael Litera und Jürgen Funke. Geprüfter Ausgangsstand: `34db1587808c44275e1ea73c338d91d6aab07c1d`. Die Matrix beschreibt die vorhandene Implementierung und die vorgesehenen Nachweise, nicht eine neue, bestandene Abnahme.
 
-`Code+CI` belegt eine Implementierung und automatisierte Tests, **nicht** eine persönliche Schulabnahme. `Vorbereitet` bedeutet, dass die Unterlage besteht; `Offen` verlangt reale Beobachtungen.
+**Statuslogik:** Code/Unterlagen vorhanden ≠ Tests dieses Commits bestanden ≠ persönlich vorgeführt. Alle persönlichen Prüfpunkte bleiben offen, sofern kein reales Ergebnis dokumentiert wurde. Der [C++-Lauf](https://github.com/Julik527/vier-gewinnt-gym-edition-cpp/actions/runs/46969269124), [Schul-ZIP-Lauf](https://github.com/Julik527/vier-gewinnt-gym-edition-cpp/actions/runs/46969269201) und [Dokumentenlauf](https://github.com/Julik527/vier-gewinnt-gym-edition-cpp/actions/runs/46969269285) waren für den Ausgangscommit erfolgreich; neue Commits benötigen eigene Läufe.
 
-| Vorgabe aus AB51 | Konkreter Nachweis | Status / Rest |
-|---|---|---|
-| S. 1–2: OOP-Konsolenprogramm | `Game`, `Board`, `Player`, `src/main.cpp` | Code+CI; Erklärung offen |
-| S. 2: Hauptmenü und Eingaben | `Game::run`, `integration_smoke.py` | Code+CI; manueller T01 offen |
-| S. 2: 2 bis 4 Personen mit Namen | `configurePlayers`, `configureNames` | Code+CI |
-| S. 2–3: Raster 7×6, 9×8, 11×10 | `Board::Board`, Board-Tests | Code+CI |
-| S. 2–4: Schwerkraft, volle Spalte, 4er-Gewinn, Remis | `Board::drop`, `hasWon`, `isFull` | Code+CI; manuelle Vollpartie offen |
-| S. 4: Spielstand GYM1, Laden, Dateiprüfung | `Game::saveGame`, `loadGame` | Code+CI; Neustart am Laptop offen |
-| S. 4: dauerhafter Highscore, Sortierung | `addWin`, `showHighscores`, `ScoreFile` | Code+CI |
-| S. 5: agiles Board, Review, Retrospektive | `PRODUCT_BACKLOG.md`, `SPRINT_REVIEW_2026-10-31.md` | Vorbereitet; Donnerstagsprotokolle fehlen |
-| S. 6: Meilensteine bis 18.02.2027 | `PROJECT_CHARTER.md` und Sprintübersicht | Plan vorhanden; spätere Termine offen |
-| S. 7: GitHub, Branches, Commits, Release | Repository, integrierter Standardbranch und Pull-Request-Historie | Repository vorhanden; Release/Tag offen |
-| S. 8: Tests und Abnahmekriterien | `board_tests`, `integration_smoke`, `TESTPLAN.md` | CI grün; tatsächliche Handtests offen |
-| S. 9–11: 30 Minuten + Quellcode und Demo | PPTX, Vortragsleitfaden, `GENERALPROBE_2027.md` | Vorbereitet; Probe 11.02.2027 offen |
-| S. 11: Beispielstände und Rückfallstrategie | `tests/fixtures/`, `GENERALPROBE_2027.md` | Vorbereitet; Vor-Ort-Demo offen |
-| S. 12: Handout | `HANDOUT_AUFGABENBLATT_51.md` | Inhalt erstellt; Druck/Formatprüfung offen |
-| S. 2, 10, 12: KI-Prompts | `KI_PROMPT_DOKUMENTATION.md` | Register; Vollständigkeit kritisch prüfen |
-| S. 13: reproduzierbarer Start | CI und Windows-Diagnose | Automatisierte Builds vorhanden; letzter dokumentierter lokaler GUI-Fehlversuch vom Oktober nicht durch einen neuen Vor-Ort-Test abgelöst |
-| S. 13: Code selbst erklären | `VORTRAGSLEITFADEN.md` | **persönlicher mündlicher Nachweis offen** |
+| ID | AB51-Seite | Vorgabe | Umsetzung | Nachweis/Prüfdateien | Persönlich offen |
+|---|---|---|---|---|---|
+| AB51-01 | 1–2 | Objektorientierte Konsole, Hauptmenü | [src/main.cpp](../../src/main.cpp), [include/Game.h](../../include/Game.h), [src/Game.cpp](../../src/Game.cpp) | [tests/integration_smoke.py](../../tests/integration_smoke.py), [tests/console_ui_tests.cpp](../../tests/console_ui_tests.cpp) | K01 |
+| AB51-02 | 2–3 | Spielerzahl 2–4, Namen, zentrale Skalierung | [include/Player.h](../../include/Player.h), [src/Board.cpp](../../src/Board.cpp), [src/Game.cpp](../../src/Game.cpp) | [tests/board_tests.cpp](../../tests/board_tests.cpp), [tests/integration_smoke.py](../../tests/integration_smoke.py) | K02–K05 |
+| AB51-03 | 2–3, 8 | Schwerkraft, Zugwechsel, voller/ungültiger Zug, Gewinn, Remis | [src/Board.cpp](../../src/Board.cpp), [include/GameState.h](../../include/GameState.h) | [tests/board_tests.cpp](../../tests/board_tests.cpp), [tests/board_property_tests.cpp](../../tests/board_property_tests.cpp), [tests/integration_smoke.py](../../tests/integration_smoke.py) | K06–K10 |
+| AB51-04 | 4, 8 | GYM1: Formatkennung, Werte, Dimensionen, Zellinhalt; Dateifehler | [include/GameState.h](../../include/GameState.h), [include/AtomicFile.h](../../include/AtomicFile.h), [src/Game.cpp](../../src/Game.cpp) | [tests/integration_smoke.py](../../tests/integration_smoke.py), [tests/integration_adversarial.py](../../tests/integration_adversarial.py) | K12, K14–K15 |
+| AB51-05 | 4, 8 | Highscore je Name, dauerhaft, +1, absteigend; Gleichstand alphabetisch | [src/Game.cpp](../../src/Game.cpp), [include/ScoreFile.h](../../include/ScoreFile.h) | [tests/score_file_tests.cpp](../../tests/score_file_tests.cpp), [tests/integration_smoke.py](../../tests/integration_smoke.py), [tests/integration_adversarial.py](../../tests/integration_adversarial.py) | K13 |
+| AB51-06 | 5–7 | Backlog, Kanban, wöchentliche Sprints, Review, Retro und DoD | [docs/planung/PRODUCT_BACKLOG.md](../../docs/planung/PRODUCT_BACKLOG.md), [docs/planung/SPRINT_NACHWEISE_AB51.md](../../docs/planung/SPRINT_NACHWEISE_AB51.md) | [docs/planung/SPRINT_REVIEW_2026-10-31.md](../../docs/planung/SPRINT_REVIEW_2026-10-31.md) | Sprints persönlich protokollieren |
+| AB51-07 | 6–7 | Meilensteine, Branches, Commits, Releases/Tags | [docs/schule/AB51_RELEASE.md](../../docs/schule/AB51_RELEASE.md), [docs/planung/PROJECT_CHARTER.md](../../docs/planung/PROJECT_CHARTER.md) | [README.md](../../README.md), [.github/workflows/school-console.yml](../../.github/workflows/school-console.yml) | Release/Tag nach Prüfung |
+| AB51-08 | 7, 13 | Reproduzierbarer Start, Quellcode, GitHub-Struktur | [school/README.md](../../school/README.md), [PROJEKTINFO.txt](../../PROJEKTINFO.txt), [scripts/package-school-console.py](../../scripts/package-school-console.py) | [tests/school_package_test.py](../../tests/school_package_test.py), [.github/workflows/school-console.yml](../../.github/workflows/school-console.yml) | Schul-PC und ZIP |
+| AB51-09 | 8, 13 | Testkonzept und reale Abnahmekriterien | [school/TESTPROTOKOLL.md](../../school/TESTPROTOKOLL.md), [docs/TESTPLAN.md](../../docs/TESTPLAN.md) | [tests/board_tests.cpp](../../tests/board_tests.cpp), [tests/integration_smoke.py](../../tests/integration_smoke.py), [tests/integration_adversarial.py](../../tests/integration_adversarial.py) | K01–K18 |
+| AB51-10 | 9–11 | 30-Minuten-Abschlussvortrag, Demo, Sourcecode, agile Arbeit und GitHub | [praesentation/ABSCHLUSS_AB51.html](../../praesentation/ABSCHLUSS_AB51.html), [docs/schule/GENERALPROBE_2027.md](../../docs/schule/GENERALPROBE_2027.md) | [tests/fixtures/school-near-win-2p.txt](../../tests/fixtures/school-near-win-2p.txt), [tests/fixtures/school-four-players.txt](../../tests/fixtures/school-four-players.txt), [tests/fixtures/school-highscore-demo.txt](../../tests/fixtures/school-highscore-demo.txt) | Generalprobe 11.02.2027 |
+| AB51-11 | 12 | Handout: alle zehn geforderten Inhaltsbereiche | [docs/schule/HANDOUT_AUFGABENBLATT_51.md](../../docs/schule/HANDOUT_AUFGABENBLATT_51.md), [school/HANDOUT.md](../../school/HANDOUT.md) | [docs/schule/ABGABEDATEIEN.md](../../docs/schule/ABGABEDATEIEN.md) | PDF/Ausdruck visuell prüfen |
+| AB51-12 | 2, 10, 12–13 | KI-Prompt-Sammlung und Eigenverantwortung | [docs/schule/KI_PROMPT_DOKUMENTATION.md](../../docs/schule/KI_PROMPT_DOKUMENTATION.md), [school/KI_NUTZUNG.md](../../school/KI_NUTZUNG.md) | [school/FACHGESPRAECH.md](../../school/FACHGESPRAECH.md) | Eigenbeiträge und Vollständigkeit prüfen |
+| AB51-13 | 13 | Selbstständige Erklärung, Generalprobe und finale Vorführung | [school/FACHGESPRAECH.md](../../school/FACHGESPRAECH.md), [docs/schule/GENERALPROBE_2027.md](../../docs/schule/GENERALPROBE_2027.md) | [school/ABGABE_CHECKLISTE.md](../../school/ABGABE_CHECKLISTE.md), [school/TESTPROTOKOLL.md](../../school/TESTPROTOKOLL.md) | Persönliches Fachgespräch und Lehrkraftfeedback |
 
-## Bewertungspriorität
+## Abweichungen und Auslegung
 
-**Programm 60 %, Präsentation 20 %, Handout 20 %.** Deshalb stehen Pflicht-Konsole, Qualität, Datenintegrität und Codeverständnis vor zusätzlichen GUI- und Musikfunktionen.
+- S. 2 zeigt ausdrücklich ein **Beispiel** für das Hauptmenü 0–6. Die aktuelle Konsole nutzt 0–5, erfasst Zahl und Namen beim Start und bietet Speichern im laufenden Spiel. Die Funktionen sind vorhanden; Menüoption 6 wird entsprechend der tatsächlich angezeigten Auswahl abgelehnt. Die Lehrkraft sollte bestätigen, dass die alternative Navigation akzeptiert wird.
+- S. 3–4 zeigt beispielhafte Klassen. `Player` kapselt Name und Symbol; Siege liegen zentral in der Highscore-Verwaltung statt im Spielerobjekt. `Board::drop` und `Board::hasWon` erfüllen die entsprechenden Regelaufgaben.
+- `nextFreeRow` liest den gepflegten Index `nextRow_`; keine Suche von unten. Die echte Ausgabe und Fehlerfälle auf dem Zielrechner prüfen.
+- Erweiterungen (2D, 3D, KI und Arena) sind freiwillig; nicht in die Schul-ZIP mischen. Die Arena ist ein Entwicklungskandidat.
+- 60 % Programm, 20 % Präsentation, 20 % Handout (S. 12–13). Abschluss 18.02.2027, Generalprobe 11.02.2027; M3 17.12.2026 und M4 28.01.2027 (S. 6–7).
 
-## Endfreigabe
+## Nachweise reproduzieren
 
-**Noch nicht erteilt.** Vor der Abgabe sind die manuellen Testpläne mit realen Ist-Beobachtungen, eine funktionierende Demonstration, ein verständliches Fachgespräch und eine echte Generalprobe erforderlich. Grüne GitHub-Jobs belegen nur den dort ausgeführten automatisierten Prüfumfang.
+`python scripts/check-ab51-evidence.py` prüft IDs, Pfade und Zuordnung. `python scripts/package-school-console.py` erzeugt das Konsolen-ZIP; mit `--verify` kontrollieren. Für C++-Tests siehe [Schulkonsole](../../school/README.md). Persönliche Resultate in [Testprotokoll](../../school/TESTPROTOKOLL.md), [Sprintnachweisen](../planung/SPRINT_NACHWEISE_AB51.md) und [Checkliste](../../school/ABGABE_CHECKLISTE.md) erfassen.
+
+**Endfreigabe offen.** Keine KI-generierte Checkliste ersetzt die reale Durchführung. [Maschinenlesbare Matrix](AB51_NACHWEISE.json).

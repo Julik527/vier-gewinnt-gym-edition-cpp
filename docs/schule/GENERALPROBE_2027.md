@@ -3,18 +3,23 @@
 **Abschlussvorführung:** Donnerstag, 18.02.2027 · **Generalprobe:** Donnerstag, 11.02.2027.  
 **Zeit:** 30 Minuten, davon möglichst 27 Minuten Vortrag/Demo/Code und 3 Minuten Fragen bzw. Reserve.
 
+[Abschlussfolien (HTML, offline im Browser)](../../praesentation/ABSCHLUSS_AB51.html) · [Anforderungsmatrix](SCHULANFORDERUNGEN_51_STATUS.md)
+
 ## 30-Minuten-Ablauf
 
 | Zeit | Inhalt | Nachweis |
 |---|---|---|
 | 00:00–02:00 | Projekt und Ziel | Pflicht-Konsole von freiwilliger 2D-GUI unterscheiden |
 | 02:00–04:00 | Anforderungen | 2/3/4 Personen, Größen 7×6 / 9×8 / 11×10 |
-| 04:00–07:00 | OOP-Klassen | `Player`, `Board`, `Game`, `ConsoleUI` |
-| 07:00–15:00 | Konsolen-Live-Demo | Neues Spiel, Namen, ungültiger Zug, Vorführdatei, vorbereiteter Sieg, Highscore, 4 Spieler |
-| 15:00–20:00 | C++-Code: Raster/Zug | `Board::Board`, `nextFreeRow`, `drop` |
-| 20:00–23:00 | C++-Code: Sieg | `countDirection`, `hasWon`, alle 4 Achsen |
-| 23:00–25:30 | Datei und Fehler | `Game::loadGame`, `saveGame`, `ScoreFile` |
-| 25:30–27:00 | Qualität/GitHub/KI | CI, Commit-Historie, Promptregister und Grenzen |
+| 04:00–07:00 | OOP-Klassen | `Player`, `Board`, `Game`, `ConsoleUI`, `GameState` |
+| 07:00–08:00 | Spielablauf | Zug, Prüfung, Wechsel |
+| 08:00–15:00 | Konsolen-Live-Demo | Neues Spiel, Namen, ungültiger Zug, vorbereiteter Sieg, Highscore, 4 Spieler, Neustart und Laden |
+| 15:00–19:00 | C++-Code: Raster/Zug | `Board::Board`, `nextFreeRow`, `drop`, `playMove` |
+| 19:00–22:00 | C++-Code: Sieg | `countDirection`, `hasWon`, alle 4 Achsen |
+| 22:00–24:00 | Datei und Fehler | `Game::loadGame`, `saveGame`, `ScoreFile` |
+| 24:00–25:00 | Agiles Vorgehen/GitHub | Backlog, Kanban, Commits und Release |
+| 25:00–26:00 | Tests und KI | CI, Promptregister und Grenzen |
+| 26:00–27:00 | Reflexion | Tatsächliche Lernerkenntnisse |
 | 27:00–30:00 | Rückfragen | Nur bei genügend Zeit freiwillige GUI |
 
 ## Vorbereitete Testdaten
@@ -46,7 +51,7 @@ Die beiden GYM1-Daten werden automatisch mit `school_demo_fixture_tests` auf Les
 
 **Wie wächst das Feld?** Die Zeilenzahl ist `6 + 2 * (Personen - 2)`, die Spaltenzahl ist um eins größer.
 
-**Wie fällt ein Stein?** `nextFreeRow` sucht ab der unteren Zeile. `drop` setzt nur in eine gültige freie Position.
+**Wie fällt ein Stein?** `nextFreeRow` liest den gespeicherten Index `nextRow_` für die nächste freie Position (oder -1). `drop` setzt nur in eine gültige freie Position.
 
 **Wie erkennt das Programm einen Sieg?** Vom letzten gesetzten Stein aus vier Achsen in beide Richtungen auf gleiche Symbole prüfen.
 

@@ -1,0 +1,194 @@
+{
+  "format": "ab51-v1",
+  "source": "Aufgabenblatt 51, Programmiertechnik 2026/2027, 13 Seiten",
+  "baseline": "34db1587808c44275e1ea73c338d91d6aab07c1d",
+  "requirements": [
+    {
+      "id": "AB51-01",
+      "pages": "1–2",
+      "title": "Objektorientierte Konsole, Hauptmenü",
+      "implementation": [
+        "src/main.cpp",
+        "include/Game.h",
+        "src/Game.cpp"
+      ],
+      "evidence": [
+        "tests/integration_smoke.py",
+        "tests/console_ui_tests.cpp"
+      ],
+      "manual": "K01"
+    },
+    {
+      "id": "AB51-02",
+      "pages": "2–3",
+      "title": "Spielerzahl 2–4, Namen, zentrale Skalierung",
+      "implementation": [
+        "include/Player.h",
+        "src/Board.cpp",
+        "src/Game.cpp"
+      ],
+      "evidence": [
+        "tests/board_tests.cpp",
+        "tests/integration_smoke.py"
+      ],
+      "manual": "K02–K05"
+    },
+    {
+      "id": "AB51-03",
+      "pages": "2–3, 8",
+      "title": "Schwerkraft, Zugwechsel, voller/ungültiger Zug, Gewinn, Remis",
+      "implementation": [
+        "src/Board.cpp",
+        "include/GameState.h"
+      ],
+      "evidence": [
+        "tests/board_tests.cpp",
+        "tests/board_property_tests.cpp",
+        "tests/integration_smoke.py"
+      ],
+      "manual": "K06–K10"
+    },
+    {
+      "id": "AB51-04",
+      "pages": "4, 8",
+      "title": "GYM1: Formatkennung, Werte, Dimensionen, Zellinhalt; Dateifehler",
+      "implementation": [
+        "include/GameState.h",
+        "include/AtomicFile.h",
+        "src/Game.cpp"
+      ],
+      "evidence": [
+        "tests/integration_smoke.py",
+        "tests/integration_adversarial.py"
+      ],
+      "manual": "K12, K14–K15"
+    },
+    {
+      "id": "AB51-05",
+      "pages": "4, 8",
+      "title": "Highscore je Name, dauerhaft, +1, absteigend; Gleichstand alphabetisch",
+      "implementation": [
+        "src/Game.cpp",
+        "include/ScoreFile.h"
+      ],
+      "evidence": [
+        "tests/score_file_tests.cpp",
+        "tests/integration_smoke.py",
+        "tests/integration_adversarial.py"
+      ],
+      "manual": "K13"
+    },
+    {
+      "id": "AB51-06",
+      "pages": "5–7",
+      "title": "Backlog, Kanban, wöchentliche Sprints, Review, Retro und DoD",
+      "implementation": [
+        "docs/planung/PRODUCT_BACKLOG.md",
+        "docs/planung/SPRINT_NACHWEISE_AB51.md"
+      ],
+      "evidence": [
+        "docs/planung/SPRINT_REVIEW_2026-10-31.md"
+      ],
+      "manual": "Sprints persönlich protokollieren"
+    },
+    {
+      "id": "AB51-07",
+      "pages": "6–7",
+      "title": "Meilensteine, Branches, Commits, Releases/Tags",
+      "implementation": [
+        "docs/schule/AB51_RELEASE.md",
+        "docs/planung/PROJECT_CHARTER.md"
+      ],
+      "evidence": [
+        "README.md",
+        ".github/workflows/school-console.yml"
+      ],
+      "manual": "Release/Tag nach Prüfung"
+    },
+    {
+      "id": "AB51-08",
+      "pages": "7, 13",
+      "title": "Reproduzierbarer Start, Quellcode, GitHub-Struktur",
+      "implementation": [
+        "school/README.md",
+        "PROJEKTINFO.txt",
+        "scripts/package-school-console.py"
+      ],
+      "evidence": [
+        "tests/school_package_test.py",
+        ".github/workflows/school-console.yml"
+      ],
+      "manual": "Schul-PC und ZIP"
+    },
+    {
+      "id": "AB51-09",
+      "pages": "8, 13",
+      "title": "Testkonzept und reale Abnahmekriterien",
+      "implementation": [
+        "school/TESTPROTOKOLL.md",
+        "docs/TESTPLAN.md"
+      ],
+      "evidence": [
+        "tests/board_tests.cpp",
+        "tests/integration_smoke.py",
+        "tests/integration_adversarial.py"
+      ],
+      "manual": "K01–K18"
+    },
+    {
+      "id": "AB51-10",
+      "pages": "9–11",
+      "title": "30-Minuten-Abschlussvortrag, Demo, Sourcecode, agile Arbeit und GitHub",
+      "implementation": [
+        "praesentation/ABSCHLUSS_AB51.html",
+        "docs/schule/GENERALPROBE_2027.md"
+      ],
+      "evidence": [
+        "tests/fixtures/school-near-win-2p.txt",
+        "tests/fixtures/school-four-players.txt",
+        "tests/fixtures/school-highscore-demo.txt"
+      ],
+      "manual": "Generalprobe 11.02.2027"
+    },
+    {
+      "id": "AB51-11",
+      "pages": "12",
+      "title": "Handout: alle zehn geforderten Inhaltsbereiche",
+      "implementation": [
+        "docs/schule/HANDOUT_AUFGABENBLATT_51.md",
+        "school/HANDOUT.md"
+      ],
+      "evidence": [
+        "docs/schule/ABGABEDATEIEN.md"
+      ],
+      "manual": "PDF/Ausdruck visuell prüfen"
+    },
+    {
+      "id": "AB51-12",
+      "pages": "2, 10, 12–13",
+      "title": "KI-Prompt-Sammlung und Eigenverantwortung",
+      "implementation": [
+        "docs/schule/KI_PROMPT_DOKUMENTATION.md",
+        "school/KI_NUTZUNG.md"
+      ],
+      "evidence": [
+        "school/FACHGESPRAECH.md"
+      ],
+      "manual": "Eigenbeiträge und Vollständigkeit prüfen"
+    },
+    {
+      "id": "AB51-13",
+      "pages": "13",
+      "title": "Selbstständige Erklärung, Generalprobe und finale Vorführung",
+      "implementation": [
+        "school/FACHGESPRAECH.md",
+        "docs/schule/GENERALPROBE_2027.md"
+      ],
+      "evidence": [
+        "school/ABGABE_CHECKLISTE.md",
+        "school/TESTPROTOKOLL.md"
+      ],
+      "manual": "Persönliches Fachgespräch und Lehrkraftfeedback"
+    }
+  ]
+}

@@ -61,3 +61,7 @@ Automatische Tests prüfen Spielfeldgrößen, Gewinnrichtungen, Schwerkraft, ung
 **Noch persönlich zu prüfen:** Start auf dem vorgesehenen Schul-PC, vollständige Testpartien, Präsentation/Fachgespräch sowie das echte Handout-Layout.
 
 **Technologie:** Standard-C++17, `std::vector`, `std::map`, `std::filesystem`, CMake/CTest. Keine GUI-Abhängigkeit im Abgabepaket.
+
+## Vollständiger AB51-Nachweis
+
+Für die Abschlussprüfung enthält das [ausführliche Handout im Repository](https://github.com/Julik527/vier-gewinnt-gym-edition-cpp/blob/main/docs/schule/HANDOUT_AUFGABENBLATT_51.md) zusätzlich Meilensteine, GitHub-Beispiele, agiles Vorgehen und den Verweis auf die KI-Prompt-Sammlung. Die aktuelle Pflichtkonsole verwendet Menüoptionen 0–5 statt des Beispielmenüs 0–6 im Aufgabenblatt; Speichern erfolgt im Spiel. Diese Navigation vor der Abgabe mit der Lehrkraft abgleichen.

@@ -70,3 +70,6 @@ Thumbs.db
 # Optional locally installed CC0 third-party audio (never silently commit binaries)
 assets/audio/sci-fi/*.ogg
 ogg.zip
+
+# Local GUI build backups (existing tracked files require a separate reviewed cleanup)
+/backup-gui2d-*/

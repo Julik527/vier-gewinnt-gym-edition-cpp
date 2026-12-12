@@ -68,6 +68,8 @@ cmake --build --preset gui2d --target vier-gewinnt-arena --parallel 2
 
 ## Schulabgabe und Präsentation
 
+**[AB51 – zentrale Anforderungs- und Nachweismatrix](docs/schule/SCHULANFORDERUNGEN_51_STATUS.md)** · [Abschlusspräsentation (HTML, offline)](praesentation/ABSCHLUSS_AB51.html) · [Generalprobe](docs/schule/GENERALPROBE_2027.md) · [Release-Plan](docs/schule/AB51_RELEASE.md). Die V7.2 bleibt der Kurzvortrag; der Abschlussvortrag ist separat.
+
 ~~~sh
 python scripts/package-school-console.py
 python scripts/package-school-console.py --verify
