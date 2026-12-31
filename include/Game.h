@@ -36,9 +36,7 @@ using Move = gym::Move;
 // nur die Regeln. ConsoleUI rendert den Zustand, ohne Züge selbst auszuführen.
 class Game {
 private:
-    // Einstellung für die nächste Runde.
-    int chosenPlayers_ = 2;
-    std::vector<std::string> chosenNames_;
+    // Spielerliste ist die einzige Quelle für Namen, Symbole und Spielerzahl.
     std::vector<Player> players_;
     Board board_;
     // Jeder gültige Zug wird protokolliert: Undo und GYM1-Laden benutzen die Reihenfolge.

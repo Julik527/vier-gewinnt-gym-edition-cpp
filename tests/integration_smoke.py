@@ -117,6 +117,25 @@ def main() -> int:
         if "TRAININGS-ARENA" in output[preview_at:next_input_at]:
             raise AssertionError("Vorschau wurde sofort wieder geloescht.")
 
+        # Nach der naechsten Eingabe verschwindet die Vorschau auch dann,
+        # wenn der Befehl keinen Zug ausfuehrt (Undo ohne Historie, Fehleingabe).
+        preview_dir = workdir("vorschau-zuruecksetzen")
+        output = run_game(binary, preview_dir,
+                          ["1", "2", "Ada", "Ben", "V 4", "U", "V 5", "xyz",
+                           "S", "M", "0", "j"])
+        marker = "Nur Vorschau: Feld wurde NICHT veraendert."
+        first = output.index(marker)
+        second = output.index(marker, first + len(marker))
+        for start, message in [(first, "Kein Zug vorhanden."),
+                               (second, "Ungueltige Eingabe.")]:
+            end = output.index(message, start)
+            restored = output[start:end]
+            if "TRAININGS-ARENA" not in restored or restored.count("|  .  ") != 42:
+                raise AssertionError("Echtes, leeres Spielfeld nach Vorschau fehlt.")
+        saved = (preview_dir / "data" / "savegame.txt").read_text(encoding="utf-8")
+        if "GYM1\n2 0 6 7 0\n" not in saved or saved.splitlines()[-6:] != ["......."] * 6:
+            raise AssertionError("Vorschau oder Fehleingabe hat den Spielstand veraendert.")
+
         # ESC- und andere Steuerzeichen duerfen nicht als Namen ins Terminal kommen.
         output = run_game(
             binary, workdir("sichere-namen"),
@@ -178,6 +197,20 @@ def main() -> int:
         save = save_dir / "data" / "savegame.txt"
         if not save.is_file() or not save.read_text(encoding="utf-8").startswith("GYM1\n"):
             raise AssertionError("Gueltige Speicherdatei fehlt.")
+
+        # Vier Spieler bleiben auch nach Neustart/Laden in der richtigen
+        # Reihenfolge; Undo stellt den Spieler am Zug wieder her.
+        four_dir = workdir("vier-spieler-speichern-laden")
+        run_game(binary, four_dir,
+                 ["1", "4", "Ada", "Ben", "Cleo", "Dana", "1", "2", "3", "4",
+                  "S", "M", "0", "j"])
+        output = run_game(binary, four_dir, ["3", "U", "5", "S", "M", "0", "j"])
+        require(output, "Spielstand geladen.", "Letzter Zug entfernt.", "Spiel gespeichert.")
+        loaded = (four_dir / "data" / "savegame.txt").read_text(encoding="utf-8").splitlines()
+        if loaded[:10] != ["GYM1", "4 0 10 11 4", '"Ada" R', '"Ben" B',
+                           '"Cleo" G', '"Dana" Y', "9 0 0", "9 1 1", "9 2 2", "9 4 3"] \
+                or loaded[-1] != "RBG.Y......":
+            raise AssertionError("Vier-Spieler-Reihenfolge nach Laden/Undo fehlerhaft.")
 
         # Auch der normale Ersatz eines alten Spielstands muss funktionieren.
         previous = save.read_bytes()
@@ -278,6 +311,33 @@ def main() -> int:
         output = run_game(binary, win_dir, ["4", "0"])
         require(output, "1. Ada: 2")
 
+        # Beide Zugfolgen belegen alle 42 Felder ohne einen frueheren Sieg.
+        # Echte Partie prueft nicht nur Board::isFull(), sondern auch das Ergebnis
+        # und die Highscore-Wirkung. Der letzte Zug kann noch gewinnen!
+        cases = [
+            ("remis", [1, 5, 5, 3, 3, 4, 2, 7, 6, 6, 5, 3, 1, 7,
+                       6, 3, 3, 4, 4, 1, 4, 5, 5, 4, 1, 4, 6, 6,
+                       5, 6, 3, 2, 2, 7, 7, 1, 7, 1, 2, 2, 7, 2],
+             "REMIS: Spielfeld voll."),
+            ("letztes-feld-sieg", [1, 3, 5, 6, 1, 4, 3, 1, 6, 6, 5, 2, 6, 6,
+                                  6, 5, 7, 2, 5, 1, 7, 3, 2, 5, 5, 4, 1, 2,
+                                  1, 2, 7, 3, 4, 2, 4, 7, 7, 3, 3, 7, 4, 4],
+             "GEWONNEN: Ben!"),
+        ]
+        for label, moves, result in cases:
+            folder = workdir(label)
+            output = run_game(binary, folder,
+                              ["1", "2", "Ada", "Ben", *map(str, moves), "0", "0"])
+            require(output, result, "RUNDENENDE", "42/42")
+            count(output, "RUNDENENDE", 1)
+            highscore = folder / "data" / "highscore.txt"
+            if label == "remis":
+                if "GEWONNEN:" in output or highscore.exists():
+                    raise AssertionError("Remis vergibt faelschlich einen Sieg.")
+            else:
+                if "REMIS:" in output or highscore.read_text(encoding="utf-8") != '"Ben" 1\n':
+                    raise AssertionError("Sieg mit letztem freien Feld hat keinen Vorrang.")
+
         # Nach dem Ergebnis kann man stattdessen ganz neue Spieler einrichten.
         output = run_game(
             binary, workdir("neustart-nach-sieg"),
@@ -295,8 +355,8 @@ def main() -> int:
         )
         require(output, "Bitte 0, 1 oder 2 eingeben.", "Programm beendet.")
 
-    print("Integration: Gym-Arena, 2-4 Spieler, ruhige Anzeige, "
-          "Gewinnmarkierung, Revanche, Save/Load und Highscore bestanden.")
+    print("Integration: Gym-Arena, 2-4 Spieler, ruhige Anzeige, Vorschau, "
+          "Gewinnmarkierung, Remis, Sieg auf letztem Feld, Revanche, Save/Load, Highscore bestanden.")
     return 0
 
 

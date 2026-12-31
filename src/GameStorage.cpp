@@ -29,9 +29,6 @@ bool Game::loadGame(const string& path) {
     players_ = std::move(saved.players);
     history_ = std::move(saved.history);
     current_ = saved.current;
-    chosenPlayers_ = static_cast<int>(players_.size());
-    chosenNames_.clear();
-    for (const auto& player : players_) chosenNames_.push_back(player.getName());
     active_ = true;
     resultPending_ = false;
     lastWinner_.clear();
