@@ -144,6 +144,23 @@ def test_zero_move_save(binary: pathlib.Path, root: pathlib.Path) -> None:
     contains(output, "Spielstand geladen.", "TRAININGS-ARENA", "Zurueck zum Hauptmenue.")
 
 
+def test_failed_load_preserves_live_game(binary: pathlib.Path, root: pathlib.Path) -> None:
+    folder = make_dir(root, "failed-load-live-game")
+    (folder / "data").mkdir()
+    save = folder / "data" / "savegame.txt"
+    save.write_text("GYM1\n2 0 BAD\n", encoding="utf-8")
+    output = play(binary, folder,
+                  ["1", "3", "Ada", "Ben", "Cleo", "1", "M", "3", "j", "2",
+                   "2", "S", "M", "0", "j"])
+    contains(output, "Keine gueltige Speicherdatei gefunden.",
+             "Eine laufende Runde wurde nicht veraendert.",
+             "Deine Runde wird fortgesetzt.", "Spiel gespeichert.")
+    lines = save.read_text(encoding="utf-8").splitlines()
+    if lines[:7] != ["GYM1", "3 2 8 9 2", '"Ada" R', '"Ben" B', '"Cleo" G',
+                     "7 0 0", "7 1 1"] or lines[-1] != "RB.......":
+        raise AssertionError("Fehlgeschlagener Ladevorgang hat die laufende Partie verändert.")
+
+
 def test_bad_highscores(binary: pathlib.Path, root: pathlib.Path) -> None:
     folder = make_dir(root, "corrupt-highscore")
     (folder / "data").mkdir()
@@ -203,11 +220,12 @@ def main() -> int:
         test_full_column(binary, root)
         mutated = test_corrupted_saves(binary, root)
         test_zero_move_save(binary, root)
+        test_failed_load_preserves_live_game(binary, root)
         test_bad_highscores(binary, root)
         test_blank_score_name(binary, root)
         test_eof(binary, root)
     print(f"Adversarial-E2E: Eingabegrenzen, volle Spalte, {mutated} "
-          "defekte Speicherdateien, leere Partie, Highscore und EOF bestanden.")
+          "defekte Speicherdateien, leere Partie, Erhalt laufender Partie, Highscore und EOF bestanden.")
     return 0
 
 

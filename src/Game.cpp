@@ -15,32 +15,20 @@
  * @brief Implementiert das Menü und den Spielablauf der Schulkonsole.
  * @details Verarbeitet Eingaben, Spielerwechsel, Undo und Revanche; Ansichten und Speicherung sind getrennt.
  * @par Abhängigkeiten
- * Game.h, Board, ConsoleUI, AtomicFile, ScoreFile und GameFileLimits; C++17 ohne SFML.
+ * Game.h, Board, ConsoleUI und C++17 ohne SFML.
  * @par Wichtige Randbedingungen
  * Beim Laden werden Züge nachgespielt und verifiziert, bevor der aktive Zustand ersetzt wird.
  */
 
 #include "Game.h"
 #include "ConsoleUI.h"
-#include "AtomicFile.h"
-#include "GameFileLimits.h"
-#include "ScoreFile.h"
 #include <algorithm>
 #include <cctype>
 #include <filesystem>
-#include <fstream>
-#include <iomanip>
 #include <iostream>
-#include <limits>
 #include <sstream>
 #include <stdexcept>
 #include <utility>
-#ifdef _WIN32
-#ifndef NOMINMAX
-#define NOMINMAX
-#endif
-#include <windows.h>
-#endif
 
 using namespace std;
 
@@ -83,7 +71,6 @@ bool confirmed(const string& answer) {
 
 // Standardmäßig startet das Projekt mit zwei Spielern.
 Game::Game() : board_(2) {
-    chosenNames_.resize(2);
     error_code error;
     std::filesystem::create_directories("data", error);
     if (error) cerr << "Warnung: Datenordner nicht verfuegbar: " << error.message() << "\n";
@@ -156,15 +143,16 @@ void Game::newGame() {
         return;
     }
 
-    // Beide Dialoge laufen zuerst in lokalen Variablen.
-    // Abbruch bewahrt die aktuelle Partie: Commit erst nach gültigem Setup.
-    chosenPlayers_ = nextCount;
-    chosenNames_ = nextNames;
-    players_.clear();
-    for (int i = 0; i < chosenPlayers_; ++i) {
-        players_.emplace_back(chosenNames_[i], playerSymbols[i]);
+    // Erst ein vollständiges neues Spiel vorbereiten, dann übernehmen.
+    // Spielerzahl und Namen bleiben ausschließlich in players_ gespeichert.
+    vector<Player> nextPlayers;
+    nextPlayers.reserve(static_cast<size_t>(nextCount));
+    for (int i = 0; i < nextCount; ++i) {
+        nextPlayers.emplace_back(std::move(nextNames[i]), playerSymbols[i]);
     }
-    board_ = Board(chosenPlayers_);
+    Board nextBoard(nextCount);
+    players_ = std::move(nextPlayers);
+    board_ = std::move(nextBoard);
     history_.clear();
     current_ = 0;
     active_ = true;
@@ -174,7 +162,7 @@ void Game::newGame() {
     round_ = 1;
 
     cout << "\n  SPIEL BEREIT\n"
-              << "  " << chosenPlayers_ << " Spieler | "
+              << "  " << players_.size() << " Spieler | "
               << board_.columns() << " Spalten x " << board_.rows()
               << " Reihen\n";
     for (const auto& player : players_) {
@@ -220,6 +208,7 @@ void Game::play() {
     cout << "\n  SPIELFELD  |  " << players_.size()
               << " Spieler  |  H = Hilfe  |  M = Hauptmenue\n";
     bool redraw = true;
+    bool previewVisible = false;
     while (active_) {
         if (redraw) {
             console_ui::present(console_ui::arena(
@@ -227,6 +216,13 @@ void Game::play() {
             redraw = false;
         }
         string command = ask("Spalte oder Befehl (H=Hilfe): ");
+        // Die Vorschau bleibt bis zur naechsten Eingabe sichtbar. Danach
+        // wieder den echten Zustand zeigen, auch bei Hilfe oder Fehleingaben.
+        if (previewVisible) {
+            console_ui::present(console_ui::arena(
+                board_, players_, current_, round_, highscores_));
+            previewVisible = false;
+        }
         string upper = command;
         for (char& ch : upper) {
             ch = static_cast<char>(std::toupper(static_cast<unsigned char>(ch)));
@@ -265,8 +261,7 @@ void Game::play() {
                     board_, players_, current_, round_, highscores_,
                     col - 1, players_[current_].getSymbol()));
                 cout << "Nur Vorschau: Feld wurde NICHT veraendert.\n";
-                // Die Vorschau bleibt bis zur naechsten Eingabe sichtbar.
-                redraw = false;
+                previewVisible = true;
             }
             continue;
         }
